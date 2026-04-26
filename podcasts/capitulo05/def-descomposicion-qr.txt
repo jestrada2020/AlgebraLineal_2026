@@ -1,0 +1,3 @@
+Definición de descomposición QR.
+
+La descomposición QR factoriza una matriz A con columnas linealmente independientes como el producto de dos matrices: Q, cuyas columnas son ortonormales, y R, que es triangular superior con entradas positivas en la diagonal. Intuitivamente, Q contiene una base ortonormal del espacio columna de A, y R codifica las coordenadas de las columnas originales respecto a esa base. Esta factorización es muy útil en la resolución numérica de sistemas de ecuaciones, en problemas de mínimos cuadrados y en el cálculo de valores propios, porque las matrices ortogonales y triangulares son fáciles de invertir y manipular.

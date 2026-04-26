@@ -1,0 +1,1 @@
+Teorema: Criterios de dependencia lineal. Si un conjunto contiene el vector cero, es linealmente dependiente. Si contiene dos vectores iguales, también es dependiente. En R n, cualquier conjunto con más de n vectores es necesariamente linealmente dependiente. Estos criterios nos permiten detectar dependencia rápidamente sin hacer cálculos complicados.

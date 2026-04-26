@@ -1,0 +1,5 @@
+Teorema: una matriz es invertible si y solo si su determinante es distinto de cero.
+
+Este teorema establece una conexión directa entre el determinante y la existencia de la matriz inversa. Una matriz cuadrada tiene inversa si y solo si su determinante no es cero. Es una condición perfecta: necesaria y suficiente.
+
+Intuitivamente, el determinante mide cuánto expande o contrae la transformación lineal asociada a la matriz. Si el determinante es cero, la transformación aplasta el espacio a una dimensión menor, perdiendo información, y por eso no se puede deshacer. Si el determinante es distinto de cero, la transformación es reversible. Es como una máquina: si aplasta todo a cero, no puedes reconstruir el original.

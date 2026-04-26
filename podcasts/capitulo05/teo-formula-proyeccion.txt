@@ -1,0 +1,3 @@
+Teorema de la fórmula de proyección ortogonal.
+
+Si tenemos una base ortogonal de un subespacio W, la proyección de un vector v sobre W se calcula sumando las proyecciones sobre cada vector de la base. Cada término es el cociente del producto interior de v con el vector base, dividido entre el producto interior del vector base consigo mismo, multiplicado por el vector base. Si la base es ortonormal, la fórmula se simplifica notablemente: basta sumar el producto interior de v con cada vector base, multiplicado por dicho vector. Esta fórmula es muy práctica porque evita resolver sistemas de ecuaciones y permite calcular proyecciones de forma directa y eficiente.

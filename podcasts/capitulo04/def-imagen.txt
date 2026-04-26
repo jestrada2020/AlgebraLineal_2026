@@ -1,0 +1,5 @@
+Definición de la imagen de una transformación lineal.
+
+La imagen de una transformación lineal T que va de V a W es el conjunto de todos los vectores en W que se obtienen al aplicar T a algún vector de V. Es decir, son todos los posibles resultados o salidas de la transformación.
+
+La imagen mide el alcance de T: qué parte del espacio de llegada W efectivamente se alcanza. Si la imagen es todo W, entonces T es sobreyectiva. La imagen también se llama rango de T, y es siempre un subespacio del codominio W. Juntas, la imagen y el núcleo nos dan información completa sobre cómo actúa la transformación lineal.

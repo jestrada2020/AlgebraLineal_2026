@@ -1,0 +1,3 @@
+Teorema de gráficas y valores propios.
+
+Las potencias de la matriz de adyacencia codifican información sobre los caminos en una gráfica. Específicamente, la entrada i, j de A elevada a la k es igual al número de caminos de longitud k que van del vértice i al vértice j. Esto significa que el álgebra lineal puede contar caminos sin necesidad de enumerarlos explícitamente. Además, los valores propios de la matriz de adyacencia revelan propiedades estructurales de la gráfica, como regularidad, bipartición y conectividad. El vector propio asociado al valor propio dominante, es decir, el de mayor magnitud, proporciona una medida de centralidad de los vértices, conocida como centralidad de autovector.

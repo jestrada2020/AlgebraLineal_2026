@@ -1,0 +1,3 @@
+Definición de proyección ortogonal.
+
+La proyección ortogonal de un vector v sobre un subespacio W es el vector dentro de W que está más cercano a v. Formalmente, es el único vector en W tal que la diferencia entre v y su proyección es ortogonal a todo vector de W. Geométricamente, imagina la sombra que proyecta un objeto sobre un plano cuando la luz incide perpendicularmente. Esa sombra es la proyección ortogonal. Esta idea es fundamental en mínimos cuadrados, aproximaciones y descomposiciones de señales. La proyección permite descomponer cualquier vector en una parte que vive en el subespacio y una parte perpendicular a él.

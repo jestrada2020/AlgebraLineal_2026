@@ -1,0 +1,1 @@
+Teorema: Unicidad de la inversa. Si una matriz tiene inversa, entonces esa inversa es única. No puede haber dos matrices diferentes que cumplan la condición de ser inversa de la misma matriz. Esta unicidad nos permite hablar de la inversa sin ambigüedad, y es la razón por la que usamos la notación A con exponente menos uno.

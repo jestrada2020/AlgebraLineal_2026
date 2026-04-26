@@ -1,0 +1,5 @@
+Teorema del cambio de base para transformaciones lineales.
+
+Cuando cambiamos las bases del dominio y del codominio, la matriz asociada a una transformación lineal cambia de una manera muy específica. La nueva matriz es igual a la matriz de cambio de base en el codominio, multiplicada por la matriz original de T, multiplicada por la matriz de cambio de base en el dominio.
+
+Es decir, rodeas la matriz original con las matrices de transición que convierten coordenadas de las nuevas bases a las viejas bases. Este teorema es crucial porque nos dice exactamente cómo se transforma la representación matricial cuando cambiamos nuestro sistema de coordenadas, permitiéndonos elegir las bases que simplifiquen más la matriz.

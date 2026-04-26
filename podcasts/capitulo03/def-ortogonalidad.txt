@@ -1,0 +1,1 @@
+Definición: Ortogonalidad. Dos vectores son ortogonales, o perpendiculares, cuando su producto punto es cero. Geométricamente, esto significa que forman un ángulo de noventa grados. La ortogonalidad es uno de los conceptos más importantes del álgebra lineal, con aplicaciones en proyecciones, bases ortonormales y mucho más.

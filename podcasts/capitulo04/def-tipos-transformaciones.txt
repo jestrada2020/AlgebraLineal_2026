@@ -1,0 +1,5 @@
+Definición de transformaciones inyectivas, sobreyectivas y biyectivas.
+
+Una transformación lineal T es inyectiva, o uno a uno, si vectores distintos en el dominio siempre producen vectores distintos en la imagen. Equivalentemente, si T de u es igual a T de v, entonces u debe ser igual a v. No hay colisiones.
+
+T es sobreyectiva, o sobre, si su imagen es todo el espacio de llegada W. Todos los vectores de W son alcanzables. T es biyectiva si es inyectiva y sobreyectiva al mismo tiempo. Una transformación biyectiva establece una correspondencia perfecta entre los vectores de V y los de W, sin perder ni repetir información.

@@ -1,0 +1,1 @@
+Definición: Operaciones con vectores. En R n definimos dos operaciones básicas. La suma vectorial se hace componente a componente: sumas la primera con la primera, la segunda con la segunda, y así sucesivamente. El producto por escalar multiplica cada componente por un número real. Estas operaciones hacen que R n se comporte como una estructura algebraica muy rica.

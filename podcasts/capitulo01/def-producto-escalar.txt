@@ -1,0 +1,1 @@
+Definición: Producto por escalar. Multiplicar una matriz por un número real, llamado escalar, significa multiplicar cada elemento de la matriz por ese número. Es una operación distributiva respecto a la suma de matrices, y nos permite escalar cualquier matriz tanto como queramos.

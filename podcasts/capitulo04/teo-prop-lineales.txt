@@ -1,0 +1,5 @@
+Teorema de propiedades de las transformaciones lineales.
+
+Las transformaciones lineales tienen propiedades naturales que se derivan directamente de su definición. Primero, toda transformación lineal siempre manda el vector cero del espacio de partida al vector cero del espacio de llegada. Es decir, T de cero es cero.
+
+Segundo, la transformación del vector menos v es igual a menos la transformación de v. Esto se sigue de la homogeneidad con el escalar menos uno. Tercero, y muy importante, una transformación lineal respeta combinaciones lineales arbitrarias: T de c uno por v uno más c dos por v dos, y así sucesivamente, es igual a la misma combinación lineal pero aplicando T a cada vector. Esto significa que si conoces T en una base, la conoces en todo el espacio.

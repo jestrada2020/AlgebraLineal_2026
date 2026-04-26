@@ -1,0 +1,3 @@
+Definición de matriz de adyacencia de una gráfica.
+
+Una gráfica no dirigida consiste en un conjunto de vértices y un conjunto de aristas que conectan pares de vértices. Su matriz de adyacencia A es una matriz cuadrada donde la entrada en la posición i, j vale uno si existe una arista entre los vértices i y j, y cero en caso contrario. Para gráficas no dirigidas, esta matriz es simétrica. La matriz de adyacencia encapsula toda la información de conectividad de la gráfica y permite aplicar herramientas del álgebra lineal para analizar propiedades como caminos, ciclos, centralidad y comunidades. Es el puente fundamental entre la teoría de gráficas y el álgebra lineal.

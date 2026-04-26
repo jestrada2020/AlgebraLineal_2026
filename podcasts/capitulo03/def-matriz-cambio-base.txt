@@ -1,0 +1,1 @@
+Definición: Matriz de cambio de base. Cuando tenemos dos bases diferentes para el mismo espacio, la matriz de cambio de base nos permite convertir las coordenadas de un vector de una base a la otra. Cada columna de esta matriz contiene las coordenadas de un vector de la primera base expresado en la segunda base.

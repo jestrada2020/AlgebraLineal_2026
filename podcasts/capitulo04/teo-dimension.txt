@@ -1,0 +1,5 @@
+Teorema de la dimensión para transformaciones lineales.
+
+Este es uno de los teoremas más importantes del álgebra lineal. Si V es un espacio de dimensión finita y T es una transformación lineal de V a W, entonces la dimensión de V es igual a la dimensión del núcleo de T más la dimensión de la imagen de T.
+
+La dimensión de la imagen se llama rango de T, y la dimensión del núcleo se llama nulidad de T. El teorema nos dice que cuanto más grande es el núcleo, más pequeña es la imagen, y viceversa. Es como una balanza: la información que no se pierde en el núcleo se transfiere a la imagen. La suma de ambas dimensiones siempre recupera la dimensión del espacio original.

@@ -1,0 +1,5 @@
+Definición del núcleo de una transformación lineal.
+
+El núcleo de una transformación lineal T que va de V a W es el conjunto de todos los vectores en V que T manda al vector cero de W. Se denota como núcleo de T o kernel de T.
+
+En otras palabras, son las entradas que se pierden en la transformación, las que se aplastan hasta el origen. El núcleo mide cuánta información se pierde al aplicar T. Si el núcleo solo contiene al vector cero, entonces T es inyectiva, porque vectores distintos no pueden terminar en el mismo lugar. El núcleo es siempre un subespacio del dominio V.

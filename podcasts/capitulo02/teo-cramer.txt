@@ -1,0 +1,5 @@
+Teorema de la regla de Cramer para resolver sistemas de ecuaciones lineales.
+
+La regla de Cramer nos da una forma directa de resolver un sistema de n ecuaciones con n incógnitas, siempre que el determinante de la matriz de coeficientes sea distinto de cero. La solución para cada variable x sub i es una fracción: el numerador es el determinante de una matriz especial A sub i, y el denominador es el determinante de A.
+
+La matriz A sub i se construye reemplazando la columna i de la matriz original por el vector de términos independientes. Es una fórmula muy elegante y teóricamente valiosa, aunque para sistemas grandes resulta computacionalmente ineficiente comparada con la eliminación gaussiana, porque requiere calcular muchos determinantes.

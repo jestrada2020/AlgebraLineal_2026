@@ -1,0 +1,1 @@
+Definición: Base. Una base de un espacio vectorial es un conjunto de vectores que cumple dos condiciones: son linealmente independientes, y generan todo el espacio. Es decir, cualquier vector del espacio puede escribirse de forma única como combinación lineal de los vectores de la base. Una base es como un sistema de coordenadas para el espacio.

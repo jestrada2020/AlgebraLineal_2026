@@ -1,0 +1,5 @@
+Definición de menor y cofactor de una matriz cuadrada.
+
+Imagina que tienes una matriz cuadrada de tamaño n por n. Si eliges un elemento específico, digamos el que está en la fila i y la columna j, puedes crear una matriz más pequeña borrando esa fila y esa columna. El determinante de esta matriz reducida se llama el menor del elemento, y se denota como M sub i j.
+
+Ahora, el cofactor es simplemente ese menor con un signo especial. Se calcula como menos uno elevado a la potencia i más j, multiplicado por el menor. Básicamente, el signo alterna según la posición del elemento, como un tablero de ajedrez. Los cofactores son la clave para calcular determinantes de matrices grandes de forma recursiva.

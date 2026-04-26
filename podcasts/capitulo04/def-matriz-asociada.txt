@@ -1,0 +1,5 @@
+Definición de la matriz asociada a una transformación lineal.
+
+Dada una transformación lineal T de V a W, y dadas bases para ambos espacios, podemos representar T mediante una matriz. La matriz asociada a T respecto a esas bases se construye columna por columna: la j-ésima columna contiene las coordenadas de T aplicado al j-ésimo vector de la base de V, pero expresadas respecto a la base de W.
+
+Es decir, transformas cada vector de la base del dominio y escribes el resultado como combinación lineal de la base del codominio. Los coeficientes forman las columnas de la matriz. Esta matriz nos permite calcular T usando multiplicación matricial, convirtiendo una transformación abstracta en una operación concreta y computable.

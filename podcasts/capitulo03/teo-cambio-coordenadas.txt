@@ -1,0 +1,1 @@
+Teorema: Cambio de coordenadas. Si multiplicamos el vector de coordenadas en una base por la matriz de cambio de base, obtenemos el vector de coordenadas en la otra base. La matriz de cambio de base es siempre invertible, y su inversa es la matriz de cambio en sentido contrario. Este teorema nos permite cambiar de sistema de coordenadas de forma sistemática.

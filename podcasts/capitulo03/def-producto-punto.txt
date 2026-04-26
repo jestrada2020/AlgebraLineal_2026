@@ -1,0 +1,1 @@
+Definición: Producto punto. El producto punto de dos vectores es un número real que se obtiene multiplicando las componentes correspondientes y sumando los resultados. Es decir, multiplicas la primera con la primera, la segunda con la segunda, sumas todo, y obtienes un escalar. Esta operación es fundamental porque nos permite definir longitudes, ángulos y perpendicularidad.

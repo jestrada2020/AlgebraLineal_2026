@@ -1,0 +1,3 @@
+Definición de producto interior.
+
+Un producto interior es una operación que toma dos vectores y devuelve un número real. Es como una generalización del producto punto que ya conoces. Para que una función sea un producto interior, debe cumplir cuatro propiedades: simetría, es decir, el orden de los vectores no importa; linealidad, que permite distribuir respecto a sumas y escalares; positividad, el producto de un vector consigo mismo siempre da un número mayor o igual a cero; y definida positiva, que garantiza que el único vector con norma cero es el vector cero. Un espacio con producto interior se llama espacio pre-Hilbert. Piensa en ello como dotar a un espacio vectorial de una noción de ángulo y longitud.

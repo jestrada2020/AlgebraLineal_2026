@@ -1,0 +1,1 @@
+Definición: Norma. La norma de un vector es su longitud o magnitud. Se calcula como la raíz cuadrada de la suma de los cuadrados de sus componentes. Es la generalización del teorema de Pitágoras a n dimensiones. Un vector con norma igual a uno se llama vector unitario.

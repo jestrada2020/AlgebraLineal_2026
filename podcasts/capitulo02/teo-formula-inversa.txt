@@ -1,0 +1,5 @@
+Teorema de la fórmula para calcular la matriz inversa.
+
+Si una matriz es invertible, es decir, si su determinante es distinto de cero, entonces su inversa se puede calcular usando una fórmula explícita y elegante. La inversa de A es igual a uno sobre el determinante de A, multiplicado por la matriz adjunta de A.
+
+Esta fórmula es teóricamente muy importante porque muestra exactamente cómo se construye la inversa a partir del determinante y los cofactores. Para matrices pequeñas, como las de dos por dos, es especialmente práctica. Recuerda que primero debes verificar que el determinante no sea cero; de lo contrario, la matriz no tiene inversa y la fórmula no tiene sentido.

@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es" xml:lang="es">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Capítulo 5 Transformaciones Lineales | Curso de Álgebra Lineal</title>
+  <meta name="description" content="Curso completo de Álgebra Lineal para segundo año de universidad en ciencias exactas e ingeniería. Incluye sistemas de ecuaciones, matrices, determinantes, espacios vectoriales, transformaciones lineales, ortogonalidad, valores propios y aplicaciones." />
+  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Capítulo 5 Transformaciones Lineales | Curso de Álgebra Lineal" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="Curso completo de Álgebra Lineal para segundo año de universidad en ciencias exactas e ingeniería. Incluye sistemas de ecuaciones, matrices, determinantes, espacios vectoriales, transformaciones lineales, ortogonalidad, valores propios y aplicaciones." />
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Capítulo 5 Transformaciones Lineales | Curso de Álgebra Lineal" />
+  
+  <meta name="twitter:description" content="Curso completo de Álgebra Lineal para segundo año de universidad en ciencias exactas e ingeniería. Incluye sistemas de ecuaciones, matrices, determinantes, espacios vectoriales, transformaciones lineales, ortogonalidad, valores propios y aplicaciones." />
+  
+
+<meta name="author" content="John Jairo Estrada Alvarez" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="espacios.html"/>
+<link rel="next" href="ortogonalidad.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<meta name="description" content="Curso completo de Álgebra Lineal para segundo año de universidad en ciencias exactas e ingeniería.">
+<meta name="author" content="John Jairo Estrada Alvarez">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Curso de Álgebra Lineal</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Prerrequisitos y Notación</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#requisitos-previos"><i class="fa fa-check"></i><b>1.1</b> Requisitos Previos</a></li>
+<li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#notación-matemática"><i class="fa fa-check"></i><b>1.2</b> Notación Matemática</a></li>
+<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#estructura-del-curso"><i class="fa fa-check"></i><b>1.3</b> Estructura del Curso</a></li>
+<li class="chapter" data-level="1.4" data-path="index.html"><a href="index.html#bibliografía-recomendada"><i class="fa fa-check"></i><b>1.4</b> Bibliografía Recomendada</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="sistemas.html"><a href="sistemas.html"><i class="fa fa-check"></i><b>2</b> Sistemas de Ecuaciones Lineales y Matrices</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="sistemas.html"><a href="sistemas.html#ecuaciones-lineales"><i class="fa fa-check"></i><b>2.1</b> Ecuaciones Lineales</a></li>
+<li class="chapter" data-level="2.2" data-path="sistemas.html"><a href="sistemas.html#sistemas-de-ecuaciones-lineales"><i class="fa fa-check"></i><b>2.2</b> Sistemas de Ecuaciones Lineales</a>
+<ul>
+<li class="chapter" data-level="2.2.1" data-path="sistemas.html"><a href="sistemas.html#clasificación-de-sistemas-lineales"><i class="fa fa-check"></i><b>2.2.1</b> Clasificación de Sistemas Lineales</a></li>
+</ul></li>
+<li class="chapter" data-level="2.3" data-path="sistemas.html"><a href="sistemas.html#matrices"><i class="fa fa-check"></i><b>2.3</b> Matrices</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="sistemas.html"><a href="sistemas.html#matriz-aumentada-de-un-sistema"><i class="fa fa-check"></i><b>2.3.1</b> Matriz Aumentada de un Sistema</a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="sistemas.html"><a href="sistemas.html#operaciones-elementales-de-fila"><i class="fa fa-check"></i><b>2.4</b> Operaciones Elementales de Fila</a></li>
+<li class="chapter" data-level="2.5" data-path="sistemas.html"><a href="sistemas.html#forma-escalonada-y-escalonada-reducida"><i class="fa fa-check"></i><b>2.5</b> Forma Escalonada y Escalonada Reducida</a></li>
+<li class="chapter" data-level="2.6" data-path="sistemas.html"><a href="sistemas.html#eliminación-de-gauss-y-gauss-jordan"><i class="fa fa-check"></i><b>2.6</b> Eliminación de Gauss y Gauss-Jordan</a></li>
+<li class="chapter" data-level="2.7" data-path="sistemas.html"><a href="sistemas.html#operaciones-con-matrices"><i class="fa fa-check"></i><b>2.7</b> Operaciones con Matrices</a></li>
+<li class="chapter" data-level="2.8" data-path="sistemas.html"><a href="sistemas.html#matriz-transpuesta"><i class="fa fa-check"></i><b>2.8</b> Matriz Transpuesta</a></li>
+<li class="chapter" data-level="2.9" data-path="sistemas.html"><a href="sistemas.html#matriz-inversa"><i class="fa fa-check"></i><b>2.9</b> Matriz Inversa</a>
+<ul>
+<li class="chapter" data-level="2.9.1" data-path="sistemas.html"><a href="sistemas.html#cálculo-de-la-inversa-por-eliminación-gaussiana"><i class="fa fa-check"></i><b>2.9.1</b> Cálculo de la Inversa por Eliminación Gaussiana</a></li>
+</ul></li>
+<li class="chapter" data-level="2.10" data-path="sistemas.html"><a href="sistemas.html#ejercicios"><i class="fa fa-check"></i><b>2.10</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="determinantes.html"><a href="determinantes.html"><i class="fa fa-check"></i><b>3</b> Determinantes</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="determinantes.html"><a href="determinantes.html#definición-de-determinante"><i class="fa fa-check"></i><b>3.1</b> Definición de Determinante</a></li>
+<li class="chapter" data-level="3.2" data-path="determinantes.html"><a href="determinantes.html#propiedades-fundamentales-del-determinante"><i class="fa fa-check"></i><b>3.2</b> Propiedades Fundamentales del Determinante</a></li>
+<li class="chapter" data-level="3.3" data-path="determinantes.html"><a href="determinantes.html#determinante-y-matriz-inversa"><i class="fa fa-check"></i><b>3.3</b> Determinante y Matriz Inversa</a></li>
+<li class="chapter" data-level="3.4" data-path="determinantes.html"><a href="determinantes.html#regla-de-cramer"><i class="fa fa-check"></i><b>3.4</b> Regla de Cramer</a></li>
+<li class="chapter" data-level="3.5" data-path="determinantes.html"><a href="determinantes.html#cálculo-de-determinantes-por-eliminación-gaussiana"><i class="fa fa-check"></i><b>3.5</b> Cálculo de Determinantes por Eliminación Gaussiana</a></li>
+<li class="chapter" data-level="3.6" data-path="determinantes.html"><a href="determinantes.html#ejercicios-1"><i class="fa fa-check"></i><b>3.6</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="espacios.html"><a href="espacios.html"><i class="fa fa-check"></i><b>4</b> Vectores y Espacios Vectoriales</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="espacios.html"><a href="espacios.html#vectores-en-mathbbrn"><i class="fa fa-check"></i><b>4.1</b> Vectores en <span class="math inline">\(\mathbb{R}^n\)</span></a>
+<ul>
+<li class="chapter" data-level="4.1.1" data-path="espacios.html"><a href="espacios.html#operaciones-con-vectores"><i class="fa fa-check"></i><b>4.1.1</b> Operaciones con Vectores</a></li>
+<li class="chapter" data-level="4.1.2" data-path="espacios.html"><a href="espacios.html#producto-punto-y-norma"><i class="fa fa-check"></i><b>4.1.2</b> Producto Punto y Norma</a></li>
+</ul></li>
+<li class="chapter" data-level="4.2" data-path="espacios.html"><a href="espacios.html#definición-de-espacio-vectorial"><i class="fa fa-check"></i><b>4.2</b> Definición de Espacio Vectorial</a></li>
+<li class="chapter" data-level="4.3" data-path="espacios.html"><a href="espacios.html#subespacios-vectoriales"><i class="fa fa-check"></i><b>4.3</b> Subespacios Vectoriales</a></li>
+<li class="chapter" data-level="4.4" data-path="espacios.html"><a href="espacios.html#combinaciones-lineales-y-espacio-generado"><i class="fa fa-check"></i><b>4.4</b> Combinaciones Lineales y Espacio Generado</a></li>
+<li class="chapter" data-level="4.5" data-path="espacios.html"><a href="espacios.html#independencia-lineal"><i class="fa fa-check"></i><b>4.5</b> Independencia Lineal</a></li>
+<li class="chapter" data-level="4.6" data-path="espacios.html"><a href="espacios.html#base-y-dimensión"><i class="fa fa-check"></i><b>4.6</b> Base y Dimensión</a></li>
+<li class="chapter" data-level="4.7" data-path="espacios.html"><a href="espacios.html#cambio-de-base"><i class="fa fa-check"></i><b>4.7</b> Cambio de Base</a></li>
+<li class="chapter" data-level="4.8" data-path="espacios.html"><a href="espacios.html#ejercicios-2"><i class="fa fa-check"></i><b>4.8</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="transformaciones.html"><a href="transformaciones.html"><i class="fa fa-check"></i><b>5</b> Transformaciones Lineales</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="transformaciones.html"><a href="transformaciones.html#definición-y-ejemplos"><i class="fa fa-check"></i><b>5.1</b> Definición y Ejemplos</a></li>
+<li class="chapter" data-level="5.2" data-path="transformaciones.html"><a href="transformaciones.html#propiedades-de-las-transformaciones-lineales"><i class="fa fa-check"></i><b>5.2</b> Propiedades de las Transformaciones Lineales</a></li>
+<li class="chapter" data-level="5.3" data-path="transformaciones.html"><a href="transformaciones.html#núcleo-e-imagen"><i class="fa fa-check"></i><b>5.3</b> Núcleo e Imagen</a></li>
+<li class="chapter" data-level="5.4" data-path="transformaciones.html"><a href="transformaciones.html#teorema-de-la-dimensión"><i class="fa fa-check"></i><b>5.4</b> Teorema de la Dimensión</a></li>
+<li class="chapter" data-level="5.5" data-path="transformaciones.html"><a href="transformaciones.html#transformaciones-inyectivas-sobreyectivas-y-biyectivas"><i class="fa fa-check"></i><b>5.5</b> Transformaciones Inyectivas, Sobreyectivas y Biyectivas</a></li>
+<li class="chapter" data-level="5.6" data-path="transformaciones.html"><a href="transformaciones.html#matriz-asociada-a-una-transformación-lineal"><i class="fa fa-check"></i><b>5.6</b> Matriz Asociada a una Transformación Lineal</a></li>
+<li class="chapter" data-level="5.7" data-path="transformaciones.html"><a href="transformaciones.html#cambio-de-base-para-transformaciones"><i class="fa fa-check"></i><b>5.7</b> Cambio de Base para Transformaciones</a></li>
+<li class="chapter" data-level="5.8" data-path="transformaciones.html"><a href="transformaciones.html#ejercicios-3"><i class="fa fa-check"></i><b>5.8</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="ortogonalidad.html"><a href="ortogonalidad.html"><i class="fa fa-check"></i><b>6</b> Espacios con Producto Interior y Ortogonalidad</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="ortogonalidad.html"><a href="ortogonalidad.html#producto-interior"><i class="fa fa-check"></i><b>6.1</b> Producto Interior</a></li>
+<li class="chapter" data-level="6.2" data-path="ortogonalidad.html"><a href="ortogonalidad.html#norma-y-distancia"><i class="fa fa-check"></i><b>6.2</b> Norma y Distancia</a></li>
+<li class="chapter" data-level="6.3" data-path="ortogonalidad.html"><a href="ortogonalidad.html#ortogonalidad-y-conjuntos-ortogonales"><i class="fa fa-check"></i><b>6.3</b> Ortogonalidad y Conjuntos Ortogonales</a></li>
+<li class="chapter" data-level="6.4" data-path="ortogonalidad.html"><a href="ortogonalidad.html#proyecciones-ortogonales"><i class="fa fa-check"></i><b>6.4</b> Proyecciones Ortogonales</a></li>
+<li class="chapter" data-level="6.5" data-path="ortogonalidad.html"><a href="ortogonalidad.html#complemento-ortogonal"><i class="fa fa-check"></i><b>6.5</b> Complemento Ortogonal</a></li>
+<li class="chapter" data-level="6.6" data-path="ortogonalidad.html"><a href="ortogonalidad.html#proceso-de-gram-schmidt"><i class="fa fa-check"></i><b>6.6</b> Proceso de Gram-Schmidt</a></li>
+<li class="chapter" data-level="6.7" data-path="ortogonalidad.html"><a href="ortogonalidad.html#descomposición-qr"><i class="fa fa-check"></i><b>6.7</b> Descomposición QR</a></li>
+<li class="chapter" data-level="6.8" data-path="ortogonalidad.html"><a href="ortogonalidad.html#mínimos-cuadrados"><i class="fa fa-check"></i><b>6.8</b> Mínimos Cuadrados</a></li>
+<li class="chapter" data-level="6.9" data-path="ortogonalidad.html"><a href="ortogonalidad.html#ejercicios-4"><i class="fa fa-check"></i><b>6.9</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="valores-propios.html"><a href="valores-propios.html"><i class="fa fa-check"></i><b>7</b> Valores y Vectores Propios</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="valores-propios.html"><a href="valores-propios.html#definición-y-cálculo"><i class="fa fa-check"></i><b>7.1</b> Definición y Cálculo</a></li>
+<li class="chapter" data-level="7.2" data-path="valores-propios.html"><a href="valores-propios.html#propiedades-de-los-valores-propios"><i class="fa fa-check"></i><b>7.2</b> Propiedades de los Valores Propios</a></li>
+<li class="chapter" data-level="7.3" data-path="valores-propios.html"><a href="valores-propios.html#multiplicidad-algebraica-y-geométrica"><i class="fa fa-check"></i><b>7.3</b> Multiplicidad Algebraica y Geométrica</a></li>
+<li class="chapter" data-level="7.4" data-path="valores-propios.html"><a href="valores-propios.html#diagonalización-de-matrices"><i class="fa fa-check"></i><b>7.4</b> Diagonalización de Matrices</a></li>
+<li class="chapter" data-level="7.5" data-path="valores-propios.html"><a href="valores-propios.html#matrices-simétricas-y-diagonalización-ortogonal"><i class="fa fa-check"></i><b>7.5</b> Matrices Simétricas y Diagonalización Ortogonal</a></li>
+<li class="chapter" data-level="7.6" data-path="valores-propios.html"><a href="valores-propios.html#formas-cuadráticas"><i class="fa fa-check"></i><b>7.6</b> Formas Cuadráticas</a></li>
+<li class="chapter" data-level="7.7" data-path="valores-propios.html"><a href="valores-propios.html#ejercicios-5"><i class="fa fa-check"></i><b>7.7</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="aplicaciones.html"><a href="aplicaciones.html"><i class="fa fa-check"></i><b>8</b> Aplicaciones de la Álgebra Lineal</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="aplicaciones.html"><a href="aplicaciones.html#circuitos-eléctricos-y-leyes-de-kirchhoff"><i class="fa fa-check"></i><b>8.1</b> Circuitos Eléctricos y Leyes de Kirchhoff</a></li>
+<li class="chapter" data-level="8.2" data-path="aplicaciones.html"><a href="aplicaciones.html#cadenas-de-markov"><i class="fa fa-check"></i><b>8.2</b> Cadenas de Markov</a></li>
+<li class="chapter" data-level="8.3" data-path="aplicaciones.html"><a href="aplicaciones.html#descomposición-en-valores-singulares-svd"><i class="fa fa-check"></i><b>8.3</b> Descomposición en Valores Singulares (SVD)</a></li>
+<li class="chapter" data-level="8.4" data-path="aplicaciones.html"><a href="aplicaciones.html#compresión-de-imágenes-con-svd"><i class="fa fa-check"></i><b>8.4</b> Compresión de Imágenes con SVD</a></li>
+<li class="chapter" data-level="8.5" data-path="aplicaciones.html"><a href="aplicaciones.html#teoría-de-gráficas-y-matrices-de-adyacencia"><i class="fa fa-check"></i><b>8.5</b> Teoría de Gráficas y Matrices de Adyacencia</a></li>
+<li class="chapter" data-level="8.6" data-path="aplicaciones.html"><a href="aplicaciones.html#sistemas-dinámicos-lineales"><i class="fa fa-check"></i><b>8.6</b> Sistemas Dinámicos Lineales</a></li>
+<li class="chapter" data-level="8.7" data-path="aplicaciones.html"><a href="aplicaciones.html#ejercicios-6"><i class="fa fa-check"></i><b>8.7</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="herramientas.html"><a href="herramientas.html"><i class="fa fa-check"></i><b>9</b> Herramientas Interactivas</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="herramientas.html"><a href="herramientas.html#operaciones-con-matrices-1"><i class="fa fa-check"></i><b>9.1</b> Operaciones con Matrices</a></li>
+<li class="chapter" data-level="9.2" data-path="herramientas.html"><a href="herramientas.html#sistemas-de-ecuaciones-y-métodos-numéricos"><i class="fa fa-check"></i><b>9.2</b> Sistemas de Ecuaciones y Métodos Numéricos</a></li>
+<li class="chapter" data-level="9.3" data-path="herramientas.html"><a href="herramientas.html#determinantes-1"><i class="fa fa-check"></i><b>9.3</b> Determinantes</a></li>
+<li class="chapter" data-level="9.4" data-path="herramientas.html"><a href="herramientas.html#valores-y-vectores-propios"><i class="fa fa-check"></i><b>9.4</b> Valores y Vectores Propios</a></li>
+<li class="chapter" data-level="9.5" data-path="herramientas.html"><a href="herramientas.html#visualización-con-geogebra"><i class="fa fa-check"></i><b>9.5</b> Visualización con GeoGebra</a></li>
+<li class="chapter" data-level="9.6" data-path="herramientas.html"><a href="herramientas.html#nota-de-uso"><i class="fa fa-check"></i><b>9.6</b> Nota de uso</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="referencias.html"><a href="referencias.html"><i class="fa fa-check"></i>Referencias</a></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Publicado con bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Curso de Álgebra Lineal</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="transformaciones" class="section level1 hasAnchor" number="5">
+<h1><span class="header-section-number">Capítulo 5</span> Transformaciones Lineales<a href="transformaciones.html#transformaciones" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>Las <strong>transformaciones lineales</strong> son las funciones entre espacios vectoriales que preservan la estructura algebraica (suma y producto por escalar). Constituyen el objeto de estudio fundamental del Álgebra Lineal y aparecen naturalmente en geometría, ecuaciones diferenciales, análisis funcional y muchas otras áreas.</p>
+<div id="definición-y-ejemplos" class="section level2 hasAnchor" number="5.1">
+<h2><span class="header-section-number">5.1</span> Definición y Ejemplos<a href="transformaciones.html#definición-y-ejemplos" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="definition">
+<p><span id="def:def-transformacion-lineal" class="definition"><strong>Definición 5.1  </strong></span>Sean <span class="math inline">\(V\)</span> y <span class="math inline">\(W\)</span> espacios vectoriales sobre el mismo campo <span class="math inline">\(\mathbb{F}\)</span>. Una función <span class="math inline">\(T: V \rightarrow W\)</span> es una <strong>transformación lineal</strong> (o aplicación lineal, o homomorfismo) si para todo <span class="math inline">\(\mathbf{u}, \mathbf{v} \in V\)</span> y todo <span class="math inline">\(c \in \mathbb{F}\)</span>:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Aditividad:</strong> <span class="math inline">\(T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v})\)</span></li>
+<li><strong>Homogeneidad:</strong> <span class="math inline">\(T(c\mathbf{v}) = cT(\mathbf{v})\)</span></li>
+</ol>
+<p>Equivalentemente, <span class="math inline">\(T\)</span> es lineal si:
+<span class="math display">\[T(c\mathbf{u} + \mathbf{v}) = cT(\mathbf{u}) + T(\mathbf{v})\]</span></p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo04/def-transformacion-lineal.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="example">
+<p><span id="exm:ej-transformaciones-basicas" class="example"><strong>Ejemplo 5.1  </strong></span>Las siguientes son transformaciones lineales importantes:</p>
+<ol style="list-style-type: decimal">
+<li><p><strong>Transformación cero:</strong> <span class="math inline">\(T: V \rightarrow W\)</span> definida por <span class="math inline">\(T(\mathbf{v}) = \mathbf{0}\)</span> para todo <span class="math inline">\(\mathbf{v} \in V\)</span>.</p></li>
+<li><p><strong>Transformación identidad:</strong> <span class="math inline">\(I_V: V \rightarrow V\)</span> definida por <span class="math inline">\(I_V(\mathbf{v}) = \mathbf{v}\)</span>.</p></li>
+<li><p><strong>Multiplicación por matriz:</strong> Si <span class="math inline">\(A \in M_{m \times n}(\mathbb{R})\)</span>, entonces <span class="math inline">\(T: \mathbb{R}^n \rightarrow \mathbb{R}^m\)</span> definida por <span class="math inline">\(T(\mathbf{x}) = A\mathbf{x}\)</span> es lineal.</p></li>
+<li><p><strong>Derivación:</strong> <span class="math inline">\(D: P_n(\mathbb{R}) \rightarrow P_{n-1}(\mathbb{R})\)</span> definida por <span class="math inline">\(D(p) = p&#39;\)</span>.</p></li>
+<li><p><strong>Integración:</strong> <span class="math inline">\(T: C[a, b] \rightarrow \mathbb{R}\)</span> definida por <span class="math inline">\(T(f) = \int_a^b f(x)\, dx\)</span>.</p></li>
+</ol>
+</div>
+<div class="example">
+<p><span id="exm:ej-verificacion" class="example"><strong>Ejemplo 5.2  </strong></span>Verifique que <span class="math inline">\(T: \mathbb{R}^2 \rightarrow \mathbb{R}^3\)</span> definida por <span class="math inline">\(T(x, y) = (x + y, x - y, 2x)\)</span> es una transformación lineal.</p>
+<p><strong>Solución:</strong> Sean <span class="math inline">\(\mathbf{u} = (x_1, y_1)\)</span>, <span class="math inline">\(\mathbf{v} = (x_2, y_2)\)</span> y <span class="math inline">\(c \in \mathbb{R}\)</span>.</p>
+<p><span class="math display">\[T(c\mathbf{u} + \mathbf{v}) = T(cx_1 + x_2, cy_1 + y_2)\]</span>
+<span class="math display">\[= (cx_1 + x_2 + cy_1 + y_2, cx_1 + x_2 - cy_1 - y_2, 2(cx_1 + x_2))\]</span>
+<span class="math display">\[= c(x_1 + y_1, x_1 - y_1, 2x_1) + (x_2 + y_2, x_2 - y_2, 2x_2)\]</span>
+<span class="math display">\[= cT(\mathbf{u}) + T(\mathbf{v})\]</span></p>
+<p>Por tanto, <span class="math inline">\(T\)</span> es lineal.</p>
+</div>
+</div>
+<div id="propiedades-de-las-transformaciones-lineales" class="section level2 hasAnchor" number="5.2">
+<h2><span class="header-section-number">5.2</span> Propiedades de las Transformaciones Lineales<a href="transformaciones.html#propiedades-de-las-transformaciones-lineales" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="theorem">
+<p><span id="thm:teo-prop-lineales" class="theorem"><strong>Teorema 5.1  </strong></span>Sea <span class="math inline">\(T: V \rightarrow W\)</span> una transformación lineal. Entonces:</p>
+<ol style="list-style-type: decimal">
+<li><span class="math inline">\(T(\mathbf{0}_V) = \mathbf{0}_W\)</span></li>
+<li><span class="math inline">\(T(-\mathbf{v}) = -T(\mathbf{v})\)</span> para todo <span class="math inline">\(\mathbf{v} \in V\)</span></li>
+<li><span class="math inline">\(T(c_1 \mathbf{v}_1 + c_2 \mathbf{v}_2 + \cdots + c_n \mathbf{v}_n) = c_1 T(\mathbf{v}_1) + c_2 T(\mathbf{v}_2) + \cdots + c_n T(\mathbf{v}_n)\)</span></li>
+</ol>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo04/teo-prop-lineales.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="proof">
+<p><span id="unlabeled-div-17" class="proof"><em>Demostración</em>. </span>Para (1): <span class="math inline">\(T(\mathbf{0}) = T(0 \cdot \mathbf{0}) = 0 \cdot T(\mathbf{0}) = \mathbf{0}\)</span>.</p>
+<p>Para (2): <span class="math inline">\(T(-\mathbf{v}) = T((-1)\mathbf{v}) = (-1)T(\mathbf{v}) = -T(\mathbf{v})\)</span>.</p>
+<p>Para (3): Se prueba por inducción usando la aditividad y homogeneidad.</p>
+</div>
+</div>
+<div id="núcleo-e-imagen" class="section level2 hasAnchor" number="5.3">
+<h2><span class="header-section-number">5.3</span> Núcleo e Imagen<a href="transformaciones.html#núcleo-e-imagen" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="definition">
+<p><span id="def:def-nucleo" class="definition"><strong>Definición 5.2  </strong></span>El <strong>núcleo</strong> (o kernel) de una transformación lineal <span class="math inline">\(T: V \rightarrow W\)</span> es el conjunto:
+<span class="math display">\[\ker(T) = \{ \mathbf{v} \in V : T(\mathbf{v}) = \mathbf{0}_W \}\]</span></p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo04/def-nucleo.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="definition">
+<p><span id="def:def-imagen" class="definition"><strong>Definición 5.3  </strong></span>La <strong>imagen</strong> (o rango) de una transformación lineal <span class="math inline">\(T: V \rightarrow W\)</span> es el conjunto:
+<span class="math display">\[\text{Im}(T) = \{ T(\mathbf{v}) : \mathbf{v} \in V \}\]</span></p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo04/def-imagen.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="theorem">
+<p><span id="thm:teo-nucleo-imagen-subespacios" class="theorem"><strong>Teorema 5.2  </strong></span>Sea <span class="math inline">\(T: V \rightarrow W\)</span> una transformación lineal. Entonces:</p>
+<ol style="list-style-type: decimal">
+<li><span class="math inline">\(\ker(T)\)</span> es un subespacio de <span class="math inline">\(V\)</span>.</li>
+<li><span class="math inline">\(\text{Im}(T)\)</span> es un subespacio de <span class="math inline">\(W\)</span>.</li>
+</ol>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo04/teo-nucleo-imagen-subespacios.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="proof">
+<p><span id="unlabeled-div-18" class="proof"><em>Demostración</em>. </span>Para (1): Sean <span class="math inline">\(\mathbf{u}, \mathbf{v} \in \ker(T)\)</span> y <span class="math inline">\(c \in \mathbb{F}\)</span>. Entonces:
+<span class="math display">\[T(c\mathbf{u} + \mathbf{v}) = cT(\mathbf{u}) + T(\mathbf{v}) = c\mathbf{0} + \mathbf{0} = \mathbf{0}\]</span>
+Por tanto, <span class="math inline">\(c\mathbf{u} + \mathbf{v} \in \ker(T)\)</span>.</p>
+<p>Para (2): Sean <span class="math inline">\(\mathbf{w}_1, \mathbf{w}_2 \in \text{Im}(T)\)</span>. Existen <span class="math inline">\(\mathbf{v}_1, \mathbf{v}_2 \in V\)</span> tales que <span class="math inline">\(T(\mathbf{v}_1) = \mathbf{w}_1\)</span> y <span class="math inline">\(T(\mathbf{v}_2) = \mathbf{w}_2\)</span>. Entonces:
+<span class="math display">\[c\mathbf{w}_1 + \mathbf{w}_2 = cT(\mathbf{v}_1) + T(\mathbf{v}_2) = T(c\mathbf{v}_1 + \mathbf{v}_2) \in \text{Im}(T)\]</span></p>
+</div>
+<div class="example">
+<p><span id="exm:ej-nucleo-imagen" class="example"><strong>Ejemplo 5.3  </strong></span>Sea <span class="math inline">\(T: \mathbb{R}^3 \rightarrow \mathbb{R}^2\)</span> definida por <span class="math inline">\(T(x, y, z) = (x + y, y + z)\)</span>.</p>
+<p><strong>Núcleo:</strong> <span class="math inline">\(T(x, y, z) = (0, 0)\)</span> implica:
+<span class="math display">\[\begin{cases} x + y = 0 \\ y + z = 0 \end{cases}\]</span>
+De donde <span class="math inline">\(x = -y\)</span> y <span class="math inline">\(z = -y\)</span>. Así:
+<span class="math display">\[\ker(T) = \{ (-t, t, -t) : t \in \mathbb{R} \} = \text{gen}\{(-1, 1, -1)\}\]</span></p>
+<p><strong>Imagen:</strong> Dado <span class="math inline">\((a, b) \in \mathbb{R}^2\)</span>, buscamos <span class="math inline">\((x, y, z)\)</span> tal que <span class="math inline">\(x + y = a\)</span> y <span class="math inline">\(y + z = b\)</span>. Tomando <span class="math inline">\(y = 0\)</span>, <span class="math inline">\(x = a\)</span>, <span class="math inline">\(z = b\)</span>, tenemos <span class="math inline">\(T(a, 0, b) = (a, b)\)</span>. Por tanto, <span class="math inline">\(\text{Im}(T) = \mathbb{R}^2\)</span>.</p>
+</div>
+</div>
+<div id="teorema-de-la-dimensión" class="section level2 hasAnchor" number="5.4">
+<h2><span class="header-section-number">5.4</span> Teorema de la Dimensión<a href="transformaciones.html#teorema-de-la-dimensión" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="theorem">
+<p><span id="thm:teo-dimension" class="theorem"><strong>Teorema 5.3  </strong></span>Sea <span class="math inline">\(T: V \rightarrow W\)</span> una transformación lineal, donde <span class="math inline">\(V\)</span> es de dimensión finita. Entonces:
+<span class="math display">\[\dim(V) = \dim(\ker(T)) + \dim(\text{Im}(T))\]</span>
+El valor <span class="math inline">\(\dim(\text{Im}(T))\)</span> se llama <strong>rango</strong> de <span class="math inline">\(T\)</span>, y <span class="math inline">\(\dim(\ker(T))\)</span> se llama <strong>nulidad</strong> de <span class="math inline">\(T\)</span>.</p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo04/teo-dimension.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="example">
+<p><span id="exm:ej-teo-dimension" class="example"><strong>Ejemplo 5.4  </strong></span>Para el ejemplo anterior, <span class="math inline">\(\dim(\mathbb{R}^3) = 3\)</span>, <span class="math inline">\(\dim(\ker(T)) = 1\)</span> y <span class="math inline">\(\dim(\text{Im}(T)) = 2\)</span>. Se verifica que <span class="math inline">\(3 = 1 + 2\)</span>.</p>
+</div>
+</div>
+<div id="transformaciones-inyectivas-sobreyectivas-y-biyectivas" class="section level2 hasAnchor" number="5.5">
+<h2><span class="header-section-number">5.5</span> Transformaciones Inyectivas, Sobreyectivas y Biyectivas<a href="transformaciones.html#transformaciones-inyectivas-sobreyectivas-y-biyectivas" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="definition">
+<p><span id="def:def-tipos-transformaciones" class="definition"><strong>Definición 5.4  </strong></span>Sea <span class="math inline">\(T: V \rightarrow W\)</span> una transformación lineal:</p>
+<ul>
+<li><span class="math inline">\(T\)</span> es <strong>inyectiva</strong> (o uno a uno) si <span class="math inline">\(T(\mathbf{u}) = T(\mathbf{v})\)</span> implica <span class="math inline">\(\mathbf{u} = \mathbf{v}\)</span>.</li>
+<li><span class="math inline">\(T\)</span> es <strong>sobreyectiva</strong> (o sobre) si <span class="math inline">\(\text{Im}(T) = W\)</span>.</li>
+<li><span class="math inline">\(T\)</span> es <strong>biyectiva</strong> si es inyectiva y sobreyectiva.</li>
+</ul>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo04/def-tipos-transformaciones.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="theorem">
+<p><span id="thm:teo-inyectividad" class="theorem"><strong>Teorema 5.4  </strong></span>Sea <span class="math inline">\(T: V \rightarrow W\)</span> una transformación lineal. Entonces:</p>
+<ol style="list-style-type: decimal">
+<li><span class="math inline">\(T\)</span> es inyectiva si y solo si <span class="math inline">\(\ker(T) = \{ \mathbf{0} \}\)</span>.</li>
+<li>Si <span class="math inline">\(\dim(V) = \dim(W)\)</span>, entonces <span class="math inline">\(T\)</span> es inyectiva si y solo si es sobreyectiva.</li>
+</ol>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo04/teo-inyectividad.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="definition">
+<p><span id="def:def-isomorfismo" class="definition"><strong>Definición 5.5  </strong></span>Una transformación lineal biyectiva <span class="math inline">\(T: V \rightarrow W\)</span> se llama <strong>isomorfismo</strong>. Si existe un isomorfismo entre <span class="math inline">\(V\)</span> y <span class="math inline">\(W\)</span>, se dice que los espacios son <strong>isomorfos</strong>, denotado <span class="math inline">\(V \cong W\)</span>.</p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo04/def-isomorfismo.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="theorem">
+<p><span id="thm:teo-isomorfismo-dimension" class="theorem"><strong>Teorema 5.5  </strong></span>Dos espacios vectoriales de dimensión finita sobre el mismo campo son isomorfos si y solo si tienen la misma dimensión.</p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo04/teo-isomorfismo-dimension.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+</div>
+<div id="matriz-asociada-a-una-transformación-lineal" class="section level2 hasAnchor" number="5.6">
+<h2><span class="header-section-number">5.6</span> Matriz Asociada a una Transformación Lineal<a href="transformaciones.html#matriz-asociada-a-una-transformación-lineal" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="definition">
+<p><span id="def:def-matriz-asociada" class="definition"><strong>Definición 5.6  </strong></span>Sean <span class="math inline">\(V\)</span> y <span class="math inline">\(W\)</span> espacios vectoriales de dimensión finita con bases <span class="math inline">\(B = \{ \mathbf{v}_1, \ldots, \mathbf{v}_n \}\)</span> y <span class="math inline">\(B&#39; = \{ \mathbf{w}_1, \ldots, \mathbf{w}_m \}\)</span>, respectivamente. Sea <span class="math inline">\(T: V \rightarrow W\)</span> una transformación lineal. La <strong>matriz asociada a <span class="math inline">\(T\)</span></strong> respecto a las bases <span class="math inline">\(B\)</span> y <span class="math inline">\(B&#39;\)</span> es la matriz <span class="math inline">\(A = [T]_{B&#39;}^{B}\)</span> cuya <span class="math inline">\(j\)</span>-ésima columna contiene las coordenadas de <span class="math inline">\(T(\mathbf{v}_j)\)</span> respecto a la base <span class="math inline">\(B&#39;\)</span>.</p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo04/def-matriz-asociada.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="theorem">
+<p><span id="thm:teo-matriz-transformacion" class="theorem"><strong>Teorema 5.6  </strong></span>Con la notación anterior, para todo <span class="math inline">\(\mathbf{v} \in V\)</span>:
+<span class="math display">\[[T(\mathbf{v})]_{B&#39;} = [T]_{B&#39;}^{B} [\mathbf{v}]_B\]</span></p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo04/teo-matriz-transformacion.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="example">
+<p><span id="exm:ej-matriz-asociada" class="example"><strong>Ejemplo 5.5  </strong></span>Sea <span class="math inline">\(T: \mathbb{R}^2 \rightarrow \mathbb{R}^3\)</span> definida por <span class="math inline">\(T(x, y) = (x + y, x - y, 2x)\)</span>. Sea <span class="math inline">\(B\)</span> la base canónica de <span class="math inline">\(\mathbb{R}^2\)</span> y <span class="math inline">\(B&#39;\)</span> la base canónica de <span class="math inline">\(\mathbb{R}^3\)</span>.</p>
+<p>Calculamos:
+- <span class="math inline">\(T(1, 0) = (1, 1, 2)\)</span>
+- <span class="math inline">\(T(0, 1) = (1, -1, 0)\)</span></p>
+<p>Por tanto:
+<span class="math display">\[[T]_{B&#39;}^{B} = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \\ 2 &amp; 0 \end{bmatrix}\]</span></p>
+</div>
+</div>
+<div id="cambio-de-base-para-transformaciones" class="section level2 hasAnchor" number="5.7">
+<h2><span class="header-section-number">5.7</span> Cambio de Base para Transformaciones<a href="transformaciones.html#cambio-de-base-para-transformaciones" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="theorem">
+<p><span id="thm:teo-cambio-base-transformacion" class="theorem"><strong>Teorema 5.7  </strong></span>Sean <span class="math inline">\(B_1, B_2\)</span> bases de <span class="math inline">\(V\)</span> y <span class="math inline">\(B&#39;_1, B&#39;_2\)</span> bases de <span class="math inline">\(W\)</span>. Sea <span class="math inline">\(T: V \rightarrow W\)</span> lineal. Entonces:
+<span class="math display">\[[T]_{B&#39;_2}^{B_2} = P_{B&#39;_2 \leftarrow B&#39;_1} [T]_{B&#39;_1}^{B_1} P_{B_1 \leftarrow B_2}\]</span>
+donde <span class="math inline">\(P_{B_1 \leftarrow B_2}\)</span> es la matriz de cambio de base.</p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo04/teo-cambio-base-transformacion.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="definition">
+<p><span id="def:def-matrices-semejantes" class="definition"><strong>Definición 5.7  </strong></span>Dos matrices cuadradas <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span> son <strong>semejantes</strong> si existe una matriz invertible <span class="math inline">\(P\)</span> tal que:
+<span class="math display">\[B = P^{-1} A P\]</span></p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo04/def-matrices-semejantes.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="theorem">
+<p><span id="thm:teo-semejanza" class="theorem"><strong>Teorema 5.8  </strong></span>Dos matrices representan la misma transformación lineal <span class="math inline">\(T: V \rightarrow V\)</span> en diferentes bases si y solo si son semejantes.</p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo04/teo-semejanza.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+</div>
+<div id="ejercicios-3" class="section level2 hasAnchor" number="5.8">
+<h2><span class="header-section-number">5.8</span> Ejercicios<a href="transformaciones.html#ejercicios-3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="exercise">
+<p><span id="exr:unlabeled-div-19" class="exercise"><strong>Ejercicio 5.1  </strong></span>Determine cuáles de las siguientes funciones son transformaciones lineales:</p>
+<ol style="list-style-type: lower-alpha">
+<li><p><span class="math inline">\(T: \mathbb{R}^2 \rightarrow \mathbb{R}^2\)</span>, <span class="math inline">\(T(x, y) = (x + 1, y)\)</span>.</p></li>
+<li><p><span class="math inline">\(T: \mathbb{R}^2 \rightarrow \mathbb{R}^3\)</span>, <span class="math inline">\(T(x, y) = (x - y, 0, 2x + y)\)</span>.</p></li>
+<li><p><span class="math inline">\(T: M_{2 \times 2}(\mathbb{R}) \rightarrow \mathbb{R}\)</span>, <span class="math inline">\(T(A) = \det(A)\)</span>.</p></li>
+<li><p><span class="math inline">\(T: P_2(\mathbb{R}) \rightarrow P_2(\mathbb{R})\)</span>, <span class="math inline">\(T(p)(x) = x \cdot p&#39;(x)\)</span>.</p></li>
+</ol>
+</div>
+<div class="exercise">
+<p><span id="exr:unlabeled-div-20" class="exercise"><strong>Ejercicio 5.2  </strong></span>Para cada transformación lineal, encuentre una base y la dimensión del núcleo y de la imagen:</p>
+<ol style="list-style-type: lower-alpha">
+<li><p><span class="math inline">\(T: \mathbb{R}^3 \rightarrow \mathbb{R}^2\)</span>, <span class="math inline">\(T(x, y, z) = (x + y, y + z)\)</span>.</p></li>
+<li><p><span class="math inline">\(T: P_2(\mathbb{R}) \rightarrow P_2(\mathbb{R})\)</span>, <span class="math inline">\(T(p) = p&#39;&#39; - 2p&#39;\)</span>.</p></li>
+<li><p><span class="math inline">\(T: M_{2 \times 2}(\mathbb{R}) \rightarrow M_{2 \times 2}(\mathbb{R})\)</span>, <span class="math inline">\(T(A) = A + A^T\)</span>.</p></li>
+</ol>
+</div>
+<div class="exercise">
+<p><span id="exr:unlabeled-div-21" class="exercise"><strong>Ejercicio 5.3  </strong></span>Sea <span class="math inline">\(T: \mathbb{R}^3 \rightarrow \mathbb{R}^3\)</span> definida por <span class="math inline">\(T(x, y, z) = (x + y, y + z, x + z)\)</span>.</p>
+<ol style="list-style-type: lower-alpha">
+<li><p>Encuentre la matriz asociada a <span class="math inline">\(T\)</span> respecto a la base canónica.</p></li>
+<li><p>Determine si <span class="math inline">\(T\)</span> es inyectiva, sobreyectiva o biyectiva.</p></li>
+<li><p>Encuentre <span class="math inline">\(T^{-1}\)</span> si existe.</p></li>
+</ol>
+</div>
+<div class="exercise">
+<p><span id="exr:unlabeled-div-22" class="exercise"><strong>Ejercicio 5.4  </strong></span>Sean <span class="math inline">\(B = \{ (1, 0), (0, 1) \}\)</span> y <span class="math inline">\(B&#39; = \{ (1, 1), (1, -1) \}\)</span> bases de <span class="math inline">\(\mathbb{R}^2\)</span>. Sea <span class="math inline">\(T: \mathbb{R}^2 \rightarrow \mathbb{R}^2\)</span> definida por <span class="math inline">\(T(x, y) = (2x + y, x - 3y)\)</span>.</p>
+<ol style="list-style-type: lower-alpha">
+<li><p>Encuentre <span class="math inline">\([T]_B^B\)</span>.</p></li>
+<li><p>Encuentre <span class="math inline">\([T]_{B&#39;}^{B&#39;}\)</span>.</p></li>
+<li><p>Verifique que <span class="math inline">\([T]_{B&#39;}^{B&#39;} = P_{B&#39; \leftarrow B} [T]_B^B P_{B \leftarrow B&#39;}\)</span>.</p></li>
+</ol>
+</div>
+<div class="exercise">
+<p><span id="exr:unlabeled-div-23" class="exercise"><strong>Ejercicio 5.5  </strong></span>Demuestre que si <span class="math inline">\(T: V \rightarrow W\)</span> es una transformación lineal inyectiva y <span class="math inline">\(\{ \mathbf{v}_1, \ldots, \mathbf{v}_n \}\)</span> es un conjunto linealmente independiente en <span class="math inline">\(V\)</span>, entonces <span class="math inline">\(\{ T(\mathbf{v}_1), \ldots, T(\mathbf{v}_n) \}\)</span> es linealmente independiente en <span class="math inline">\(W\)</span>.</p>
+</div>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="espacios.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="ortogonalidad.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": false,
+    "twitter": false,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": false
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": null,
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["AlgebraLineal.pdf"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

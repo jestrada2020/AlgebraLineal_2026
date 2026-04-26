@@ -1,0 +1,1 @@
+Definición: Pivote. En una matriz, el pivote de una fila es el primer elemento no nulo de esa fila, contando de izquierda a derecha. Los pivotes juegan un papel crucial en la eliminación gaussiana, porque nos indican qué variables son principales y nos guían en el proceso de reducción de la matriz a formas más simples.

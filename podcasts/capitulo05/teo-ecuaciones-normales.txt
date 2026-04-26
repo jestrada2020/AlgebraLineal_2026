@@ -1,0 +1,3 @@
+Teorema de las ecuaciones normales.
+
+Un vector x sombrero es solución por mínimos cuadrados del sistema A por x igual a b si y solo si satisface las ecuaciones normales: A transpuesta por A por x sombrero es igual a A transpuesta por b. Estas ecuaciones se derivan de la condición de que el residual sea ortogonal al espacio columna de A. Si las columnas de A son linealmente independientes, la solución es única y puede escribirse explícitamente como x sombrero igual a la inversa de A transpuesta por A, multiplicada por A transpuesta por b. Este teorema transforma un problema de minimización en un sistema lineal estándar, mucho más fácil de resolver.

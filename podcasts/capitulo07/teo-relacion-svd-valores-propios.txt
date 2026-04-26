@@ -1,0 +1,3 @@
+Teorema de relación entre SVD y valores propios.
+
+Los valores singulares de una matriz A son las raíces cuadradas de los valores propios no negativos de A transpuesta por A, o equivalentemente de A por A transpuesta. Los vectores singulares derechos, es decir, las columnas de V, son los vectores propios de A transpuesta por A. Los vectores singulares izquierdos, las columnas de U, son los vectores propios de A por A transpuesta. Este teorema conecta la descomposición en valores singulares con la diagonalización habitual, pero con la ventaja de que A transpuesta por A siempre es simétrica y semidefinida positiva, por lo que sus valores propios son reales y no negativos. Esto garantiza que la SVD siempre existe para cualquier matriz real.

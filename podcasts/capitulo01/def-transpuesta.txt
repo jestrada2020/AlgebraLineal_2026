@@ -1,0 +1,1 @@
+Definición: Matriz transpuesta. La transpuesta de una matriz se obtiene intercambiando sus filas por columnas. Es decir, el elemento i j de la matriz original se convierte en el elemento j i de la transpuesta. La transpuesta cumple propiedades muy útiles, como que la transpuesta de un producto es el producto de las transpuestas en orden inverso.

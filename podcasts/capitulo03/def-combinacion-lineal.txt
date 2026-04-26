@@ -1,0 +1,1 @@
+Definición: Combinación lineal. Dados varios vectores, una combinación lineal es cualquier expresión que se forma multiplicando cada vector por un escalar y sumando los resultados. Es como decir: tomo un poco de este vector, un poco del otro, y los mezclo. Las combinaciones lineales son la herramienta básica para construir espacios vectoriales.

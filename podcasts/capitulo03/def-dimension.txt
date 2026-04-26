@@ -1,0 +1,1 @@
+Definición: Dimensión. La dimensión de un espacio vectorial es el número de vectores en cualquiera de sus bases. Todas las bases de un mismo espacio tienen el mismo número de elementos. Si un espacio tiene dimensión n, significa que necesitamos exactamente n vectores independientes para describir todo el espacio.

@@ -1,0 +1,1 @@
+Definición: Forma escalonada. Una matriz está en forma escalonada cuando cumple tres condiciones. Las filas nulas están abajo. El pivote de cada fila está a la derecha del pivote de la fila anterior. Y todos los elementos debajo de cada pivote son cero. Esta forma nos permite identificar rápidamente las variables libres y aplicar sustitución hacia atrás.

@@ -1,0 +1,5 @@
+Teorema de expansión por cofactores a lo largo de cualquier fila o columna.
+
+Aquí viene una buena noticia: no estás obligado a expandir el determinante solo por la primera fila. Puedes elegir cualquier fila o cualquier columna que prefieras. El resultado siempre será el mismo.
+
+La fórmula es análoga: para una fila i, sumas cada elemento de esa fila multiplicado por su cofactor. Para una columna j, sumas cada elemento de esa columna multiplicado por su cofactor. Esta flexibilidad es muy útil porque puedes elegir la fila o columna que tenga más ceros, haciendo los cálculos mucho más rápidos y sencillos. Es como tener varios caminos hacia el mismo destino, y tú eliges el más corto.

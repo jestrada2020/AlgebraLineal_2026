@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es" xml:lang="es">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Capítulo 6 Espacios con Producto Interior y Ortogonalidad | Curso de Álgebra Lineal</title>
+  <meta name="description" content="Curso completo de Álgebra Lineal para segundo año de universidad en ciencias exactas e ingeniería. Incluye sistemas de ecuaciones, matrices, determinantes, espacios vectoriales, transformaciones lineales, ortogonalidad, valores propios y aplicaciones." />
+  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Capítulo 6 Espacios con Producto Interior y Ortogonalidad | Curso de Álgebra Lineal" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="Curso completo de Álgebra Lineal para segundo año de universidad en ciencias exactas e ingeniería. Incluye sistemas de ecuaciones, matrices, determinantes, espacios vectoriales, transformaciones lineales, ortogonalidad, valores propios y aplicaciones." />
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Capítulo 6 Espacios con Producto Interior y Ortogonalidad | Curso de Álgebra Lineal" />
+  
+  <meta name="twitter:description" content="Curso completo de Álgebra Lineal para segundo año de universidad en ciencias exactas e ingeniería. Incluye sistemas de ecuaciones, matrices, determinantes, espacios vectoriales, transformaciones lineales, ortogonalidad, valores propios y aplicaciones." />
+  
+
+<meta name="author" content="John Jairo Estrada Alvarez" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="transformaciones.html"/>
+<link rel="next" href="valores-propios.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<meta name="description" content="Curso completo de Álgebra Lineal para segundo año de universidad en ciencias exactas e ingeniería.">
+<meta name="author" content="John Jairo Estrada Alvarez">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Curso de Álgebra Lineal</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Prerrequisitos y Notación</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#requisitos-previos"><i class="fa fa-check"></i><b>1.1</b> Requisitos Previos</a></li>
+<li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#notación-matemática"><i class="fa fa-check"></i><b>1.2</b> Notación Matemática</a></li>
+<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#estructura-del-curso"><i class="fa fa-check"></i><b>1.3</b> Estructura del Curso</a></li>
+<li class="chapter" data-level="1.4" data-path="index.html"><a href="index.html#bibliografía-recomendada"><i class="fa fa-check"></i><b>1.4</b> Bibliografía Recomendada</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="sistemas.html"><a href="sistemas.html"><i class="fa fa-check"></i><b>2</b> Sistemas de Ecuaciones Lineales y Matrices</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="sistemas.html"><a href="sistemas.html#ecuaciones-lineales"><i class="fa fa-check"></i><b>2.1</b> Ecuaciones Lineales</a></li>
+<li class="chapter" data-level="2.2" data-path="sistemas.html"><a href="sistemas.html#sistemas-de-ecuaciones-lineales"><i class="fa fa-check"></i><b>2.2</b> Sistemas de Ecuaciones Lineales</a>
+<ul>
+<li class="chapter" data-level="2.2.1" data-path="sistemas.html"><a href="sistemas.html#clasificación-de-sistemas-lineales"><i class="fa fa-check"></i><b>2.2.1</b> Clasificación de Sistemas Lineales</a></li>
+</ul></li>
+<li class="chapter" data-level="2.3" data-path="sistemas.html"><a href="sistemas.html#matrices"><i class="fa fa-check"></i><b>2.3</b> Matrices</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="sistemas.html"><a href="sistemas.html#matriz-aumentada-de-un-sistema"><i class="fa fa-check"></i><b>2.3.1</b> Matriz Aumentada de un Sistema</a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="sistemas.html"><a href="sistemas.html#operaciones-elementales-de-fila"><i class="fa fa-check"></i><b>2.4</b> Operaciones Elementales de Fila</a></li>
+<li class="chapter" data-level="2.5" data-path="sistemas.html"><a href="sistemas.html#forma-escalonada-y-escalonada-reducida"><i class="fa fa-check"></i><b>2.5</b> Forma Escalonada y Escalonada Reducida</a></li>
+<li class="chapter" data-level="2.6" data-path="sistemas.html"><a href="sistemas.html#eliminación-de-gauss-y-gauss-jordan"><i class="fa fa-check"></i><b>2.6</b> Eliminación de Gauss y Gauss-Jordan</a></li>
+<li class="chapter" data-level="2.7" data-path="sistemas.html"><a href="sistemas.html#operaciones-con-matrices"><i class="fa fa-check"></i><b>2.7</b> Operaciones con Matrices</a></li>
+<li class="chapter" data-level="2.8" data-path="sistemas.html"><a href="sistemas.html#matriz-transpuesta"><i class="fa fa-check"></i><b>2.8</b> Matriz Transpuesta</a></li>
+<li class="chapter" data-level="2.9" data-path="sistemas.html"><a href="sistemas.html#matriz-inversa"><i class="fa fa-check"></i><b>2.9</b> Matriz Inversa</a>
+<ul>
+<li class="chapter" data-level="2.9.1" data-path="sistemas.html"><a href="sistemas.html#cálculo-de-la-inversa-por-eliminación-gaussiana"><i class="fa fa-check"></i><b>2.9.1</b> Cálculo de la Inversa por Eliminación Gaussiana</a></li>
+</ul></li>
+<li class="chapter" data-level="2.10" data-path="sistemas.html"><a href="sistemas.html#ejercicios"><i class="fa fa-check"></i><b>2.10</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="determinantes.html"><a href="determinantes.html"><i class="fa fa-check"></i><b>3</b> Determinantes</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="determinantes.html"><a href="determinantes.html#definición-de-determinante"><i class="fa fa-check"></i><b>3.1</b> Definición de Determinante</a></li>
+<li class="chapter" data-level="3.2" data-path="determinantes.html"><a href="determinantes.html#propiedades-fundamentales-del-determinante"><i class="fa fa-check"></i><b>3.2</b> Propiedades Fundamentales del Determinante</a></li>
+<li class="chapter" data-level="3.3" data-path="determinantes.html"><a href="determinantes.html#determinante-y-matriz-inversa"><i class="fa fa-check"></i><b>3.3</b> Determinante y Matriz Inversa</a></li>
+<li class="chapter" data-level="3.4" data-path="determinantes.html"><a href="determinantes.html#regla-de-cramer"><i class="fa fa-check"></i><b>3.4</b> Regla de Cramer</a></li>
+<li class="chapter" data-level="3.5" data-path="determinantes.html"><a href="determinantes.html#cálculo-de-determinantes-por-eliminación-gaussiana"><i class="fa fa-check"></i><b>3.5</b> Cálculo de Determinantes por Eliminación Gaussiana</a></li>
+<li class="chapter" data-level="3.6" data-path="determinantes.html"><a href="determinantes.html#ejercicios-1"><i class="fa fa-check"></i><b>3.6</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="espacios.html"><a href="espacios.html"><i class="fa fa-check"></i><b>4</b> Vectores y Espacios Vectoriales</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="espacios.html"><a href="espacios.html#vectores-en-mathbbrn"><i class="fa fa-check"></i><b>4.1</b> Vectores en <span class="math inline">\(\mathbb{R}^n\)</span></a>
+<ul>
+<li class="chapter" data-level="4.1.1" data-path="espacios.html"><a href="espacios.html#operaciones-con-vectores"><i class="fa fa-check"></i><b>4.1.1</b> Operaciones con Vectores</a></li>
+<li class="chapter" data-level="4.1.2" data-path="espacios.html"><a href="espacios.html#producto-punto-y-norma"><i class="fa fa-check"></i><b>4.1.2</b> Producto Punto y Norma</a></li>
+</ul></li>
+<li class="chapter" data-level="4.2" data-path="espacios.html"><a href="espacios.html#definición-de-espacio-vectorial"><i class="fa fa-check"></i><b>4.2</b> Definición de Espacio Vectorial</a></li>
+<li class="chapter" data-level="4.3" data-path="espacios.html"><a href="espacios.html#subespacios-vectoriales"><i class="fa fa-check"></i><b>4.3</b> Subespacios Vectoriales</a></li>
+<li class="chapter" data-level="4.4" data-path="espacios.html"><a href="espacios.html#combinaciones-lineales-y-espacio-generado"><i class="fa fa-check"></i><b>4.4</b> Combinaciones Lineales y Espacio Generado</a></li>
+<li class="chapter" data-level="4.5" data-path="espacios.html"><a href="espacios.html#independencia-lineal"><i class="fa fa-check"></i><b>4.5</b> Independencia Lineal</a></li>
+<li class="chapter" data-level="4.6" data-path="espacios.html"><a href="espacios.html#base-y-dimensión"><i class="fa fa-check"></i><b>4.6</b> Base y Dimensión</a></li>
+<li class="chapter" data-level="4.7" data-path="espacios.html"><a href="espacios.html#cambio-de-base"><i class="fa fa-check"></i><b>4.7</b> Cambio de Base</a></li>
+<li class="chapter" data-level="4.8" data-path="espacios.html"><a href="espacios.html#ejercicios-2"><i class="fa fa-check"></i><b>4.8</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="transformaciones.html"><a href="transformaciones.html"><i class="fa fa-check"></i><b>5</b> Transformaciones Lineales</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="transformaciones.html"><a href="transformaciones.html#definición-y-ejemplos"><i class="fa fa-check"></i><b>5.1</b> Definición y Ejemplos</a></li>
+<li class="chapter" data-level="5.2" data-path="transformaciones.html"><a href="transformaciones.html#propiedades-de-las-transformaciones-lineales"><i class="fa fa-check"></i><b>5.2</b> Propiedades de las Transformaciones Lineales</a></li>
+<li class="chapter" data-level="5.3" data-path="transformaciones.html"><a href="transformaciones.html#núcleo-e-imagen"><i class="fa fa-check"></i><b>5.3</b> Núcleo e Imagen</a></li>
+<li class="chapter" data-level="5.4" data-path="transformaciones.html"><a href="transformaciones.html#teorema-de-la-dimensión"><i class="fa fa-check"></i><b>5.4</b> Teorema de la Dimensión</a></li>
+<li class="chapter" data-level="5.5" data-path="transformaciones.html"><a href="transformaciones.html#transformaciones-inyectivas-sobreyectivas-y-biyectivas"><i class="fa fa-check"></i><b>5.5</b> Transformaciones Inyectivas, Sobreyectivas y Biyectivas</a></li>
+<li class="chapter" data-level="5.6" data-path="transformaciones.html"><a href="transformaciones.html#matriz-asociada-a-una-transformación-lineal"><i class="fa fa-check"></i><b>5.6</b> Matriz Asociada a una Transformación Lineal</a></li>
+<li class="chapter" data-level="5.7" data-path="transformaciones.html"><a href="transformaciones.html#cambio-de-base-para-transformaciones"><i class="fa fa-check"></i><b>5.7</b> Cambio de Base para Transformaciones</a></li>
+<li class="chapter" data-level="5.8" data-path="transformaciones.html"><a href="transformaciones.html#ejercicios-3"><i class="fa fa-check"></i><b>5.8</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="ortogonalidad.html"><a href="ortogonalidad.html"><i class="fa fa-check"></i><b>6</b> Espacios con Producto Interior y Ortogonalidad</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="ortogonalidad.html"><a href="ortogonalidad.html#producto-interior"><i class="fa fa-check"></i><b>6.1</b> Producto Interior</a></li>
+<li class="chapter" data-level="6.2" data-path="ortogonalidad.html"><a href="ortogonalidad.html#norma-y-distancia"><i class="fa fa-check"></i><b>6.2</b> Norma y Distancia</a></li>
+<li class="chapter" data-level="6.3" data-path="ortogonalidad.html"><a href="ortogonalidad.html#ortogonalidad-y-conjuntos-ortogonales"><i class="fa fa-check"></i><b>6.3</b> Ortogonalidad y Conjuntos Ortogonales</a></li>
+<li class="chapter" data-level="6.4" data-path="ortogonalidad.html"><a href="ortogonalidad.html#proyecciones-ortogonales"><i class="fa fa-check"></i><b>6.4</b> Proyecciones Ortogonales</a></li>
+<li class="chapter" data-level="6.5" data-path="ortogonalidad.html"><a href="ortogonalidad.html#complemento-ortogonal"><i class="fa fa-check"></i><b>6.5</b> Complemento Ortogonal</a></li>
+<li class="chapter" data-level="6.6" data-path="ortogonalidad.html"><a href="ortogonalidad.html#proceso-de-gram-schmidt"><i class="fa fa-check"></i><b>6.6</b> Proceso de Gram-Schmidt</a></li>
+<li class="chapter" data-level="6.7" data-path="ortogonalidad.html"><a href="ortogonalidad.html#descomposición-qr"><i class="fa fa-check"></i><b>6.7</b> Descomposición QR</a></li>
+<li class="chapter" data-level="6.8" data-path="ortogonalidad.html"><a href="ortogonalidad.html#mínimos-cuadrados"><i class="fa fa-check"></i><b>6.8</b> Mínimos Cuadrados</a></li>
+<li class="chapter" data-level="6.9" data-path="ortogonalidad.html"><a href="ortogonalidad.html#ejercicios-4"><i class="fa fa-check"></i><b>6.9</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="valores-propios.html"><a href="valores-propios.html"><i class="fa fa-check"></i><b>7</b> Valores y Vectores Propios</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="valores-propios.html"><a href="valores-propios.html#definición-y-cálculo"><i class="fa fa-check"></i><b>7.1</b> Definición y Cálculo</a></li>
+<li class="chapter" data-level="7.2" data-path="valores-propios.html"><a href="valores-propios.html#propiedades-de-los-valores-propios"><i class="fa fa-check"></i><b>7.2</b> Propiedades de los Valores Propios</a></li>
+<li class="chapter" data-level="7.3" data-path="valores-propios.html"><a href="valores-propios.html#multiplicidad-algebraica-y-geométrica"><i class="fa fa-check"></i><b>7.3</b> Multiplicidad Algebraica y Geométrica</a></li>
+<li class="chapter" data-level="7.4" data-path="valores-propios.html"><a href="valores-propios.html#diagonalización-de-matrices"><i class="fa fa-check"></i><b>7.4</b> Diagonalización de Matrices</a></li>
+<li class="chapter" data-level="7.5" data-path="valores-propios.html"><a href="valores-propios.html#matrices-simétricas-y-diagonalización-ortogonal"><i class="fa fa-check"></i><b>7.5</b> Matrices Simétricas y Diagonalización Ortogonal</a></li>
+<li class="chapter" data-level="7.6" data-path="valores-propios.html"><a href="valores-propios.html#formas-cuadráticas"><i class="fa fa-check"></i><b>7.6</b> Formas Cuadráticas</a></li>
+<li class="chapter" data-level="7.7" data-path="valores-propios.html"><a href="valores-propios.html#ejercicios-5"><i class="fa fa-check"></i><b>7.7</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="aplicaciones.html"><a href="aplicaciones.html"><i class="fa fa-check"></i><b>8</b> Aplicaciones de la Álgebra Lineal</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="aplicaciones.html"><a href="aplicaciones.html#circuitos-eléctricos-y-leyes-de-kirchhoff"><i class="fa fa-check"></i><b>8.1</b> Circuitos Eléctricos y Leyes de Kirchhoff</a></li>
+<li class="chapter" data-level="8.2" data-path="aplicaciones.html"><a href="aplicaciones.html#cadenas-de-markov"><i class="fa fa-check"></i><b>8.2</b> Cadenas de Markov</a></li>
+<li class="chapter" data-level="8.3" data-path="aplicaciones.html"><a href="aplicaciones.html#descomposición-en-valores-singulares-svd"><i class="fa fa-check"></i><b>8.3</b> Descomposición en Valores Singulares (SVD)</a></li>
+<li class="chapter" data-level="8.4" data-path="aplicaciones.html"><a href="aplicaciones.html#compresión-de-imágenes-con-svd"><i class="fa fa-check"></i><b>8.4</b> Compresión de Imágenes con SVD</a></li>
+<li class="chapter" data-level="8.5" data-path="aplicaciones.html"><a href="aplicaciones.html#teoría-de-gráficas-y-matrices-de-adyacencia"><i class="fa fa-check"></i><b>8.5</b> Teoría de Gráficas y Matrices de Adyacencia</a></li>
+<li class="chapter" data-level="8.6" data-path="aplicaciones.html"><a href="aplicaciones.html#sistemas-dinámicos-lineales"><i class="fa fa-check"></i><b>8.6</b> Sistemas Dinámicos Lineales</a></li>
+<li class="chapter" data-level="8.7" data-path="aplicaciones.html"><a href="aplicaciones.html#ejercicios-6"><i class="fa fa-check"></i><b>8.7</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="herramientas.html"><a href="herramientas.html"><i class="fa fa-check"></i><b>9</b> Herramientas Interactivas</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="herramientas.html"><a href="herramientas.html#operaciones-con-matrices-1"><i class="fa fa-check"></i><b>9.1</b> Operaciones con Matrices</a></li>
+<li class="chapter" data-level="9.2" data-path="herramientas.html"><a href="herramientas.html#sistemas-de-ecuaciones-y-métodos-numéricos"><i class="fa fa-check"></i><b>9.2</b> Sistemas de Ecuaciones y Métodos Numéricos</a></li>
+<li class="chapter" data-level="9.3" data-path="herramientas.html"><a href="herramientas.html#determinantes-1"><i class="fa fa-check"></i><b>9.3</b> Determinantes</a></li>
+<li class="chapter" data-level="9.4" data-path="herramientas.html"><a href="herramientas.html#valores-y-vectores-propios"><i class="fa fa-check"></i><b>9.4</b> Valores y Vectores Propios</a></li>
+<li class="chapter" data-level="9.5" data-path="herramientas.html"><a href="herramientas.html#visualización-con-geogebra"><i class="fa fa-check"></i><b>9.5</b> Visualización con GeoGebra</a></li>
+<li class="chapter" data-level="9.6" data-path="herramientas.html"><a href="herramientas.html#nota-de-uso"><i class="fa fa-check"></i><b>9.6</b> Nota de uso</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="referencias.html"><a href="referencias.html"><i class="fa fa-check"></i>Referencias</a></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Publicado con bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Curso de Álgebra Lineal</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="ortogonalidad" class="section level1 hasAnchor" number="6">
+<h1><span class="header-section-number">Capítulo 6</span> Espacios con Producto Interior y Ortogonalidad<a href="ortogonalidad.html#ortogonalidad" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>La noción de <strong>ortogonalidad</strong> generaliza el concepto geométrico de perpendicularidad a espacios vectoriales abstractos. Los espacios dotados de un producto interior permiten definir longitudes, ángulos, proyecciones y descomposiciones ortogonales, herramientas esenciales en análisis numérico, física cuántica, procesamiento de señales y aprendizaje automático.</p>
+<div id="producto-interior" class="section level2 hasAnchor" number="6.1">
+<h2><span class="header-section-number">6.1</span> Producto Interior<a href="ortogonalidad.html#producto-interior" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="definition">
+<p><span id="def:def-producto-interior" class="definition"><strong>Definición 6.1  </strong></span>Sea <span class="math inline">\(V\)</span> un espacio vectorial sobre <span class="math inline">\(\mathbb{R}\)</span>. Un <strong>producto interior</strong> (o producto escalar, o producto punto) en <span class="math inline">\(V\)</span> es una función <span class="math inline">\(\langle \cdot, \cdot \rangle: V \times V \rightarrow \mathbb{R}\)</span> que satisface para todo <span class="math inline">\(\mathbf{u}, \mathbf{v}, \mathbf{w} \in V\)</span> y <span class="math inline">\(c \in \mathbb{R}\)</span>:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Simetría:</strong> <span class="math inline">\(\langle \mathbf{u}, \mathbf{v} \rangle = \langle \mathbf{v}, \mathbf{u} \rangle\)</span></li>
+<li><strong>Linealidad:</strong> <span class="math inline">\(\langle c\mathbf{u} + \mathbf{v}, \mathbf{w} \rangle = c\langle \mathbf{u}, \mathbf{w} \rangle + \langle \mathbf{v}, \mathbf{w} \rangle\)</span></li>
+<li><strong>Positividad:</strong> <span class="math inline">\(\langle \mathbf{v}, \mathbf{v} \rangle \geq 0\)</span></li>
+<li><strong>Definida positiva:</strong> <span class="math inline">\(\langle \mathbf{v}, \mathbf{v} \rangle = 0\)</span> si y solo si <span class="math inline">\(\mathbf{v} = \mathbf{0}\)</span></li>
+</ol>
+<p>Un espacio vectorial con un producto interior se llama <strong>espacio con producto interior</strong> (o espacio pre-Hilbert).</p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo05/def-producto-interior.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="example">
+<p><span id="exm:ej-productos-interiores" class="example"><strong>Ejemplo 6.1  </strong></span>Ejemplos importantes de productos interiores:</p>
+<ol style="list-style-type: decimal">
+<li><p><strong>En <span class="math inline">\(\mathbb{R}^n\)</span> (canónico):</strong>
+<span class="math display">\[\langle \mathbf{u}, \mathbf{v} \rangle = \mathbf{u} \cdot \mathbf{v} = \sum_{i=1}^{n} u_i v_i\]</span></p></li>
+<li><p><strong>En <span class="math inline">\(\mathbb{R}^n\)</span> (ponderado):</strong> Dados pesos <span class="math inline">\(w_1, \ldots, w_n &gt; 0\)</span>:
+<span class="math display">\[\langle \mathbf{u}, \mathbf{v} \rangle = \sum_{i=1}^{n} w_i u_i v_i\]</span></p></li>
+<li><p><strong>En <span class="math inline">\(C[a, b]\)</span>:</strong>
+<span class="math display">\[\langle f, g \rangle = \int_a^b f(x)g(x)\, dx\]</span></p></li>
+<li><p><strong>En <span class="math inline">\(M_{m \times n}(\mathbb{R})\)</span>:</strong>
+<span class="math display">\[\langle A, B \rangle = \text{tr}(A^T B) = \sum_{i=1}^{m}\sum_{j=1}^{n} a_{ij} b_{ij}\]</span></p></li>
+</ol>
+</div>
+</div>
+<div id="norma-y-distancia" class="section level2 hasAnchor" number="6.2">
+<h2><span class="header-section-number">6.2</span> Norma y Distancia<a href="ortogonalidad.html#norma-y-distancia" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="definition">
+<p><span id="def:def-norma-producto-interior" class="definition"><strong>Definición 6.2  </strong></span>Sea <span class="math inline">\(V\)</span> un espacio con producto interior. La <strong>norma</strong> (o longitud) inducida por el producto interior es:
+<span class="math display">\[\|\mathbf{v}\| = \sqrt{\langle \mathbf{v}, \mathbf{v} \rangle}\]</span></p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo05/def-norma-producto-interior.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="theorem">
+<p><span id="thm:teo-desigualdades-producto-interior" class="theorem"><strong>Teorema 6.1  </strong></span>En todo espacio con producto interior:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Desigualdad de Cauchy-Schwarz:</strong> <span class="math inline">\(|\langle \mathbf{u}, \mathbf{v} \rangle| \leq \|\mathbf{u}\| \|\mathbf{v}\|\)</span></li>
+<li><strong>Desigualdad triangular:</strong> <span class="math inline">\(\|\mathbf{u} + \mathbf{v}\| \leq \|\mathbf{u}\| + \|\mathbf{v}\|\)</span></li>
+<li><strong>Teorema de Pitágoras:</strong> Si <span class="math inline">\(\mathbf{u} \perp \mathbf{v}\)</span>, entonces <span class="math inline">\(\|\mathbf{u} + \mathbf{v}\|^2 = \|\mathbf{u}\|^2 + \|\mathbf{v}\|^2\)</span></li>
+</ol>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo05/teo-desigualdades-producto-interior.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="definition">
+<p><span id="def:def-distancia" class="definition"><strong>Definición 6.3  </strong></span>La <strong>distancia</strong> entre dos vectores <span class="math inline">\(\mathbf{u}, \mathbf{v} \in V\)</span> es:
+<span class="math display">\[d(\mathbf{u}, \mathbf{v}) = \|\mathbf{u} - \mathbf{v}\|\]</span></p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo05/def-distancia.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+</div>
+<div id="ortogonalidad-y-conjuntos-ortogonales" class="section level2 hasAnchor" number="6.3">
+<h2><span class="header-section-number">6.3</span> Ortogonalidad y Conjuntos Ortogonales<a href="ortogonalidad.html#ortogonalidad-y-conjuntos-ortogonales" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="definition">
+<p><span id="def:def-ortogonal-ortonormal" class="definition"><strong>Definición 6.4  </strong></span>En un espacio con producto interior <span class="math inline">\(V\)</span>:</p>
+<ul>
+<li>Dos vectores <span class="math inline">\(\mathbf{u}, \mathbf{v} \in V\)</span> son <strong>ortogonales</strong> si <span class="math inline">\(\langle \mathbf{u}, \mathbf{v} \rangle = 0\)</span>, denotado <span class="math inline">\(\mathbf{u} \perp \mathbf{v}\)</span>.</li>
+<li>Un conjunto <span class="math inline">\(\{ \mathbf{v}_1, \ldots, \mathbf{v}_k \}\)</span> es <strong>ortogonal</strong> si <span class="math inline">\(\langle \mathbf{v}_i, \mathbf{v}_j \rangle = 0\)</span> para todo <span class="math inline">\(i \neq j\)</span>.</li>
+<li>Un conjunto es <strong>ortonormal</strong> si es ortogonal y <span class="math inline">\(\|\mathbf{v}_i\| = 1\)</span> para todo <span class="math inline">\(i\)</span>.</li>
+</ul>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo05/def-ortogonal-ortonormal.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="theorem">
+<p><span id="thm:teo-independencia-ortogonal" class="theorem"><strong>Teorema 6.2  </strong></span>Todo conjunto ortogonal de vectores no nulos es linealmente independiente.</p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo05/teo-independencia-ortogonal.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="proof">
+<p><span id="unlabeled-div-24" class="proof"><em>Demostración</em>. </span>Sean <span class="math inline">\(\mathbf{v}_1, \ldots, \mathbf{v}_k\)</span> ortogonales y no nulos, y supongamos <span class="math inline">\(c_1 \mathbf{v}_1 + \cdots + c_k \mathbf{v}_k = \mathbf{0}\)</span>. Tomando producto interior con <span class="math inline">\(\mathbf{v}_i\)</span>:
+<span class="math display">\[\langle c_1 \mathbf{v}_1 + \cdots + c_k \mathbf{v}_k, \mathbf{v}_i \rangle = c_i \langle \mathbf{v}_i, \mathbf{v}_i \rangle = 0\]</span>
+Como <span class="math inline">\(\mathbf{v}_i \neq \mathbf{0}\)</span>, se tiene <span class="math inline">\(\langle \mathbf{v}_i, \mathbf{v}_i \rangle &gt; 0\)</span>, por lo que <span class="math inline">\(c_i = 0\)</span>.</p>
+</div>
+</div>
+<div id="proyecciones-ortogonales" class="section level2 hasAnchor" number="6.4">
+<h2><span class="header-section-number">6.4</span> Proyecciones Ortogonales<a href="ortogonalidad.html#proyecciones-ortogonales" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="definition">
+<p><span id="def:def-proyeccion" class="definition"><strong>Definición 6.5  </strong></span>Sea <span class="math inline">\(W\)</span> un subespacio de un espacio con producto interior <span class="math inline">\(V\)</span>. La <strong>proyección ortogonal</strong> de <span class="math inline">\(\mathbf{v} \in V\)</span> sobre <span class="math inline">\(W\)</span> es el único vector <span class="math inline">\(\text{proj}_W(\mathbf{v}) \in W\)</span> tal que:
+<span class="math display">\[\mathbf{v} - \text{proj}_W(\mathbf{v}) \perp W\]</span>
+es decir, <span class="math inline">\(\langle \mathbf{v} - \text{proj}_W(\mathbf{v}), \mathbf{w} \rangle = 0\)</span> para todo <span class="math inline">\(\mathbf{w} \in W\)</span>.</p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo05/def-proyeccion.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="theorem">
+<p><span id="thm:teo-formula-proyeccion" class="theorem"><strong>Teorema 6.3  </strong></span>Si <span class="math inline">\(\{ \mathbf{u}_1, \ldots, \mathbf{u}_k \}\)</span> es una base ortogonal de <span class="math inline">\(W\)</span>, entonces:
+<span class="math display">\[\text{proj}_W(\mathbf{v}) = \sum_{i=1}^{k} \frac{\langle \mathbf{v}, \mathbf{u}_i \rangle}{\langle \mathbf{u}_i, \mathbf{u}_i \rangle} \mathbf{u}_i\]</span>
+Si la base es ortonormal, esto se simplifica a:
+<span class="math display">\[\text{proj}_W(\mathbf{v}) = \sum_{i=1}^{k} \langle \mathbf{v}, \mathbf{u}_i \rangle \mathbf{u}_i\]</span></p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo05/teo-formula-proyeccion.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="example">
+<p><span id="exm:ej-proyeccion" class="example"><strong>Ejemplo 6.2  </strong></span>Sea <span class="math inline">\(W = \text{gen}\{(1, 1, 0), (1, -1, 0)\}\)</span> en <span class="math inline">\(\mathbb{R}^3\)</span> con el producto punto canónico. Calcule la proyección de <span class="math inline">\(\mathbf{v} = (1, 2, 3)\)</span> sobre <span class="math inline">\(W\)</span>.</p>
+<p><strong>Solución:</strong> Notemos que <span class="math inline">\(\mathbf{u}_1 = (1, 1, 0)\)</span> y <span class="math inline">\(\mathbf{u}_2 = (1, -1, 0)\)</span> son ortogonales:
+<span class="math display">\[\mathbf{u}_1 \cdot \mathbf{u}_2 = 1 - 1 + 0 = 0\]</span></p>
+<p>Calculamos:
+<span class="math display">\[\frac{\mathbf{v} \cdot \mathbf{u}_1}{\mathbf{u}_1 \cdot \mathbf{u}_1} = \frac{3}{2}, \quad \frac{\mathbf{v} \cdot \mathbf{u}_2}{\mathbf{u}_2 \cdot \mathbf{u}_2} = \frac{-1}{2}\]</span></p>
+<p>Por tanto:
+<span class="math display">\[\text{proj}_W(\mathbf{v}) = \frac{3}{2}(1, 1, 0) - \frac{1}{2}(1, -1, 0) = (1, 2, 0)\]</span></p>
+</div>
+</div>
+<div id="complemento-ortogonal" class="section level2 hasAnchor" number="6.5">
+<h2><span class="header-section-number">6.5</span> Complemento Ortogonal<a href="ortogonalidad.html#complemento-ortogonal" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="definition">
+<p><span id="def:def-complemento-ortogonal" class="definition"><strong>Definición 6.6  </strong></span>Sea <span class="math inline">\(W\)</span> un subespacio de un espacio con producto interior <span class="math inline">\(V\)</span>. El <strong>complemento ortogonal</strong> de <span class="math inline">\(W\)</span> es:
+<span class="math display">\[W^{\perp} = \{ \mathbf{v} \in V : \langle \mathbf{v}, \mathbf{w} \rangle = 0 \text{ para todo } \mathbf{w} \in W \}\]</span></p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo05/def-complemento-ortogonal.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="theorem">
+<p><span id="thm:teo-complemento-ortogonal" class="theorem"><strong>Teorema 6.4  </strong></span>Sea <span class="math inline">\(W\)</span> un subespacio de dimensión finita de <span class="math inline">\(V\)</span>. Entonces:</p>
+<ol style="list-style-type: decimal">
+<li><span class="math inline">\(W^{\perp}\)</span> es un subespacio de <span class="math inline">\(V\)</span>.</li>
+<li><span class="math inline">\(V = W \oplus W^{\perp}\)</span> (suma directa).</li>
+<li><span class="math inline">\(\dim(W) + \dim(W^{\perp}) = \dim(V)\)</span>.</li>
+<li><span class="math inline">\((W^{\perp})^{\perp} = W\)</span>.</li>
+</ol>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo05/teo-complemento-ortogonal.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+</div>
+<div id="proceso-de-gram-schmidt" class="section level2 hasAnchor" number="6.6">
+<h2><span class="header-section-number">6.6</span> Proceso de Gram-Schmidt<a href="ortogonalidad.html#proceso-de-gram-schmidt" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>El proceso de Gram-Schmidt es un algoritmo que permite construir una base ortogonal (o ortonormal) a partir de cualquier base dada.</p>
+<div class="theorem">
+<p><span id="thm:teo-gram-schmidt" class="theorem"><strong>Teorema 6.5  </strong></span>Sea <span class="math inline">\(\{ \mathbf{v}_1, \ldots, \mathbf{v}_n \}\)</span> una base de un espacio con producto interior <span class="math inline">\(V\)</span>. Definimos recursivamente:
+<span class="math display">\[\mathbf{u}_1 = \mathbf{v}_1\]</span>
+<span class="math display">\[\mathbf{u}_k = \mathbf{v}_k - \sum_{j=1}^{k-1} \frac{\langle \mathbf{v}_k, \mathbf{u}_j \rangle}{\langle \mathbf{u}_j, \mathbf{u}_j \rangle} \mathbf{u}_j, \quad k = 2, \ldots, n\]</span></p>
+<p>Entonces <span class="math inline">\(\{ \mathbf{u}_1, \ldots, \mathbf{u}_n \}\)</span> es una base ortogonal de <span class="math inline">\(V\)</span>. Normalizando <span class="math inline">\(\mathbf{e}_i = \frac{\mathbf{u}_i}{\|\mathbf{u}_i\|}\)</span>, obtenemos una base ortonormal.</p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo05/teo-gram-schmidt.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="example">
+<p><span id="exm:ej-gram-schmidt" class="example"><strong>Ejemplo 6.3  </strong></span>Aplique Gram-Schmidt a la base <span class="math inline">\(\{ \mathbf{v}_1 = (1, 1, 0), \mathbf{v}_2 = (1, 0, 1), \mathbf{v}_3 = (0, 1, 1) \}\)</span> de <span class="math inline">\(\mathbb{R}^3\)</span>.</p>
+<p><strong>Solución:</strong></p>
+<p>Paso 1: <span class="math inline">\(\mathbf{u}_1 = \mathbf{v}_1 = (1, 1, 0)\)</span></p>
+<p>Paso 2:
+<span class="math display">\[\mathbf{u}_2 = \mathbf{v}_2 - \frac{\mathbf{v}_2 \cdot \mathbf{u}_1}{\mathbf{u}_1 \cdot \mathbf{u}_1} \mathbf{u}_1 = (1, 0, 1) - \frac{1}{2}(1, 1, 0) = \frac{1}{2}, -\frac{1}{2}, 1\]</span></p>
+<p>Paso 3:
+<span class="math display">\[\mathbf{u}_3 = \mathbf{v}_3 - \frac{\mathbf{v}_3 \cdot \mathbf{u}_1}{\mathbf{u}_1 \cdot \mathbf{u}_1} \mathbf{u}_1 - \frac{\mathbf{v}_3 \cdot \mathbf{u}_2}{\mathbf{u}_2 \cdot \mathbf{u}_2} \mathbf{u}_2\]</span>
+<span class="math display">\[= (0, 1, 1) - \frac{1}{2}(1, 1, 0) - \frac{1/2}{3/2}\frac{1}{2}, -\frac{1}{2}, 1\]</span>
+<span class="math display">\[= (0, 1, 1) - \frac{1}{2}, \frac{1}{2}, 0 - \frac{1}{3}\frac{1}{2}, -\frac{1}{2}, 1\]</span>
+<span class="math display">\[= -\frac{2}{3}, \frac{2}{3}, \frac{2}{3}\]</span></p>
+<p>La base ortogonal es <span class="math inline">\(\{ (1, 1, 0), (1/2, -1/2, 1), (-2/3, 2/3, 2/3) \}\)</span>.</p>
+</div>
+</div>
+<div id="descomposición-qr" class="section level2 hasAnchor" number="6.7">
+<h2><span class="header-section-number">6.7</span> Descomposición QR<a href="ortogonalidad.html#descomposición-qr" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="definition">
+<p><span id="def:def-descomposicion-qr" class="definition"><strong>Definición 6.7  </strong></span>Una matriz <span class="math inline">\(A \in M_{m \times n}(\mathbb{R})\)</span> con columnas linealmente independientes puede factorizarse como:
+<span class="math display">\[A = QR\]</span>
+donde <span class="math inline">\(Q \in M_{m \times n}(\mathbb{R})\)</span> tiene columnas ortonormales y <span class="math inline">\(R \in M_{n \times n}(\mathbb{R})\)</span> es triangular superior con entradas diagonales positivas.</p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo05/def-descomposicion-qr.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="theorem">
+<p><span id="thm:teo-construccion-qr" class="theorem"><strong>Teorema 6.6  </strong></span>La descomposición <span class="math inline">\(QR\)</span> se obtiene aplicando Gram-Schmidt a las columnas de <span class="math inline">\(A\)</span>. Si <span class="math inline">\(A = [\mathbf{a}_1 | \cdots | \mathbf{a}_n]\)</span> y <span class="math inline">\(\{\mathbf{q}_1, \ldots, \mathbf{q}_n\}\)</span> es la base ortonormal resultante, entonces:
+<span class="math display">\[r_{ij} = \langle \mathbf{a}_j, \mathbf{q}_i \rangle \quad \text{para } i \leq j, \quad r_{ij} = 0 \quad \text{para } i &gt; j\]</span></p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo05/teo-construccion-qr.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+</div>
+<div id="mínimos-cuadrados" class="section level2 hasAnchor" number="6.8">
+<h2><span class="header-section-number">6.8</span> Mínimos Cuadrados<a href="ortogonalidad.html#mínimos-cuadrados" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="definition">
+<p><span id="def:def-minimos-cuadrados" class="definition"><strong>Definición 6.8  </strong></span>Dado un sistema inconsistente <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> con <span class="math inline">\(A \in M_{m \times n}(\mathbb{R})\)</span> y <span class="math inline">\(m &gt; n\)</span>, la <strong>solución por mínimos cuadrados</strong> es el vector <span class="math inline">\(\hat{\mathbf{x}}\)</span> que minimiza:
+<span class="math display">\[\|A\mathbf{x} - \mathbf{b}\|^2\]</span></p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo05/def-minimos-cuadrados.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="theorem">
+<p><span id="thm:teo-ecuaciones-normales" class="theorem"><strong>Teorema 6.7  </strong></span>El vector <span class="math inline">\(\hat{\mathbf{x}}\)</span> es solución por mínimos cuadrados si y solo si satisface las <strong>ecuaciones normales</strong>:
+<span class="math display">\[A^T A \hat{\mathbf{x}} = A^T \mathbf{b}\]</span>
+Si las columnas de <span class="math inline">\(A\)</span> son linealmente independientes, la solución es única y está dada por:
+<span class="math display">\[\hat{\mathbf{x}} = (A^T A)^{-1} A^T \mathbf{b}\]</span></p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo05/teo-ecuaciones-normales.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="example">
+<p><span id="exm:ej-minimos-cuadrados" class="example"><strong>Ejemplo 6.4  </strong></span>Encuentre la recta <span class="math inline">\(y = mx + b\)</span> que mejor ajusta los puntos <span class="math inline">\((1, 2)\)</span>, <span class="math inline">\((2, 3)\)</span>, <span class="math inline">\((3, 5)\)</span> por mínimos cuadrados.</p>
+<p><strong>Solución:</strong> Plantemos:
+<span class="math display">\[\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 2 \\ 1 &amp; 3 \end{bmatrix} \begin{bmatrix} b \\ m \end{bmatrix} = \begin{bmatrix} 2 \\ 3 \\ 5 \end{bmatrix}\]</span></p>
+<p>Las ecuaciones normales <span class="math inline">\(A^T A \hat{\mathbf{x}} = A^T \mathbf{b}\)</span> son:
+<span class="math display">\[\begin{bmatrix} 3 &amp; 6 \\ 6 &amp; 14 \end{bmatrix} \begin{bmatrix} b \\ m \end{bmatrix} = \begin{bmatrix} 10 \\ 23 \end{bmatrix}\]</span></p>
+<p>Resolviendo: <span class="math inline">\(b = -1/3\)</span>, <span class="math inline">\(m = 3/2\)</span>. La recta es <span class="math inline">\(y = \frac{3}{2}x - \frac{1}{3}\)</span>.</p>
+</div>
+</div>
+<div id="ejercicios-4" class="section level2 hasAnchor" number="6.9">
+<h2><span class="header-section-number">6.9</span> Ejercicios<a href="ortogonalidad.html#ejercicios-4" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="exercise">
+<p><span id="exr:unlabeled-div-25" class="exercise"><strong>Ejercicio 6.1  </strong></span>En <span class="math inline">\(P_2(\mathbb{R})\)</span> con el producto interior <span class="math inline">\(\langle p, q \rangle = \int_{-1}^{1} p(x)q(x)\, dx\)</span>, verifique que <span class="math inline">\(1\)</span> y <span class="math inline">\(x\)</span> son ortogonales, y calcule <span class="math inline">\(\|1\|\)</span> y <span class="math inline">\(\|x\|\)</span>.</p>
+</div>
+<div class="exercise">
+<p><span id="exr:unlabeled-div-26" class="exercise"><strong>Ejercicio 6.2  </strong></span>Aplique el proceso de Gram-Schmidt para ortogonalizar la base <span class="math inline">\(\{ (1, 0, 1), (0, 1, 1), (1, 1, 0) \}\)</span> de <span class="math inline">\(\mathbb{R}^3\)</span>.</p>
+</div>
+<div class="exercise">
+<p><span id="exr:unlabeled-div-27" class="exercise"><strong>Ejercicio 6.3  </strong></span>Sea <span class="math inline">\(W\)</span> el subespacio de <span class="math inline">\(\mathbb{R}^4\)</span> generado por <span class="math inline">\((1, 1, 0, 0)\)</span> y <span class="math inline">\((0, 1, 1, 0)\)</span>.</p>
+<ol style="list-style-type: lower-alpha">
+<li><p>Encuentre una base ortonormal de <span class="math inline">\(W\)</span>.</p></li>
+<li><p>Encuentre la proyección ortogonal de <span class="math inline">\(\mathbf{v} = (1, 2, 3, 4)\)</span> sobre <span class="math inline">\(W\)</span>.</p></li>
+<li><p>Encuentre <span class="math inline">\(\mathbf{v} - \text{proj}_W(\mathbf{v})\)</span> y verifique que es ortogonal a <span class="math inline">\(W\)</span>.</p></li>
+</ol>
+</div>
+<div class="exercise">
+<p><span id="exr:unlabeled-div-28" class="exercise"><strong>Ejercicio 6.4  </strong></span>Encuentre la descomposición <span class="math inline">\(QR\)</span> de la matriz:
+<span class="math display">\[A = \begin{bmatrix} 1 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 1 \end{bmatrix}\]</span></p>
+</div>
+<div class="exercise">
+<p><span id="exr:unlabeled-div-29" class="exercise"><strong>Ejercicio 6.5  </strong></span>Ajuste por mínimos cuadrados una parábola <span class="math inline">\(y = ax^2 + bx + c\)</span> a los puntos <span class="math inline">\((-1, 2)\)</span>, <span class="math inline">\((0, 0)\)</span>, <span class="math inline">\((1, 1)\)</span>, <span class="math inline">\((2, 3)\)</span>.</p>
+</div>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="transformaciones.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="valores-propios.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": false,
+    "twitter": false,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": false
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": null,
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["AlgebraLineal.pdf"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

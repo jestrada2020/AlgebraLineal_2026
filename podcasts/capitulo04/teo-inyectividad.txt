@@ -1,0 +1,5 @@
+Teorema de inyectividad de transformaciones lineales.
+
+Este teorema da una condición muy sencilla para verificar si una transformación lineal es inyectiva: T es inyectiva si y solo si su núcleo solo contiene al vector cero. Es decir, el único vector que se manda a cero es el cero mismo.
+
+Además, cuando los espacios de partida y llegada tienen la misma dimensión finita, entonces T es inyectiva si y solo si es sobreyectiva. Esto es un resultado muy poderoso: en dimensión finita con espacios del mismo tamaño, no puedes ser inyectivo sin ser sobreyectivo, y viceversa. Es como meter objetos en cajas: si hay igual número de objetos y cajas, y ninguna caja tiene más de un objeto, entonces todas las cajas están ocupadas.

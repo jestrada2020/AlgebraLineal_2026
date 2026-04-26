@@ -1,0 +1,1 @@
+Teorema: Desigualdad triangular. La longitud de la suma de dos vectores nunca es mayor que la suma de sus longitudes individuales. Geométricamente, esto dice que el camino directo entre dos puntos nunca es más largo que el camino que pasa por un tercer punto. Es una generalización de la famosa desigualdad triangular de la geometría euclidiana.

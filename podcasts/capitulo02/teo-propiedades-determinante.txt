@@ -1,0 +1,5 @@
+Teorema de las propiedades fundamentales del determinante.
+
+El determinante tiene propiedades muy útiles que facilitan su cálculo. Si la matriz es triangular, el determinante es simplemente el producto de los elementos de la diagonal principal. Si intercambias dos filas, el determinante cambia de signo. Si multiplicas una fila por un escalar, el determinante se multiplica por ese mismo número.
+
+Si a una fila le sumas un múltiplo de otra fila, el determinante no cambia. Si hay una fila de ceros, o dos filas iguales o proporcionales, el determinante es cero. Además, el determinante del producto de dos matrices es el producto de sus determinantes, el determinante de la transpuesta es igual al original, y el determinante de la inversa es uno sobre el determinante de la matriz. Finalmente, si multiplicas toda la matriz por un escalar, el determinante se multiplica por ese escalar elevado a la dimensión de la matriz.

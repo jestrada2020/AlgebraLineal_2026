@@ -1,0 +1,1 @@
+Teorema: Propiedades de la matriz inversa. La inversa de una inversa devuelve la matriz original. La inversa de un producto es el producto de las inversas en orden inverso, similar a lo que pasa con la transpuesta. Y la inversa de una transpuesta es la transpuesta de la inversa. Estas tres propiedades hacen que trabajar con matrices invertibles sea muy manejable.

@@ -1,0 +1,5 @@
+Teorema de semejanza y representación de transformaciones lineales.
+
+Este teorema establece la conexión fundamental entre matrices semejantes y transformaciones lineales. Dos matrices representan la misma transformación lineal de un espacio en sí mismo, pero en diferentes bases, si y solo si son semejantes.
+
+Es decir, si tienes una transformación T de V a V, y eliges dos bases distintas para V, las dos matrices que representan a T en esas bases serán semejantes, relacionadas por la matriz de cambio de base. Recíprocamente, si dos matrices son semejantes, siempre puedes interpretarlas como representaciones de la misma transformación en diferentes bases. Esto unifica el mundo abstracto de las transformaciones con el mundo concreto de las matrices.

@@ -1,0 +1,5 @@
+Teorema del isomorfismo y la dimensión.
+
+Dos espacios vectoriales de dimensión finita sobre el mismo campo son isomorfos si y solo si tienen la misma dimensión. Esta es una equivalencia perfecta y elegante.
+
+La intuición es clara: si tienen la misma dimensión, puedes emparejar los vectores de una base con los de la otra, y esa correspondencia se extiende a un isomorfismo. Recíprocamente, un isomorfismo preserva bases, así que las dimensiones deben coincidir. En particular, todo espacio vectorial de dimensión n sobre los reales es isomorfo a R a la n. Esto significa que, en esencia, solo existe un espacio vectorial de cada dimensión finita sobre un campo dado.

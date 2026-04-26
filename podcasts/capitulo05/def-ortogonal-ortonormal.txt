@@ -1,0 +1,3 @@
+Definición de ortogonalidad y conjuntos ortonormales.
+
+Dos vectores son ortogonales cuando su producto interior es cero. Geométricamente, esto significa que son perpendiculares. Un conjunto de vectores es ortogonal si cada par de vectores distintos es ortogonal. Además, un conjunto es ortonormal si es ortogonal y todos sus vectores tienen norma uno, es decir, todos miden uno en longitud. Los conjuntos ortonormales son especialmente útiles porque simplifican enormemente los cálculos: las coordenadas de un vector respecto a una base ortonormal se obtienen simplemente con productos interiores, sin necesidad de resolver sistemas de ecuaciones.

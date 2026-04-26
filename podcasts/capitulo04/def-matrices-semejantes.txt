@@ -1,0 +1,5 @@
+Definición de matrices semejantes.
+
+Dos matrices cuadradas A y B son semejantes si existe una matriz invertible P tal que B es igual a P inversa por A por P. Es decir, B se obtiene de A mediante un cambio de base, multiplicando por una matriz invertible y su inversa a ambos lados.
+
+La semejanza es una relación de equivalencia entre matrices. Matrices semejantes representan esencialmente la misma transformación lineal, solo que vista desde diferentes bases. Por tanto, comparten muchas propiedades importantes, como el determinante, la traza, el rango y los valores propios. La semejanza nos permite simplificar matrices a formas más manejables, como la forma canónica de Jordan.

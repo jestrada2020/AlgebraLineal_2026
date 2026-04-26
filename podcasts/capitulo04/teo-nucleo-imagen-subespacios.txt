@@ -1,0 +1,5 @@
+Teorema: el núcleo y la imagen son subespacios.
+
+Este teorema nos dice que tanto el núcleo como la imagen de una transformación lineal tienen una estructura de subespacio. Para el núcleo, si tomas dos vectores que T manda a cero, su combinación lineal también será mandada a cero, así que el núcleo es cerrado bajo sumas y escalares, lo cual lo hace subespacio de V.
+
+Para la imagen, si dos vectores están en la imagen, existen preimágenes en V. La combinación lineal de las imágenes es la imagen de la combinación lineal de las preimágenes, así que también está en la imagen. Por tanto, la imagen es un subespacio de W. Este resultado es fundamental porque nos permite hablar de dimensiones del núcleo y de la imagen.

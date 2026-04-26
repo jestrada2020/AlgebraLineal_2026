@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es" xml:lang="es">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Capítulo 3 Determinantes | Curso de Álgebra Lineal</title>
+  <meta name="description" content="Curso completo de Álgebra Lineal para segundo año de universidad en ciencias exactas e ingeniería. Incluye sistemas de ecuaciones, matrices, determinantes, espacios vectoriales, transformaciones lineales, ortogonalidad, valores propios y aplicaciones." />
+  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Capítulo 3 Determinantes | Curso de Álgebra Lineal" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="Curso completo de Álgebra Lineal para segundo año de universidad en ciencias exactas e ingeniería. Incluye sistemas de ecuaciones, matrices, determinantes, espacios vectoriales, transformaciones lineales, ortogonalidad, valores propios y aplicaciones." />
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Capítulo 3 Determinantes | Curso de Álgebra Lineal" />
+  
+  <meta name="twitter:description" content="Curso completo de Álgebra Lineal para segundo año de universidad en ciencias exactas e ingeniería. Incluye sistemas de ecuaciones, matrices, determinantes, espacios vectoriales, transformaciones lineales, ortogonalidad, valores propios y aplicaciones." />
+  
+
+<meta name="author" content="John Jairo Estrada Alvarez" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="sistemas.html"/>
+<link rel="next" href="espacios.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<meta name="description" content="Curso completo de Álgebra Lineal para segundo año de universidad en ciencias exactas e ingeniería.">
+<meta name="author" content="John Jairo Estrada Alvarez">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Curso de Álgebra Lineal</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Prerrequisitos y Notación</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#requisitos-previos"><i class="fa fa-check"></i><b>1.1</b> Requisitos Previos</a></li>
+<li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#notación-matemática"><i class="fa fa-check"></i><b>1.2</b> Notación Matemática</a></li>
+<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#estructura-del-curso"><i class="fa fa-check"></i><b>1.3</b> Estructura del Curso</a></li>
+<li class="chapter" data-level="1.4" data-path="index.html"><a href="index.html#bibliografía-recomendada"><i class="fa fa-check"></i><b>1.4</b> Bibliografía Recomendada</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="sistemas.html"><a href="sistemas.html"><i class="fa fa-check"></i><b>2</b> Sistemas de Ecuaciones Lineales y Matrices</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="sistemas.html"><a href="sistemas.html#ecuaciones-lineales"><i class="fa fa-check"></i><b>2.1</b> Ecuaciones Lineales</a></li>
+<li class="chapter" data-level="2.2" data-path="sistemas.html"><a href="sistemas.html#sistemas-de-ecuaciones-lineales"><i class="fa fa-check"></i><b>2.2</b> Sistemas de Ecuaciones Lineales</a>
+<ul>
+<li class="chapter" data-level="2.2.1" data-path="sistemas.html"><a href="sistemas.html#clasificación-de-sistemas-lineales"><i class="fa fa-check"></i><b>2.2.1</b> Clasificación de Sistemas Lineales</a></li>
+</ul></li>
+<li class="chapter" data-level="2.3" data-path="sistemas.html"><a href="sistemas.html#matrices"><i class="fa fa-check"></i><b>2.3</b> Matrices</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="sistemas.html"><a href="sistemas.html#matriz-aumentada-de-un-sistema"><i class="fa fa-check"></i><b>2.3.1</b> Matriz Aumentada de un Sistema</a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="sistemas.html"><a href="sistemas.html#operaciones-elementales-de-fila"><i class="fa fa-check"></i><b>2.4</b> Operaciones Elementales de Fila</a></li>
+<li class="chapter" data-level="2.5" data-path="sistemas.html"><a href="sistemas.html#forma-escalonada-y-escalonada-reducida"><i class="fa fa-check"></i><b>2.5</b> Forma Escalonada y Escalonada Reducida</a></li>
+<li class="chapter" data-level="2.6" data-path="sistemas.html"><a href="sistemas.html#eliminación-de-gauss-y-gauss-jordan"><i class="fa fa-check"></i><b>2.6</b> Eliminación de Gauss y Gauss-Jordan</a></li>
+<li class="chapter" data-level="2.7" data-path="sistemas.html"><a href="sistemas.html#operaciones-con-matrices"><i class="fa fa-check"></i><b>2.7</b> Operaciones con Matrices</a></li>
+<li class="chapter" data-level="2.8" data-path="sistemas.html"><a href="sistemas.html#matriz-transpuesta"><i class="fa fa-check"></i><b>2.8</b> Matriz Transpuesta</a></li>
+<li class="chapter" data-level="2.9" data-path="sistemas.html"><a href="sistemas.html#matriz-inversa"><i class="fa fa-check"></i><b>2.9</b> Matriz Inversa</a>
+<ul>
+<li class="chapter" data-level="2.9.1" data-path="sistemas.html"><a href="sistemas.html#cálculo-de-la-inversa-por-eliminación-gaussiana"><i class="fa fa-check"></i><b>2.9.1</b> Cálculo de la Inversa por Eliminación Gaussiana</a></li>
+</ul></li>
+<li class="chapter" data-level="2.10" data-path="sistemas.html"><a href="sistemas.html#ejercicios"><i class="fa fa-check"></i><b>2.10</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="determinantes.html"><a href="determinantes.html"><i class="fa fa-check"></i><b>3</b> Determinantes</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="determinantes.html"><a href="determinantes.html#definición-de-determinante"><i class="fa fa-check"></i><b>3.1</b> Definición de Determinante</a></li>
+<li class="chapter" data-level="3.2" data-path="determinantes.html"><a href="determinantes.html#propiedades-fundamentales-del-determinante"><i class="fa fa-check"></i><b>3.2</b> Propiedades Fundamentales del Determinante</a></li>
+<li class="chapter" data-level="3.3" data-path="determinantes.html"><a href="determinantes.html#determinante-y-matriz-inversa"><i class="fa fa-check"></i><b>3.3</b> Determinante y Matriz Inversa</a></li>
+<li class="chapter" data-level="3.4" data-path="determinantes.html"><a href="determinantes.html#regla-de-cramer"><i class="fa fa-check"></i><b>3.4</b> Regla de Cramer</a></li>
+<li class="chapter" data-level="3.5" data-path="determinantes.html"><a href="determinantes.html#cálculo-de-determinantes-por-eliminación-gaussiana"><i class="fa fa-check"></i><b>3.5</b> Cálculo de Determinantes por Eliminación Gaussiana</a></li>
+<li class="chapter" data-level="3.6" data-path="determinantes.html"><a href="determinantes.html#ejercicios-1"><i class="fa fa-check"></i><b>3.6</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="espacios.html"><a href="espacios.html"><i class="fa fa-check"></i><b>4</b> Vectores y Espacios Vectoriales</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="espacios.html"><a href="espacios.html#vectores-en-mathbbrn"><i class="fa fa-check"></i><b>4.1</b> Vectores en <span class="math inline">\(\mathbb{R}^n\)</span></a>
+<ul>
+<li class="chapter" data-level="4.1.1" data-path="espacios.html"><a href="espacios.html#operaciones-con-vectores"><i class="fa fa-check"></i><b>4.1.1</b> Operaciones con Vectores</a></li>
+<li class="chapter" data-level="4.1.2" data-path="espacios.html"><a href="espacios.html#producto-punto-y-norma"><i class="fa fa-check"></i><b>4.1.2</b> Producto Punto y Norma</a></li>
+</ul></li>
+<li class="chapter" data-level="4.2" data-path="espacios.html"><a href="espacios.html#definición-de-espacio-vectorial"><i class="fa fa-check"></i><b>4.2</b> Definición de Espacio Vectorial</a></li>
+<li class="chapter" data-level="4.3" data-path="espacios.html"><a href="espacios.html#subespacios-vectoriales"><i class="fa fa-check"></i><b>4.3</b> Subespacios Vectoriales</a></li>
+<li class="chapter" data-level="4.4" data-path="espacios.html"><a href="espacios.html#combinaciones-lineales-y-espacio-generado"><i class="fa fa-check"></i><b>4.4</b> Combinaciones Lineales y Espacio Generado</a></li>
+<li class="chapter" data-level="4.5" data-path="espacios.html"><a href="espacios.html#independencia-lineal"><i class="fa fa-check"></i><b>4.5</b> Independencia Lineal</a></li>
+<li class="chapter" data-level="4.6" data-path="espacios.html"><a href="espacios.html#base-y-dimensión"><i class="fa fa-check"></i><b>4.6</b> Base y Dimensión</a></li>
+<li class="chapter" data-level="4.7" data-path="espacios.html"><a href="espacios.html#cambio-de-base"><i class="fa fa-check"></i><b>4.7</b> Cambio de Base</a></li>
+<li class="chapter" data-level="4.8" data-path="espacios.html"><a href="espacios.html#ejercicios-2"><i class="fa fa-check"></i><b>4.8</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="transformaciones.html"><a href="transformaciones.html"><i class="fa fa-check"></i><b>5</b> Transformaciones Lineales</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="transformaciones.html"><a href="transformaciones.html#definición-y-ejemplos"><i class="fa fa-check"></i><b>5.1</b> Definición y Ejemplos</a></li>
+<li class="chapter" data-level="5.2" data-path="transformaciones.html"><a href="transformaciones.html#propiedades-de-las-transformaciones-lineales"><i class="fa fa-check"></i><b>5.2</b> Propiedades de las Transformaciones Lineales</a></li>
+<li class="chapter" data-level="5.3" data-path="transformaciones.html"><a href="transformaciones.html#núcleo-e-imagen"><i class="fa fa-check"></i><b>5.3</b> Núcleo e Imagen</a></li>
+<li class="chapter" data-level="5.4" data-path="transformaciones.html"><a href="transformaciones.html#teorema-de-la-dimensión"><i class="fa fa-check"></i><b>5.4</b> Teorema de la Dimensión</a></li>
+<li class="chapter" data-level="5.5" data-path="transformaciones.html"><a href="transformaciones.html#transformaciones-inyectivas-sobreyectivas-y-biyectivas"><i class="fa fa-check"></i><b>5.5</b> Transformaciones Inyectivas, Sobreyectivas y Biyectivas</a></li>
+<li class="chapter" data-level="5.6" data-path="transformaciones.html"><a href="transformaciones.html#matriz-asociada-a-una-transformación-lineal"><i class="fa fa-check"></i><b>5.6</b> Matriz Asociada a una Transformación Lineal</a></li>
+<li class="chapter" data-level="5.7" data-path="transformaciones.html"><a href="transformaciones.html#cambio-de-base-para-transformaciones"><i class="fa fa-check"></i><b>5.7</b> Cambio de Base para Transformaciones</a></li>
+<li class="chapter" data-level="5.8" data-path="transformaciones.html"><a href="transformaciones.html#ejercicios-3"><i class="fa fa-check"></i><b>5.8</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="ortogonalidad.html"><a href="ortogonalidad.html"><i class="fa fa-check"></i><b>6</b> Espacios con Producto Interior y Ortogonalidad</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="ortogonalidad.html"><a href="ortogonalidad.html#producto-interior"><i class="fa fa-check"></i><b>6.1</b> Producto Interior</a></li>
+<li class="chapter" data-level="6.2" data-path="ortogonalidad.html"><a href="ortogonalidad.html#norma-y-distancia"><i class="fa fa-check"></i><b>6.2</b> Norma y Distancia</a></li>
+<li class="chapter" data-level="6.3" data-path="ortogonalidad.html"><a href="ortogonalidad.html#ortogonalidad-y-conjuntos-ortogonales"><i class="fa fa-check"></i><b>6.3</b> Ortogonalidad y Conjuntos Ortogonales</a></li>
+<li class="chapter" data-level="6.4" data-path="ortogonalidad.html"><a href="ortogonalidad.html#proyecciones-ortogonales"><i class="fa fa-check"></i><b>6.4</b> Proyecciones Ortogonales</a></li>
+<li class="chapter" data-level="6.5" data-path="ortogonalidad.html"><a href="ortogonalidad.html#complemento-ortogonal"><i class="fa fa-check"></i><b>6.5</b> Complemento Ortogonal</a></li>
+<li class="chapter" data-level="6.6" data-path="ortogonalidad.html"><a href="ortogonalidad.html#proceso-de-gram-schmidt"><i class="fa fa-check"></i><b>6.6</b> Proceso de Gram-Schmidt</a></li>
+<li class="chapter" data-level="6.7" data-path="ortogonalidad.html"><a href="ortogonalidad.html#descomposición-qr"><i class="fa fa-check"></i><b>6.7</b> Descomposición QR</a></li>
+<li class="chapter" data-level="6.8" data-path="ortogonalidad.html"><a href="ortogonalidad.html#mínimos-cuadrados"><i class="fa fa-check"></i><b>6.8</b> Mínimos Cuadrados</a></li>
+<li class="chapter" data-level="6.9" data-path="ortogonalidad.html"><a href="ortogonalidad.html#ejercicios-4"><i class="fa fa-check"></i><b>6.9</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="valores-propios.html"><a href="valores-propios.html"><i class="fa fa-check"></i><b>7</b> Valores y Vectores Propios</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="valores-propios.html"><a href="valores-propios.html#definición-y-cálculo"><i class="fa fa-check"></i><b>7.1</b> Definición y Cálculo</a></li>
+<li class="chapter" data-level="7.2" data-path="valores-propios.html"><a href="valores-propios.html#propiedades-de-los-valores-propios"><i class="fa fa-check"></i><b>7.2</b> Propiedades de los Valores Propios</a></li>
+<li class="chapter" data-level="7.3" data-path="valores-propios.html"><a href="valores-propios.html#multiplicidad-algebraica-y-geométrica"><i class="fa fa-check"></i><b>7.3</b> Multiplicidad Algebraica y Geométrica</a></li>
+<li class="chapter" data-level="7.4" data-path="valores-propios.html"><a href="valores-propios.html#diagonalización-de-matrices"><i class="fa fa-check"></i><b>7.4</b> Diagonalización de Matrices</a></li>
+<li class="chapter" data-level="7.5" data-path="valores-propios.html"><a href="valores-propios.html#matrices-simétricas-y-diagonalización-ortogonal"><i class="fa fa-check"></i><b>7.5</b> Matrices Simétricas y Diagonalización Ortogonal</a></li>
+<li class="chapter" data-level="7.6" data-path="valores-propios.html"><a href="valores-propios.html#formas-cuadráticas"><i class="fa fa-check"></i><b>7.6</b> Formas Cuadráticas</a></li>
+<li class="chapter" data-level="7.7" data-path="valores-propios.html"><a href="valores-propios.html#ejercicios-5"><i class="fa fa-check"></i><b>7.7</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="aplicaciones.html"><a href="aplicaciones.html"><i class="fa fa-check"></i><b>8</b> Aplicaciones de la Álgebra Lineal</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="aplicaciones.html"><a href="aplicaciones.html#circuitos-eléctricos-y-leyes-de-kirchhoff"><i class="fa fa-check"></i><b>8.1</b> Circuitos Eléctricos y Leyes de Kirchhoff</a></li>
+<li class="chapter" data-level="8.2" data-path="aplicaciones.html"><a href="aplicaciones.html#cadenas-de-markov"><i class="fa fa-check"></i><b>8.2</b> Cadenas de Markov</a></li>
+<li class="chapter" data-level="8.3" data-path="aplicaciones.html"><a href="aplicaciones.html#descomposición-en-valores-singulares-svd"><i class="fa fa-check"></i><b>8.3</b> Descomposición en Valores Singulares (SVD)</a></li>
+<li class="chapter" data-level="8.4" data-path="aplicaciones.html"><a href="aplicaciones.html#compresión-de-imágenes-con-svd"><i class="fa fa-check"></i><b>8.4</b> Compresión de Imágenes con SVD</a></li>
+<li class="chapter" data-level="8.5" data-path="aplicaciones.html"><a href="aplicaciones.html#teoría-de-gráficas-y-matrices-de-adyacencia"><i class="fa fa-check"></i><b>8.5</b> Teoría de Gráficas y Matrices de Adyacencia</a></li>
+<li class="chapter" data-level="8.6" data-path="aplicaciones.html"><a href="aplicaciones.html#sistemas-dinámicos-lineales"><i class="fa fa-check"></i><b>8.6</b> Sistemas Dinámicos Lineales</a></li>
+<li class="chapter" data-level="8.7" data-path="aplicaciones.html"><a href="aplicaciones.html#ejercicios-6"><i class="fa fa-check"></i><b>8.7</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="herramientas.html"><a href="herramientas.html"><i class="fa fa-check"></i><b>9</b> Herramientas Interactivas</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="herramientas.html"><a href="herramientas.html#operaciones-con-matrices-1"><i class="fa fa-check"></i><b>9.1</b> Operaciones con Matrices</a></li>
+<li class="chapter" data-level="9.2" data-path="herramientas.html"><a href="herramientas.html#sistemas-de-ecuaciones-y-métodos-numéricos"><i class="fa fa-check"></i><b>9.2</b> Sistemas de Ecuaciones y Métodos Numéricos</a></li>
+<li class="chapter" data-level="9.3" data-path="herramientas.html"><a href="herramientas.html#determinantes-1"><i class="fa fa-check"></i><b>9.3</b> Determinantes</a></li>
+<li class="chapter" data-level="9.4" data-path="herramientas.html"><a href="herramientas.html#valores-y-vectores-propios"><i class="fa fa-check"></i><b>9.4</b> Valores y Vectores Propios</a></li>
+<li class="chapter" data-level="9.5" data-path="herramientas.html"><a href="herramientas.html#visualización-con-geogebra"><i class="fa fa-check"></i><b>9.5</b> Visualización con GeoGebra</a></li>
+<li class="chapter" data-level="9.6" data-path="herramientas.html"><a href="herramientas.html#nota-de-uso"><i class="fa fa-check"></i><b>9.6</b> Nota de uso</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="referencias.html"><a href="referencias.html"><i class="fa fa-check"></i>Referencias</a></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Publicado con bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Curso de Álgebra Lineal</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="determinantes" class="section level1 hasAnchor" number="3">
+<h1><span class="header-section-number">Capítulo 3</span> Determinantes<a href="determinantes.html#determinantes" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>El <strong>determinante</strong> es una función que asigna a cada matriz cuadrada un número escalar, el cual contiene información fundamental sobre la matriz. En particular, el determinante determina si una matriz es invertible y aparece en numerosas fórmulas teóricas y aplicaciones prácticas.</p>
+<div id="definición-de-determinante" class="section level2 hasAnchor" number="3.1">
+<h2><span class="header-section-number">3.1</span> Definición de Determinante<a href="determinantes.html#definición-de-determinante" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Existen diversas formas equivalentes de definir el determinante. Presentaremos la definición recursiva por cofactores, que es la más utilizada en cursos introductorios.</p>
+<div class="definition">
+<p><span id="def:def-determinante-2x3" class="definition"><strong>Definición 3.1  </strong></span>Para una matriz <span class="math inline">\(2 \times 2\)</span>:
+<span class="math display">\[\det\begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix} = ad - bc\]</span></p>
+<p>Para una matriz <span class="math inline">\(3 \times 3\)</span> (regla de Sarrus):
+<span class="math display">\[\det\begin{bmatrix} a_{11} &amp; a_{12} &amp; a_{13} \\ a_{21} &amp; a_{22} &amp; a_{23} \\ a_{31} &amp; a_{32} &amp; a_{33} \end{bmatrix} = a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32} - a_{13}a_{22}a_{31} - a_{11}a_{23}a_{32} - a_{12}a_{21}a_{33}\]</span></p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo02/def-determinante-2x3.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="definition">
+<p><span id="def:def-menor-cofactor" class="definition"><strong>Definición 3.2  </strong></span>Sea <span class="math inline">\(A = (a_{ij})\)</span> una matriz cuadrada de orden <span class="math inline">\(n\)</span>. El <strong>menor</strong> <span class="math inline">\(M_{ij}\)</span> del elemento <span class="math inline">\(a_{ij}\)</span> es el determinante de la matriz que resulta al eliminar la fila <span class="math inline">\(i\)</span> y la columna <span class="math inline">\(j\)</span> de <span class="math inline">\(A\)</span>. El <strong>cofactor</strong> <span class="math inline">\(C_{ij}\)</span> se define como:
+<span class="math display">\[C_{ij} = (-1)^{i+j} M_{ij}\]</span></p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo02/def-menor-cofactor.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="definition">
+<p><span id="def:def-determinante-nxn" class="definition"><strong>Definición 3.3  </strong></span>Sea <span class="math inline">\(A\)</span> una matriz cuadrada de orden <span class="math inline">\(n\)</span>. El <strong>determinante</strong> de <span class="math inline">\(A\)</span>, denotado <span class="math inline">\(\det(A)\)</span> o <span class="math inline">\(|A|\)</span>, se define recursivamente mediante la <strong>expansión por cofactores</strong> a lo largo de la primera fila:
+<span class="math display">\[\det(A) = \sum_{j=1}^{n} a_{1j} C_{1j} = a_{11}C_{11} + a_{12}C_{12} + \cdots + a_{1n}C_{1n}\]</span></p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo02/def-determinante-nxn.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="theorem">
+<p><span id="thm:teo-expansion-cofactores" class="theorem"><strong>Teorema 3.1  </strong></span>El determinante puede calcularse mediante expansión por cofactores a lo largo de <strong>cualquier fila</strong> o <strong>cualquier columna</strong>:
+<span class="math display">\[\det(A) = \sum_{j=1}^{n} a_{ij} C_{ij} \quad \text{(expansión por la fila } i\text{)}\]</span>
+<span class="math display">\[\det(A) = \sum_{i=1}^{n} a_{ij} C_{ij} \quad \text{(expansión por la columna } j\text{)}\]</span></p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo02/teo-expansion-cofactores.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="example">
+<p><span id="exm:ej-determinante-4x4" class="example"><strong>Ejemplo 3.1  </strong></span>Calcule el determinante de:
+<span class="math display">\[A = \begin{bmatrix} 2 &amp; 1 &amp; 0 &amp; 3 \\ -1 &amp; 0 &amp; 2 &amp; 1 \\ 3 &amp; 0 &amp; 0 &amp; 2 \\ 1 &amp; 0 &amp; 1 &amp; 1 \end{bmatrix}\]</span></p>
+<p><strong>Solución:</strong> Expandimos por la segunda columna (que tiene tres ceros):
+<span class="math display">\[\det(A) = 1 \cdot C_{12} + 0 + 0 + 0 = 1 \cdot (-1)^{1+2} M_{12}\]</span></p>
+<p><span class="math display">\[M_{12} = \det\begin{bmatrix} -1 &amp; 2 &amp; 1 \\ 3 &amp; 0 &amp; 2 \\ 1 &amp; 1 &amp; 1 \end{bmatrix}\]</span></p>
+<p>Expandiendo <span class="math inline">\(M_{12}\)</span> por la segunda fila:
+<span class="math display">\[M_{12} = 3 \cdot (-1)^{2+1}\det\begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 1 \end{bmatrix} + 0 + 2 \cdot (-1)^{2+3}\det\begin{bmatrix} -1 &amp; 2 \\ 1 &amp; 1 \end{bmatrix}\]</span>
+<span class="math display">\[= -3(2-1) - 2(-1-2) = -3 + 6 = 3\]</span></p>
+<p>Por tanto:
+<span class="math display">\[\det(A) = -M_{12} = -3\]</span></p>
+</div>
+</div>
+<div id="propiedades-fundamentales-del-determinante" class="section level2 hasAnchor" number="3.2">
+<h2><span class="header-section-number">3.2</span> Propiedades Fundamentales del Determinante<a href="determinantes.html#propiedades-fundamentales-del-determinante" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="theorem">
+<p><span id="thm:teo-propiedades-determinante" class="theorem"><strong>Teorema 3.2  </strong></span>Sea <span class="math inline">\(A\)</span> una matriz cuadrada de orden <span class="math inline">\(n\)</span>. Entonces:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Matriz triangular:</strong> Si <span class="math inline">\(A\)</span> es triangular superior o inferior, <span class="math inline">\(\det(A)\)</span> es el producto de los elementos de la diagonal principal.</li>
+<li><strong>Intercambio de filas:</strong> Si se intercambian dos filas de <span class="math inline">\(A\)</span>, el determinante cambia de signo.</li>
+<li><strong>Fila múltiplo:</strong> Si una fila de <span class="math inline">\(A\)</span> se multiplica por un escalar <span class="math inline">\(k\)</span>, el determinante se multiplica por <span class="math inline">\(k\)</span>.</li>
+<li><strong>Fila suma:</strong> Si a una fila se le suma un múltiplo de otra fila, el determinante no cambia.</li>
+<li><strong>Fila de ceros:</strong> Si <span class="math inline">\(A\)</span> tiene una fila (o columna) de ceros, entonces <span class="math inline">\(\det(A) = 0\)</span>.</li>
+<li><strong>Filas iguales o proporcionales:</strong> Si <span class="math inline">\(A\)</span> tiene dos filas iguales o proporcionales, entonces <span class="math inline">\(\det(A) = 0\)</span>.</li>
+<li><strong>Producto de matrices:</strong> <span class="math inline">\(\det(AB) = \det(A)\det(B)\)</span>.</li>
+<li><strong>Transpuesta:</strong> <span class="math inline">\(\det(A^T) = \det(A)\)</span>.</li>
+<li><strong>Inversa:</strong> Si <span class="math inline">\(A\)</span> es invertible, <span class="math inline">\(\det(A^{-1}) = \frac{1}{\det(A)}\)</span>.</li>
+<li><strong>Escalar:</strong> <span class="math inline">\(\det(kA) = k^n \det(A)\)</span>.</li>
+</ol>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo02/teo-propiedades-determinante.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="proof">
+<p><span id="unlabeled-div-5" class="proof"><em>Demostración</em>. </span>La propiedad 1 se prueba directamente por inducción, notando que para una matriz triangular superior, la expansión por la primera columna solo tiene un término no nulo.</p>
+<p>Las propiedades 2, 3 y 4 se siguen de que las operaciones elementales de fila corresponden a multiplicar por matrices elementales cuyos determinantes son <span class="math inline">\(-1\)</span>, <span class="math inline">\(k\)</span> y <span class="math inline">\(1\)</span> respectivamente.</p>
+<p>Para la propiedad 7, si <span class="math inline">\(A\)</span> o <span class="math inline">\(B\)</span> es singular, entonces <span class="math inline">\(AB\)</span> es singular y ambos lados son cero. Si ambas son invertibles, cada una puede escribirse como producto de matrices elementales, y el resultado se sigue de las propiedades 2 y 3.</p>
+</div>
+<div class="example">
+<p><span id="exm:ej-propiedades" class="example"><strong>Ejemplo 3.2  </strong></span>Sea <span class="math inline">\(A\)</span> una matriz de orden <span class="math inline">\(3\)</span> con <span class="math inline">\(\det(A) = 5\)</span>. Calcule:</p>
+<ol style="list-style-type: lower-alpha">
+<li><p><span class="math inline">\(\det(2A) = 2^3 \cdot 5 = 40\)</span></p></li>
+<li><p><span class="math inline">\(\det(A^2) = \det(A)^2 = 25\)</span></p></li>
+<li><p><span class="math inline">\(\det(A^{-1}) = \frac{1}{5}\)</span></p></li>
+<li><p><span class="math inline">\(\det(A^T) = 5\)</span></p></li>
+</ol>
+</div>
+</div>
+<div id="determinante-y-matriz-inversa" class="section level2 hasAnchor" number="3.3">
+<h2><span class="header-section-number">3.3</span> Determinante y Matriz Inversa<a href="determinantes.html#determinante-y-matriz-inversa" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="theorem">
+<p><span id="thm:teo-inversa-determinante" class="theorem"><strong>Teorema 3.3  </strong></span>Una matriz cuadrada <span class="math inline">\(A\)</span> es invertible si y solo si <span class="math inline">\(\det(A) \neq 0\)</span>.</p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo02/teo-inversa-determinante.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="definition">
+<p><span id="def:def-matriz-adjunta" class="definition"><strong>Definición 3.4  </strong></span>Sea <span class="math inline">\(A\)</span> una matriz cuadrada de orden <span class="math inline">\(n\)</span>. La <strong>matriz de cofactores</strong> es la matriz <span class="math inline">\(C = (C_{ij})\)</span> donde <span class="math inline">\(C_{ij}\)</span> es el cofactor del elemento <span class="math inline">\(a_{ij}\)</span>. La <strong>matriz adjunta</strong> (o adjugada) de <span class="math inline">\(A\)</span>, denotada <span class="math inline">\(\text{adj}(A)\)</span>, es la transpuesta de la matriz de cofactores:
+<span class="math display">\[\text{adj}(A) = C^T\]</span></p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo02/def-matriz-adjunta.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="theorem">
+<p><span id="thm:teo-formula-inversa" class="theorem"><strong>Teorema 3.4  </strong></span>Si <span class="math inline">\(A\)</span> es una matriz invertible, entonces:
+<span class="math display">\[A^{-1} = \frac{1}{\det(A)} \text{adj}(A)\]</span></p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo02/teo-formula-inversa.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="example">
+<p><span id="exm:ej-adjunta" class="example"><strong>Ejemplo 3.3  </strong></span>Para <span class="math inline">\(A = \begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix}\)</span> con <span class="math inline">\(\det(A) = ad - bc \neq 0\)</span>:</p>
+<p>Los cofactores son:
+<span class="math display">\[C_{11} = d, \quad C_{12} = -c, \quad C_{21} = -b, \quad C_{22} = a\]</span></p>
+<p>La matriz de cofactores es <span class="math inline">\(C = \begin{bmatrix} d &amp; -c \\ -b &amp; a \end{bmatrix}\)</span>, por lo que:
+<span class="math display">\[\text{adj}(A) = C^T = \begin{bmatrix} d &amp; -b \\ -c &amp; a \end{bmatrix}\]</span></p>
+<p>Y por tanto:
+<span class="math display">\[A^{-1} = \frac{1}{ad-bc}\begin{bmatrix} d &amp; -b \\ -c &amp; a \end{bmatrix}\]</span></p>
+</div>
+</div>
+<div id="regla-de-cramer" class="section level2 hasAnchor" number="3.4">
+<h2><span class="header-section-number">3.4</span> Regla de Cramer<a href="determinantes.html#regla-de-cramer" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="theorem">
+<p><span id="thm:teo-cramer" class="theorem"><strong>Teorema 3.5  </strong></span>Sea <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> un sistema de <span class="math inline">\(n\)</span> ecuaciones con <span class="math inline">\(n\)</span> incógnitas. Si <span class="math inline">\(\det(A) \neq 0\)</span>, entonces el sistema tiene solución única dada por:
+<span class="math display">\[x_i = \frac{\det(A_i)}{\det(A)}, \quad i = 1, 2, \ldots, n\]</span>
+donde <span class="math inline">\(A_i\)</span> es la matriz que se obtiene al reemplazar la columna <span class="math inline">\(i\)</span> de <span class="math inline">\(A\)</span> por el vector <span class="math inline">\(\mathbf{b}\)</span>.</p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo02/teo-cramer.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="example">
+<p><span id="exm:ej-cramer" class="example"><strong>Ejemplo 3.4  </strong></span>Resuelva por la regla de Cramer:
+<span class="math display">\[\begin{cases}
+2x + y = 7 \\
+x - 3y = -2
+\end{cases}\]</span></p>
+<p><strong>Solución:</strong> Tenemos <span class="math inline">\(A = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; -3 \end{bmatrix}\)</span> y <span class="math inline">\(\mathbf{b} = \begin{bmatrix} 7 \\ -2 \end{bmatrix}\)</span>.</p>
+<p><span class="math display">\[\det(A) = 2(-3) - 1(1) = -7\]</span></p>
+<p><span class="math display">\[A_1 = \begin{bmatrix} 7 &amp; 1 \\ -2 &amp; -3 \end{bmatrix}, \quad \det(A_1) = -21 + 2 = -19\]</span></p>
+<p><span class="math display">\[A_2 = \begin{bmatrix} 2 &amp; 7 \\ 1 &amp; -2 \end{bmatrix}, \quad \det(A_2) = -4 - 7 = -11\]</span></p>
+<p>Por tanto:
+<span class="math display">\[x = \frac{-19}{-7} = \frac{19}{7}, \quad y = \frac{-11}{-7} = \frac{11}{7}\]</span></p>
+</div>
+<div class="remark">
+<p><span id="unlabeled-div-6" class="remark"><em>Nota:</em>. </span>Aunque la regla de Cramer es elegante teóricamente, para sistemas grandes (<span class="math inline">\(n &gt; 3\)</span>) es computacionalmente ineficiente comparada con la eliminación gaussiana, ya que requiere calcular <span class="math inline">\(n+1\)</span> determinantes.</p>
+</div>
+</div>
+<div id="cálculo-de-determinantes-por-eliminación-gaussiana" class="section level2 hasAnchor" number="3.5">
+<h2><span class="header-section-number">3.5</span> Cálculo de Determinantes por Eliminación Gaussiana<a href="determinantes.html#cálculo-de-determinantes-por-eliminación-gaussiana" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Dadas las propiedades del determinante, una forma eficiente de calcular <span class="math inline">\(\det(A)\)</span> es:</p>
+<ol style="list-style-type: decimal">
+<li>Reducir <span class="math inline">\(A\)</span> a una forma escalonada triangular superior <span class="math inline">\(U\)</span> mediante operaciones elementales de fila.</li>
+<li>Llevar la cuenta de cuántos intercambios de filas se realizaron (<span class="math inline">\(k\)</span>).</li>
+<li>El determinante es:
+<span class="math display">\[\det(A) = (-1)^k \cdot u_{11} \cdot u_{22} \cdots u_{nn}\]</span>
+donde <span class="math inline">\(u_{ii}\)</span> son los pivotes de <span class="math inline">\(U\)</span>.</li>
+</ol>
+<div class="example">
+<p><span id="exm:ej-det-gauss" class="example"><strong>Ejemplo 3.5  </strong></span>Calcule <span class="math inline">\(\det(A)\)</span> para <span class="math inline">\(A = \begin{bmatrix} 0 &amp; 1 &amp; 2 \\ 1 &amp; 1 &amp; 1 \\ 2 &amp; 3 &amp; 4 \end{bmatrix}\)</span>.</p>
+<p><strong>Solución:</strong> Intercambiamos <span class="math inline">\(F_1 \leftrightarrow F_2\)</span> (cambia signo):
+<span class="math display">\[\begin{bmatrix} 1 &amp; 1 &amp; 1 \\ 0 &amp; 1 &amp; 2 \\ 2 &amp; 3 &amp; 4 \end{bmatrix}\]</span></p>
+<p><span class="math inline">\(F_3 - 2F_1 \rightarrow F_3\)</span>:
+<span class="math display">\[\begin{bmatrix} 1 &amp; 1 &amp; 1 \\ 0 &amp; 1 &amp; 2 \\ 0 &amp; 1 &amp; 2 \end{bmatrix}\]</span></p>
+<p><span class="math inline">\(F_3 - F_2 \rightarrow F_3\)</span>:
+<span class="math display">\[\begin{bmatrix} 1 &amp; 1 &amp; 1 \\ 0 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}\]</span></p>
+<p>Como la matriz triangular tiene un cero en la diagonal, <span class="math inline">\(\det(A) = (-1)^1 \cdot 1 \cdot 1 \cdot 0 = 0\)</span>.</p>
+</div>
+</div>
+<div id="ejercicios-1" class="section level2 hasAnchor" number="3.6">
+<h2><span class="header-section-number">3.6</span> Ejercicios<a href="determinantes.html#ejercicios-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="exercise">
+<p><span id="exr:unlabeled-div-7" class="exercise"><strong>Ejercicio 3.1  </strong></span>Calcule los siguientes determinantes usando expansión por cofactores y verifique por propiedades:</p>
+<ol style="list-style-type: lower-alpha">
+<li><p><span class="math inline">\(\det\begin{bmatrix} 3 &amp; 5 \\ 2 &amp; 4 \end{bmatrix}\)</span></p></li>
+<li><p><span class="math inline">\(\det\begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 0 &amp; 1 &amp; 4 \\ 5 &amp; 6 &amp; 0 \end{bmatrix}\)</span></p></li>
+<li><p><span class="math inline">\(\det\begin{bmatrix} 2 &amp; 0 &amp; 1 &amp; 3 \\ 0 &amp; 1 &amp; 0 &amp; 2 \\ 1 &amp; 0 &amp; 2 &amp; 0 \\ 0 &amp; 3 &amp; 1 &amp; 1 \end{bmatrix}\)</span></p></li>
+</ol>
+</div>
+<div class="exercise">
+<p><span id="exr:unlabeled-div-8" class="exercise"><strong>Ejercicio 3.2  </strong></span>Sea <span class="math inline">\(A\)</span> una matriz de orden <span class="math inline">\(4\)</span> tal que <span class="math inline">\(\det(A) = -2\)</span>. Calcule:</p>
+<ol style="list-style-type: lower-alpha">
+<li><p><span class="math inline">\(\det(3A)\)</span></p></li>
+<li><p><span class="math inline">\(\det(A^3)\)</span></p></li>
+<li><p><span class="math inline">\(\det(A^T A)\)</span></p></li>
+<li><p><span class="math inline">\(\det((2A)^{-1})\)</span></p></li>
+</ol>
+</div>
+<div class="exercise">
+<p><span id="exr:unlabeled-div-9" class="exercise"><strong>Ejercicio 3.3  </strong></span>Determine para qué valores de <span class="math inline">\(k\)</span> la matriz <span class="math inline">\(A = \begin{bmatrix} k &amp; 2 &amp; 1 \\ 1 &amp; k &amp; 1 \\ 1 &amp; 1 &amp; k \end{bmatrix}\)</span> es singular.</p>
+</div>
+<div class="exercise">
+<p><span id="exr:unlabeled-div-10" class="exercise"><strong>Ejercicio 3.4  </strong></span>Resuelva usando la regla de Cramer:
+<span class="math display">\[\begin{cases}
+x + 2y - z = 1 \\
+2x + y + z = 3 \\
+x - y + 2z = 2
+\end{cases}\]</span></p>
+</div>
+<div class="exercise">
+<p><span id="exr:unlabeled-div-11" class="exercise"><strong>Ejercicio 3.5  </strong></span>Demuestre que si <span class="math inline">\(A\)</span> es una matriz ortogonal (es decir, <span class="math inline">\(A^T A = I\)</span>), entonces <span class="math inline">\(\det(A) = \pm 1\)</span>.</p>
+</div>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="sistemas.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="espacios.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": false,
+    "twitter": false,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": false
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": null,
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["AlgebraLineal.pdf"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

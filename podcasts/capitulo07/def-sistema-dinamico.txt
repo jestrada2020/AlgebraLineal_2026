@@ -1,0 +1,3 @@
+Definición de sistema dinámico lineal discreto.
+
+Un sistema dinámico lineal discreto describe la evolución de un vector de estado mediante una ecuación de recurrencia. En cada paso de tiempo, el siguiente estado se obtiene multiplicando la matriz A por el estado actual. Es decir, x sub k más uno es igual a A por x sub k, donde x sub cero es el estado inicial. Estos sistemas modelan fenómenos como crecimiento poblacional, difusión de calor, propagación de epidemias y dinámica económica. El comportamiento a largo plazo depende críticamente de los valores propios de A: si todos tienen magnitud menor que uno, el sistema decae; si alguno es mayor que uno, crece exponencialmente.

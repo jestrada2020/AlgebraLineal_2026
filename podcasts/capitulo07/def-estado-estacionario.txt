@@ -1,0 +1,3 @@
+Definición de vector de estado estacionario.
+
+Un vector de estado estacionario, también llamado de equilibrio, es un vector de probabilidad q que no cambia al aplicarle la matriz de transición. Es decir, satisface la ecuación P por q igual a q. Geométricamente, q es un vector propio de la matriz P asociado al valor propio uno. En términos del sistema modelado, el estado estacionario representa la distribución a largo plazo: si el sistema alcanza este estado, permanece en él indefinidamente. No todos los sistemas lo alcanzan desde cualquier condición inicial, pero bajo ciertas condiciones de regularidad, existe un único estado estacionario y el sistema converge hacia él.

@@ -1,0 +1,1 @@
+Definición: Ángulo entre vectores. El ángulo entre dos vectores no nulos se define usando el coseno. Específicamente, el coseno del ángulo es el producto punto de los vectores dividido por el producto de sus normas. Este valor siempre está entre cero y pi, lo que nos da un ángulo bien definido.

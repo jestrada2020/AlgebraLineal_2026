@@ -1,0 +1,5 @@
+Definición de determinante para matrices dos por dos y tres por tres.
+
+El determinante es un número que podemos calcular a partir de una matriz cuadrada. Para una matriz de dos por dos, formada por los elementos a, b, c y d, el determinante se calcula como el producto de la diagonal principal, es decir, a por d, menos el producto de la diagonal secundaria, es decir, b por c. Es muy sencillo: solo restas el cruce de las diagonales.
+
+Para matrices de tres por tres existe la regla de Sarrus, donde sumas los productos de las tres diagonales principales y restas los productos de las tres diagonales secundarias. Visualmente, imagina extender las primeras dos columnas a la derecha y trazar diagonales. Esta regla te da el determinante de forma directa, aunque solo funciona para matrices de tamaño tres.

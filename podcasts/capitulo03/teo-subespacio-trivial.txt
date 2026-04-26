@@ -1,0 +1,1 @@
+Teorema: Subespacios triviales. En cualquier espacio vectorial, el conjunto que solo contiene al vector cero y el espacio completo son ambos subespacios. Son los subespacidos triviales. Cualquier otro subespacio que no sea ni el cero ni todo el espacio se llama subespacio propio.

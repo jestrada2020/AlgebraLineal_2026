@@ -1,0 +1,3 @@
+Teorema de propiedades del complemento ortogonal.
+
+Sea W un subespacio de dimensión finita de un espacio con producto interior. Entonces se cumplen cuatro propiedades fundamentales. Primera, el complemento ortogonal de W es también un subespacio. Segunda, todo el espacio se descompone como la suma directa de W y su complemento ortogonal. Tercera, la suma de las dimensiones de W y su complemento ortogonal es igual a la dimensión del espacio total. Cuarta, el complemento ortogonal del complemento ortogonal de W recupera W. Estas propiedades son la base de muchas aplicaciones, desde mínimos cuadrados hasta teoría de aproximación y descomposiciones matriciales.

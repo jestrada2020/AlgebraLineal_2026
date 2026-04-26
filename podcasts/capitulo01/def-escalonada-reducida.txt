@@ -1,0 +1,1 @@
+Definición: Forma escalonada reducida. Es una forma escalonada con dos condiciones adicionales. Cada pivote debe ser igual a uno, y cada pivote debe ser el único elemento no nulo en su columna. Esta forma es tan limpia que las soluciones del sistema se pueden leer directamente, sin necesidad de hacer sustitución hacia atrás. Es la meta final del método de Gauss-Jordan.

@@ -1,0 +1,1 @@
+Teorema: Unicidad de coordenadas. Si tenemos una base, cada vector del espacio puede escribirse de manera única como combinación lineal de los vectores de la base. Los coeficientes de esta combinación se llaman coordenadas del vector respecto a esa base. Esta unicidad es lo que hace útiles las bases para representar vectores numéricamente.

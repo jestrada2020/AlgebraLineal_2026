@@ -1,0 +1,5 @@
+Definición recursiva del determinante de una matriz n por n mediante expansión por cofactores.
+
+Para matrices más grandes que tres por tres, usamos una definición recursiva. El determinante de una matriz de orden n se calcula expandiendo por cofactores a lo largo de la primera fila. Esto significa que multiplicas cada elemento de la primera fila por su cofactor correspondiente, y sumas todos esos productos.
+
+Es decir, tomas el elemento en la posición uno uno por su cofactor, más el elemento uno dos por su cofactor, y así sucesivamente hasta cubrir toda la primera fila. Cada cofactor reduce el problema a una matriz más pequeña, hasta llegar a matrices de dos por dos que ya sabemos resolver. Es como desarmar una muñeca rusa: vas reduciendo el problema paso a paso.

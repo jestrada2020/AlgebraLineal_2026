@@ -1,0 +1,5 @@
+Definición de transformación lineal.
+
+Una transformación lineal es una función especial entre dos espacios vectoriales que respeta las operaciones de suma y multiplicación por escalares. Imagina que tienes dos espacios, V y W, y una regla T que lleva vectores de V a vectores de W.
+
+Para que T sea lineal, debe cumplir dos condiciones. Primero, la aditividad: la transformación de una suma debe ser la suma de las transformaciones. Segundo, la homogeneidad: si multiplicas un vector por un escalar y luego transformas, es lo mismo que transformar primero y multiplicar después. Equivalentemente, T de c por u más v es igual a c por T de u más T de v. Es como una función que respeta la estructura algebraica del espacio.

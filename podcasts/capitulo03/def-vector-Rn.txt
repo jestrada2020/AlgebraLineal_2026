@@ -1,0 +1,1 @@
+Definición: Vector en R n. Un vector en R n es simplemente una lista ordenada de n números reales. Imagina una fila de números encerrada entre paréntesis. Cada número se llama componente o coordenada del vector. El conjunto de todos estos vectores se denota R n. En dos o tres dimensiones, podemos visualizarlos como flechas que salen del origen.

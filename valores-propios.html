@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es" xml:lang="es">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Capítulo 7 Valores y Vectores Propios | Curso de Álgebra Lineal</title>
+  <meta name="description" content="Curso completo de Álgebra Lineal para segundo año de universidad en ciencias exactas e ingeniería. Incluye sistemas de ecuaciones, matrices, determinantes, espacios vectoriales, transformaciones lineales, ortogonalidad, valores propios y aplicaciones." />
+  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Capítulo 7 Valores y Vectores Propios | Curso de Álgebra Lineal" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="Curso completo de Álgebra Lineal para segundo año de universidad en ciencias exactas e ingeniería. Incluye sistemas de ecuaciones, matrices, determinantes, espacios vectoriales, transformaciones lineales, ortogonalidad, valores propios y aplicaciones." />
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Capítulo 7 Valores y Vectores Propios | Curso de Álgebra Lineal" />
+  
+  <meta name="twitter:description" content="Curso completo de Álgebra Lineal para segundo año de universidad en ciencias exactas e ingeniería. Incluye sistemas de ecuaciones, matrices, determinantes, espacios vectoriales, transformaciones lineales, ortogonalidad, valores propios y aplicaciones." />
+  
+
+<meta name="author" content="John Jairo Estrada Alvarez" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="ortogonalidad.html"/>
+<link rel="next" href="aplicaciones.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<meta name="description" content="Curso completo de Álgebra Lineal para segundo año de universidad en ciencias exactas e ingeniería.">
+<meta name="author" content="John Jairo Estrada Alvarez">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Curso de Álgebra Lineal</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Prerrequisitos y Notación</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#requisitos-previos"><i class="fa fa-check"></i><b>1.1</b> Requisitos Previos</a></li>
+<li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#notación-matemática"><i class="fa fa-check"></i><b>1.2</b> Notación Matemática</a></li>
+<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#estructura-del-curso"><i class="fa fa-check"></i><b>1.3</b> Estructura del Curso</a></li>
+<li class="chapter" data-level="1.4" data-path="index.html"><a href="index.html#bibliografía-recomendada"><i class="fa fa-check"></i><b>1.4</b> Bibliografía Recomendada</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="sistemas.html"><a href="sistemas.html"><i class="fa fa-check"></i><b>2</b> Sistemas de Ecuaciones Lineales y Matrices</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="sistemas.html"><a href="sistemas.html#ecuaciones-lineales"><i class="fa fa-check"></i><b>2.1</b> Ecuaciones Lineales</a></li>
+<li class="chapter" data-level="2.2" data-path="sistemas.html"><a href="sistemas.html#sistemas-de-ecuaciones-lineales"><i class="fa fa-check"></i><b>2.2</b> Sistemas de Ecuaciones Lineales</a>
+<ul>
+<li class="chapter" data-level="2.2.1" data-path="sistemas.html"><a href="sistemas.html#clasificación-de-sistemas-lineales"><i class="fa fa-check"></i><b>2.2.1</b> Clasificación de Sistemas Lineales</a></li>
+</ul></li>
+<li class="chapter" data-level="2.3" data-path="sistemas.html"><a href="sistemas.html#matrices"><i class="fa fa-check"></i><b>2.3</b> Matrices</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="sistemas.html"><a href="sistemas.html#matriz-aumentada-de-un-sistema"><i class="fa fa-check"></i><b>2.3.1</b> Matriz Aumentada de un Sistema</a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="sistemas.html"><a href="sistemas.html#operaciones-elementales-de-fila"><i class="fa fa-check"></i><b>2.4</b> Operaciones Elementales de Fila</a></li>
+<li class="chapter" data-level="2.5" data-path="sistemas.html"><a href="sistemas.html#forma-escalonada-y-escalonada-reducida"><i class="fa fa-check"></i><b>2.5</b> Forma Escalonada y Escalonada Reducida</a></li>
+<li class="chapter" data-level="2.6" data-path="sistemas.html"><a href="sistemas.html#eliminación-de-gauss-y-gauss-jordan"><i class="fa fa-check"></i><b>2.6</b> Eliminación de Gauss y Gauss-Jordan</a></li>
+<li class="chapter" data-level="2.7" data-path="sistemas.html"><a href="sistemas.html#operaciones-con-matrices"><i class="fa fa-check"></i><b>2.7</b> Operaciones con Matrices</a></li>
+<li class="chapter" data-level="2.8" data-path="sistemas.html"><a href="sistemas.html#matriz-transpuesta"><i class="fa fa-check"></i><b>2.8</b> Matriz Transpuesta</a></li>
+<li class="chapter" data-level="2.9" data-path="sistemas.html"><a href="sistemas.html#matriz-inversa"><i class="fa fa-check"></i><b>2.9</b> Matriz Inversa</a>
+<ul>
+<li class="chapter" data-level="2.9.1" data-path="sistemas.html"><a href="sistemas.html#cálculo-de-la-inversa-por-eliminación-gaussiana"><i class="fa fa-check"></i><b>2.9.1</b> Cálculo de la Inversa por Eliminación Gaussiana</a></li>
+</ul></li>
+<li class="chapter" data-level="2.10" data-path="sistemas.html"><a href="sistemas.html#ejercicios"><i class="fa fa-check"></i><b>2.10</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="determinantes.html"><a href="determinantes.html"><i class="fa fa-check"></i><b>3</b> Determinantes</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="determinantes.html"><a href="determinantes.html#definición-de-determinante"><i class="fa fa-check"></i><b>3.1</b> Definición de Determinante</a></li>
+<li class="chapter" data-level="3.2" data-path="determinantes.html"><a href="determinantes.html#propiedades-fundamentales-del-determinante"><i class="fa fa-check"></i><b>3.2</b> Propiedades Fundamentales del Determinante</a></li>
+<li class="chapter" data-level="3.3" data-path="determinantes.html"><a href="determinantes.html#determinante-y-matriz-inversa"><i class="fa fa-check"></i><b>3.3</b> Determinante y Matriz Inversa</a></li>
+<li class="chapter" data-level="3.4" data-path="determinantes.html"><a href="determinantes.html#regla-de-cramer"><i class="fa fa-check"></i><b>3.4</b> Regla de Cramer</a></li>
+<li class="chapter" data-level="3.5" data-path="determinantes.html"><a href="determinantes.html#cálculo-de-determinantes-por-eliminación-gaussiana"><i class="fa fa-check"></i><b>3.5</b> Cálculo de Determinantes por Eliminación Gaussiana</a></li>
+<li class="chapter" data-level="3.6" data-path="determinantes.html"><a href="determinantes.html#ejercicios-1"><i class="fa fa-check"></i><b>3.6</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="espacios.html"><a href="espacios.html"><i class="fa fa-check"></i><b>4</b> Vectores y Espacios Vectoriales</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="espacios.html"><a href="espacios.html#vectores-en-mathbbrn"><i class="fa fa-check"></i><b>4.1</b> Vectores en <span class="math inline">\(\mathbb{R}^n\)</span></a>
+<ul>
+<li class="chapter" data-level="4.1.1" data-path="espacios.html"><a href="espacios.html#operaciones-con-vectores"><i class="fa fa-check"></i><b>4.1.1</b> Operaciones con Vectores</a></li>
+<li class="chapter" data-level="4.1.2" data-path="espacios.html"><a href="espacios.html#producto-punto-y-norma"><i class="fa fa-check"></i><b>4.1.2</b> Producto Punto y Norma</a></li>
+</ul></li>
+<li class="chapter" data-level="4.2" data-path="espacios.html"><a href="espacios.html#definición-de-espacio-vectorial"><i class="fa fa-check"></i><b>4.2</b> Definición de Espacio Vectorial</a></li>
+<li class="chapter" data-level="4.3" data-path="espacios.html"><a href="espacios.html#subespacios-vectoriales"><i class="fa fa-check"></i><b>4.3</b> Subespacios Vectoriales</a></li>
+<li class="chapter" data-level="4.4" data-path="espacios.html"><a href="espacios.html#combinaciones-lineales-y-espacio-generado"><i class="fa fa-check"></i><b>4.4</b> Combinaciones Lineales y Espacio Generado</a></li>
+<li class="chapter" data-level="4.5" data-path="espacios.html"><a href="espacios.html#independencia-lineal"><i class="fa fa-check"></i><b>4.5</b> Independencia Lineal</a></li>
+<li class="chapter" data-level="4.6" data-path="espacios.html"><a href="espacios.html#base-y-dimensión"><i class="fa fa-check"></i><b>4.6</b> Base y Dimensión</a></li>
+<li class="chapter" data-level="4.7" data-path="espacios.html"><a href="espacios.html#cambio-de-base"><i class="fa fa-check"></i><b>4.7</b> Cambio de Base</a></li>
+<li class="chapter" data-level="4.8" data-path="espacios.html"><a href="espacios.html#ejercicios-2"><i class="fa fa-check"></i><b>4.8</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="transformaciones.html"><a href="transformaciones.html"><i class="fa fa-check"></i><b>5</b> Transformaciones Lineales</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="transformaciones.html"><a href="transformaciones.html#definición-y-ejemplos"><i class="fa fa-check"></i><b>5.1</b> Definición y Ejemplos</a></li>
+<li class="chapter" data-level="5.2" data-path="transformaciones.html"><a href="transformaciones.html#propiedades-de-las-transformaciones-lineales"><i class="fa fa-check"></i><b>5.2</b> Propiedades de las Transformaciones Lineales</a></li>
+<li class="chapter" data-level="5.3" data-path="transformaciones.html"><a href="transformaciones.html#núcleo-e-imagen"><i class="fa fa-check"></i><b>5.3</b> Núcleo e Imagen</a></li>
+<li class="chapter" data-level="5.4" data-path="transformaciones.html"><a href="transformaciones.html#teorema-de-la-dimensión"><i class="fa fa-check"></i><b>5.4</b> Teorema de la Dimensión</a></li>
+<li class="chapter" data-level="5.5" data-path="transformaciones.html"><a href="transformaciones.html#transformaciones-inyectivas-sobreyectivas-y-biyectivas"><i class="fa fa-check"></i><b>5.5</b> Transformaciones Inyectivas, Sobreyectivas y Biyectivas</a></li>
+<li class="chapter" data-level="5.6" data-path="transformaciones.html"><a href="transformaciones.html#matriz-asociada-a-una-transformación-lineal"><i class="fa fa-check"></i><b>5.6</b> Matriz Asociada a una Transformación Lineal</a></li>
+<li class="chapter" data-level="5.7" data-path="transformaciones.html"><a href="transformaciones.html#cambio-de-base-para-transformaciones"><i class="fa fa-check"></i><b>5.7</b> Cambio de Base para Transformaciones</a></li>
+<li class="chapter" data-level="5.8" data-path="transformaciones.html"><a href="transformaciones.html#ejercicios-3"><i class="fa fa-check"></i><b>5.8</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="ortogonalidad.html"><a href="ortogonalidad.html"><i class="fa fa-check"></i><b>6</b> Espacios con Producto Interior y Ortogonalidad</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="ortogonalidad.html"><a href="ortogonalidad.html#producto-interior"><i class="fa fa-check"></i><b>6.1</b> Producto Interior</a></li>
+<li class="chapter" data-level="6.2" data-path="ortogonalidad.html"><a href="ortogonalidad.html#norma-y-distancia"><i class="fa fa-check"></i><b>6.2</b> Norma y Distancia</a></li>
+<li class="chapter" data-level="6.3" data-path="ortogonalidad.html"><a href="ortogonalidad.html#ortogonalidad-y-conjuntos-ortogonales"><i class="fa fa-check"></i><b>6.3</b> Ortogonalidad y Conjuntos Ortogonales</a></li>
+<li class="chapter" data-level="6.4" data-path="ortogonalidad.html"><a href="ortogonalidad.html#proyecciones-ortogonales"><i class="fa fa-check"></i><b>6.4</b> Proyecciones Ortogonales</a></li>
+<li class="chapter" data-level="6.5" data-path="ortogonalidad.html"><a href="ortogonalidad.html#complemento-ortogonal"><i class="fa fa-check"></i><b>6.5</b> Complemento Ortogonal</a></li>
+<li class="chapter" data-level="6.6" data-path="ortogonalidad.html"><a href="ortogonalidad.html#proceso-de-gram-schmidt"><i class="fa fa-check"></i><b>6.6</b> Proceso de Gram-Schmidt</a></li>
+<li class="chapter" data-level="6.7" data-path="ortogonalidad.html"><a href="ortogonalidad.html#descomposición-qr"><i class="fa fa-check"></i><b>6.7</b> Descomposición QR</a></li>
+<li class="chapter" data-level="6.8" data-path="ortogonalidad.html"><a href="ortogonalidad.html#mínimos-cuadrados"><i class="fa fa-check"></i><b>6.8</b> Mínimos Cuadrados</a></li>
+<li class="chapter" data-level="6.9" data-path="ortogonalidad.html"><a href="ortogonalidad.html#ejercicios-4"><i class="fa fa-check"></i><b>6.9</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="valores-propios.html"><a href="valores-propios.html"><i class="fa fa-check"></i><b>7</b> Valores y Vectores Propios</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="valores-propios.html"><a href="valores-propios.html#definición-y-cálculo"><i class="fa fa-check"></i><b>7.1</b> Definición y Cálculo</a></li>
+<li class="chapter" data-level="7.2" data-path="valores-propios.html"><a href="valores-propios.html#propiedades-de-los-valores-propios"><i class="fa fa-check"></i><b>7.2</b> Propiedades de los Valores Propios</a></li>
+<li class="chapter" data-level="7.3" data-path="valores-propios.html"><a href="valores-propios.html#multiplicidad-algebraica-y-geométrica"><i class="fa fa-check"></i><b>7.3</b> Multiplicidad Algebraica y Geométrica</a></li>
+<li class="chapter" data-level="7.4" data-path="valores-propios.html"><a href="valores-propios.html#diagonalización-de-matrices"><i class="fa fa-check"></i><b>7.4</b> Diagonalización de Matrices</a></li>
+<li class="chapter" data-level="7.5" data-path="valores-propios.html"><a href="valores-propios.html#matrices-simétricas-y-diagonalización-ortogonal"><i class="fa fa-check"></i><b>7.5</b> Matrices Simétricas y Diagonalización Ortogonal</a></li>
+<li class="chapter" data-level="7.6" data-path="valores-propios.html"><a href="valores-propios.html#formas-cuadráticas"><i class="fa fa-check"></i><b>7.6</b> Formas Cuadráticas</a></li>
+<li class="chapter" data-level="7.7" data-path="valores-propios.html"><a href="valores-propios.html#ejercicios-5"><i class="fa fa-check"></i><b>7.7</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="aplicaciones.html"><a href="aplicaciones.html"><i class="fa fa-check"></i><b>8</b> Aplicaciones de la Álgebra Lineal</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="aplicaciones.html"><a href="aplicaciones.html#circuitos-eléctricos-y-leyes-de-kirchhoff"><i class="fa fa-check"></i><b>8.1</b> Circuitos Eléctricos y Leyes de Kirchhoff</a></li>
+<li class="chapter" data-level="8.2" data-path="aplicaciones.html"><a href="aplicaciones.html#cadenas-de-markov"><i class="fa fa-check"></i><b>8.2</b> Cadenas de Markov</a></li>
+<li class="chapter" data-level="8.3" data-path="aplicaciones.html"><a href="aplicaciones.html#descomposición-en-valores-singulares-svd"><i class="fa fa-check"></i><b>8.3</b> Descomposición en Valores Singulares (SVD)</a></li>
+<li class="chapter" data-level="8.4" data-path="aplicaciones.html"><a href="aplicaciones.html#compresión-de-imágenes-con-svd"><i class="fa fa-check"></i><b>8.4</b> Compresión de Imágenes con SVD</a></li>
+<li class="chapter" data-level="8.5" data-path="aplicaciones.html"><a href="aplicaciones.html#teoría-de-gráficas-y-matrices-de-adyacencia"><i class="fa fa-check"></i><b>8.5</b> Teoría de Gráficas y Matrices de Adyacencia</a></li>
+<li class="chapter" data-level="8.6" data-path="aplicaciones.html"><a href="aplicaciones.html#sistemas-dinámicos-lineales"><i class="fa fa-check"></i><b>8.6</b> Sistemas Dinámicos Lineales</a></li>
+<li class="chapter" data-level="8.7" data-path="aplicaciones.html"><a href="aplicaciones.html#ejercicios-6"><i class="fa fa-check"></i><b>8.7</b> Ejercicios</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="herramientas.html"><a href="herramientas.html"><i class="fa fa-check"></i><b>9</b> Herramientas Interactivas</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="herramientas.html"><a href="herramientas.html#operaciones-con-matrices-1"><i class="fa fa-check"></i><b>9.1</b> Operaciones con Matrices</a></li>
+<li class="chapter" data-level="9.2" data-path="herramientas.html"><a href="herramientas.html#sistemas-de-ecuaciones-y-métodos-numéricos"><i class="fa fa-check"></i><b>9.2</b> Sistemas de Ecuaciones y Métodos Numéricos</a></li>
+<li class="chapter" data-level="9.3" data-path="herramientas.html"><a href="herramientas.html#determinantes-1"><i class="fa fa-check"></i><b>9.3</b> Determinantes</a></li>
+<li class="chapter" data-level="9.4" data-path="herramientas.html"><a href="herramientas.html#valores-y-vectores-propios"><i class="fa fa-check"></i><b>9.4</b> Valores y Vectores Propios</a></li>
+<li class="chapter" data-level="9.5" data-path="herramientas.html"><a href="herramientas.html#visualización-con-geogebra"><i class="fa fa-check"></i><b>9.5</b> Visualización con GeoGebra</a></li>
+<li class="chapter" data-level="9.6" data-path="herramientas.html"><a href="herramientas.html#nota-de-uso"><i class="fa fa-check"></i><b>9.6</b> Nota de uso</a></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="referencias.html"><a href="referencias.html"><i class="fa fa-check"></i>Referencias</a></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Publicado con bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Curso de Álgebra Lineal</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="valores-propios" class="section level1 hasAnchor" number="7">
+<h1><span class="header-section-number">Capítulo 7</span> Valores y Vectores Propios<a href="valores-propios.html#valores-propios" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>El estudio de <strong>valores propios</strong> (eigenvalores) y <strong>vectores propios</strong> (eigenvectores) permite comprender la estructura profunda de las transformaciones lineales y matrices. La diagonalización, una de las herramientas más poderosas del Álgebra Lineal, transforma problemas complejos en formas simples y ha revolucionado campos como la mecánica cuántica, el análisis de redes, la compresión de datos y el aprendizaje automático.</p>
+<div id="definición-y-cálculo" class="section level2 hasAnchor" number="7.1">
+<h2><span class="header-section-number">7.1</span> Definición y Cálculo<a href="valores-propios.html#definición-y-cálculo" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="definition">
+<p><span id="def:def-valor-propio" class="definition"><strong>Definición 7.1  </strong></span>Sea <span class="math inline">\(A \in M_{n \times n}(\mathbb{R})\)</span> una matriz cuadrada. Un escalar <span class="math inline">\(\lambda \in \mathbb{R}\)</span> es un <strong>valor propio</strong> (o autovalor, o eigenvalor) de <span class="math inline">\(A\)</span> si existe un vector no nulo <span class="math inline">\(\mathbf{v} \in \mathbb{R}^n\)</span> tal que:
+<span class="math display">\[A\mathbf{v} = \lambda \mathbf{v}\]</span>
+El vector <span class="math inline">\(\mathbf{v}\)</span> se llama <strong>vector propio</strong> (o autovector, o eigenvector) asociado a <span class="math inline">\(\lambda\)</span>.</p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo06/def-valor-propio.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="definition">
+<p><span id="def:def-espectro" class="definition"><strong>Definición 7.2  </strong></span>El <strong>espectro</strong> de una matriz <span class="math inline">\(A\)</span> es el conjunto de todos sus valores propios, denotado <span class="math inline">\(\sigma(A)\)</span>.</p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo06/def-espectro.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="definition">
+<p><span id="def:def-espacio-propio" class="definition"><strong>Definición 7.3  </strong></span>Para cada valor propio <span class="math inline">\(\lambda\)</span> de <span class="math inline">\(A\)</span>, el <strong>espacio propio</strong> (o espacio invariante) asociado es:
+<span class="math display">\[E_{\lambda} = \{ \mathbf{v} \in \mathbb{R}^n : A\mathbf{v} = \lambda \mathbf{v} \} = \ker(A - \lambda I)\]</span></p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo06/def-espacio-propio.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="theorem">
+<p><span id="thm:teo-caracteristico" class="theorem"><strong>Teorema 7.1  </strong></span>Un escalar <span class="math inline">\(\lambda\)</span> es valor propio de <span class="math inline">\(A\)</span> si y solo si:
+<span class="math display">\[\det(A - \lambda I) = 0\]</span></p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo06/teo-caracteristico.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="definition">
+<p><span id="def:def-polinomio-caracteristico" class="definition"><strong>Definición 7.4  </strong></span>El <strong>polinomio característico</strong> de <span class="math inline">\(A\)</span> es:
+<span class="math display">\[p_A(\lambda) = \det(A - \lambda I)\]</span>
+La ecuación <span class="math inline">\(\det(A - \lambda I) = 0\)</span> se llama <strong>ecuación característica</strong>.</p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo06/def-polinomio-caracteristico.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="example">
+<p><span id="exm:ej-calculo-valores-propios" class="example"><strong>Ejemplo 7.1  </strong></span>Encuentre los valores y vectores propios de <span class="math inline">\(A = \begin{bmatrix} 4 &amp; 2 \\ 1 &amp; 3 \end{bmatrix}\)</span>.</p>
+<p><strong>Solución:</strong> El polinomio característico es:
+<span class="math display">\[p_A(\lambda) = \det\begin{bmatrix} 4-\lambda &amp; 2 \\ 1 &amp; 3-\lambda \end{bmatrix} = (4-\lambda)(3-\lambda) - 2 = \lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2)\]</span></p>
+<p>Los valores propios son <span class="math inline">\(\lambda_1 = 5\)</span> y <span class="math inline">\(\lambda_2 = 2\)</span>.</p>
+<p>Para <span class="math inline">\(\lambda_1 = 5\)</span>:
+<span class="math display">\[(A - 5I)\mathbf{v} = \begin{bmatrix} -1 &amp; 2 \\ 1 &amp; -2 \end{bmatrix}\begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}\]</span>
+De donde <span class="math inline">\(-x + 2y = 0\)</span>, es decir, <span class="math inline">\(x = 2y\)</span>. Los vectores propios son de la forma <span class="math inline">\(t(2, 1)\)</span> con <span class="math inline">\(t \neq 0\)</span>.</p>
+<p>Para <span class="math inline">\(\lambda_2 = 2\)</span>:
+<span class="math display">\[(A - 2I)\mathbf{v} = \begin{bmatrix} 2 &amp; 2 \\ 1 &amp; 1 \end{bmatrix}\begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}\]</span>
+De donde <span class="math inline">\(x + y = 0\)</span>, es decir, <span class="math inline">\(y = -x\)</span>. Los vectores propios son de la forma <span class="math inline">\(t(1, -1)\)</span> con <span class="math inline">\(t \neq 0\)</span>.</p>
+</div>
+</div>
+<div id="propiedades-de-los-valores-propios" class="section level2 hasAnchor" number="7.2">
+<h2><span class="header-section-number">7.2</span> Propiedades de los Valores Propios<a href="valores-propios.html#propiedades-de-los-valores-propios" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="theorem">
+<p><span id="thm:teo-propiedades-valores-propios" class="theorem"><strong>Teorema 7.2  </strong></span>Sea <span class="math inline">\(A \in M_{n \times n}(\mathbb{R})\)</span> con valores propios <span class="math inline">\(\lambda_1, \ldots, \lambda_n\)</span> (contando multiplicidades). Entonces:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Traza:</strong> <span class="math inline">\(\text{tr}(A) = \lambda_1 + \lambda_2 + \cdots + \lambda_n\)</span></li>
+<li><strong>Determinante:</strong> <span class="math inline">\(\det(A) = \lambda_1 \lambda_2 \cdots \lambda_n\)</span></li>
+<li>Si <span class="math inline">\(A\)</span> es triangular, sus valores propios son las entradas de la diagonal principal.</li>
+<li>Si <span class="math inline">\(\lambda\)</span> es valor propio de <span class="math inline">\(A\)</span>, entonces <span class="math inline">\(\lambda^k\)</span> es valor propio de <span class="math inline">\(A^k\)</span>.</li>
+<li>Si <span class="math inline">\(A\)</span> es invertible y <span class="math inline">\(\lambda\)</span> es valor propio de <span class="math inline">\(A\)</span>, entonces <span class="math inline">\(\lambda^{-1}\)</span> es valor propio de <span class="math inline">\(A^{-1}\)</span>.</li>
+</ol>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo06/teo-propiedades-valores-propios.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="theorem">
+<p><span id="thm:teo-valores-propios-transformacion" class="theorem"><strong>Teorema 7.3  </strong></span>Valores propios iguales para matrices semejantes: si <span class="math inline">\(B = P^{-1}AP\)</span>, entonces <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span> tienen el mismo polinomio característico y, por tanto, los mismos valores propios.</p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo06/teo-valores-propios-transformacion.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+</div>
+<div id="multiplicidad-algebraica-y-geométrica" class="section level2 hasAnchor" number="7.3">
+<h2><span class="header-section-number">7.3</span> Multiplicidad Algebraica y Geométrica<a href="valores-propios.html#multiplicidad-algebraica-y-geométrica" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="definition">
+<p><span id="def:def-multiplicidades" class="definition"><strong>Definición 7.5  </strong></span>Sea <span class="math inline">\(\lambda\)</span> un valor propio de <span class="math inline">\(A\)</span>:</p>
+<ul>
+<li>La <strong>multiplicidad algebraica</strong> (MA) de <span class="math inline">\(\lambda\)</span> es su multiplicidad como raíz del polinomio característico.</li>
+<li>La <strong>multiplicidad geométrica</strong> (MG) de <span class="math inline">\(\lambda\)</span> es la dimensión del espacio propio <span class="math inline">\(E_{\lambda}\)</span>.</li>
+</ul>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo06/def-multiplicidades.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="theorem">
+<p><span id="thm:teo-multiplicidades" class="theorem"><strong>Teorema 7.4  </strong></span>Para cualquier valor propio <span class="math inline">\(\lambda\)</span>:
+<span class="math display">\[1 \leq \text{MG}(\lambda) \leq \text{MA}(\lambda)\]</span></p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo06/teo-multiplicidades.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+</div>
+<div id="diagonalización-de-matrices" class="section level2 hasAnchor" number="7.4">
+<h2><span class="header-section-number">7.4</span> Diagonalización de Matrices<a href="valores-propios.html#diagonalización-de-matrices" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="definition">
+<p><span id="def:def-diagonalizable" class="definition"><strong>Definición 7.6  </strong></span>Una matriz <span class="math inline">\(A \in M_{n \times n}(\mathbb{R})\)</span> es <strong>diagonalizable</strong> si existe una matriz invertible <span class="math inline">\(P\)</span> tal que:
+<span class="math display">\[P^{-1}AP = D\]</span>
+donde <span class="math inline">\(D\)</span> es una matriz diagonal. Equivalentemente, <span class="math inline">\(A\)</span> es diagonalizable si y solo si existe una base de <span class="math inline">\(\mathbb{R}^n\)</span> formada por vectores propios de <span class="math inline">\(A\)</span>.</p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo06/def-diagonalizable.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="theorem">
+<p><span id="thm:teo-criterio-diagonalizacion" class="theorem"><strong>Teorema 7.5  </strong></span>Una matriz <span class="math inline">\(A \in M_{n \times n}(\mathbb{R})\)</span> es diagonalizable si y solo si la suma de las multiplicidades geométricas de sus valores propios es igual a <span class="math inline">\(n\)</span>.</p>
+<p>En particular, si <span class="math inline">\(A\)</span> tiene <span class="math inline">\(n\)</span> valores propios distintos, entonces <span class="math inline">\(A\)</span> es diagonalizable.</p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo06/teo-criterio-diagonalizacion.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="example">
+<p><span id="exm:ej-diagonalizacion" class="example"><strong>Ejemplo 7.2  </strong></span>Diagonalice la matriz <span class="math inline">\(A = \begin{bmatrix} 4 &amp; 2 \\ 1 &amp; 3 \end{bmatrix}\)</span>.</p>
+<p><strong>Solución:</strong> Del ejemplo anterior, los valores propios son <span class="math inline">\(\lambda_1 = 5\)</span> y <span class="math inline">\(\lambda_2 = 2\)</span>, con vectores propios <span class="math inline">\(\mathbf{v}_1 = (2, 1)\)</span> y <span class="math inline">\(\mathbf{v}_2 = (1, -1)\)</span>.</p>
+<p>Formamos:
+<span class="math display">\[P = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; -1 \end{bmatrix}, \quad D = \begin{bmatrix} 5 &amp; 0 \\ 0 &amp; 2 \end{bmatrix}\]</span></p>
+<p>Verificamos: <span class="math inline">\(P^{-1} = \frac{1}{-3}\begin{bmatrix} -1 &amp; -1 \\ -1 &amp; 2 \end{bmatrix} = \begin{bmatrix} 1/3 &amp; 1/3 \\ 1/3 &amp; -2/3 \end{bmatrix}\)</span>.</p>
+<p>Entonces <span class="math inline">\(A = PDP^{-1}\)</span>.</p>
+</div>
+</div>
+<div id="matrices-simétricas-y-diagonalización-ortogonal" class="section level2 hasAnchor" number="7.5">
+<h2><span class="header-section-number">7.5</span> Matrices Simétricas y Diagonalización Ortogonal<a href="valores-propios.html#matrices-simétricas-y-diagonalización-ortogonal" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="definition">
+<p><span id="def:def-matriz-simetrica-ortogonal" class="definition"><strong>Definición 7.7  </strong></span>Una matriz <span class="math inline">\(A\)</span> es <strong>simétrica</strong> si <span class="math inline">\(A = A^T\)</span>. Una matriz <span class="math inline">\(P\)</span> es <strong>ortogonal</strong> si <span class="math inline">\(P^T P = I\)</span>, es decir, <span class="math inline">\(P^{-1} = P^T\)</span>.</p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo06/def-matriz-simetrica-ortogonal.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="theorem">
+<p><span id="thm:teo-espectral" class="theorem"><strong>Teorema 7.6  </strong></span>Sea <span class="math inline">\(A \in M_{n \times n}(\mathbb{R})\)</span> una matriz simétrica. Entonces:</p>
+<ol style="list-style-type: decimal">
+<li>Todos los valores propios de <span class="math inline">\(A\)</span> son reales.</li>
+<li>Los espacios propios correspondientes a valores propios distintos son ortogonales.</li>
+<li><span class="math inline">\(A\)</span> es diagonalizable ortogonalmente: existe una matriz ortogonal <span class="math inline">\(P\)</span> tal que:
+<span class="math display">\[P^T A P = D\]</span>
+donde <span class="math inline">\(D\)</span> es diagonal con los valores propios de <span class="math inline">\(A\)</span> en la diagonal.</li>
+</ol>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo06/teo-espectral.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="example">
+<p><span id="exm:ej-simetrica-diagonalizacion" class="example"><strong>Ejemplo 7.3  </strong></span>Diagonalice ortogonalmente <span class="math inline">\(A = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span>.</p>
+<p><strong>Solución:</strong> Polinomio característico:
+<span class="math display">\[p(\lambda) = (2-\lambda)^2 - 1 = \lambda^2 - 4\lambda + 3 = (\lambda - 3)(\lambda - 1)\]</span></p>
+<p>Valores propios: <span class="math inline">\(\lambda_1 = 3\)</span>, <span class="math inline">\(\lambda_2 = 1\)</span>.</p>
+<p>Para <span class="math inline">\(\lambda_1 = 3\)</span>: <span class="math inline">\((A - 3I)\mathbf{v} = \mathbf{0}\)</span> da <span class="math inline">\(\mathbf{v}_1 = (1, 1)\)</span>.
+Para <span class="math inline">\(\lambda_2 = 1\)</span>: <span class="math inline">\((A - I)\mathbf{v} = \mathbf{0}\)</span> da <span class="math inline">\(\mathbf{v}_2 = (1, -1)\)</span>.</p>
+<p>Normalizando:
+<span class="math display">\[\mathbf{q}_1 = \frac{1}{\sqrt{2}}(1, 1), \quad \mathbf{q}_2 = \frac{1}{\sqrt{2}}(1, -1)\]</span></p>
+<p>La matriz ortogonal es:
+<span class="math display">\[P = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix}\]</span></p>
+<p>Y <span class="math inline">\(P^T A P = \text{diag}(3, 1)\)</span>.</p>
+</div>
+</div>
+<div id="formas-cuadráticas" class="section level2 hasAnchor" number="7.6">
+<h2><span class="header-section-number">7.6</span> Formas Cuadráticas<a href="valores-propios.html#formas-cuadráticas" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="definition">
+<p><span id="def:def-forma-cuadratica" class="definition"><strong>Definición 7.8  </strong></span>Una <strong>forma cuadrática</strong> en <span class="math inline">\(\mathbb{R}^n\)</span> es una función <span class="math inline">\(Q: \mathbb{R}^n \rightarrow \mathbb{R}\)</span> de la forma:
+<span class="math display">\[Q(\mathbf{x}) = \mathbf{x}^T A \mathbf{x} = \sum_{i=1}^{n}\sum_{j=1}^{n} a_{ij} x_i x_j\]</span>
+donde <span class="math inline">\(A\)</span> es una matriz simétrica.</p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo06/def-forma-cuadratica.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="definition">
+<p><span id="def:def-definida" class="definition"><strong>Definición 7.9  </strong></span>Una forma cuadrática <span class="math inline">\(Q\)</span> (y su matriz asociada <span class="math inline">\(A\)</span>) es:</p>
+<ul>
+<li><strong>Definida positiva</strong> si <span class="math inline">\(Q(\mathbf{x}) &gt; 0\)</span> para todo <span class="math inline">\(\mathbf{x} \neq \mathbf{0}\)</span>.</li>
+<li><strong>Definida negativa</strong> si <span class="math inline">\(Q(\mathbf{x}) &lt; 0\)</span> para todo <span class="math inline">\(\mathbf{x} \neq \mathbf{0}\)</span>.</li>
+<li><strong>Semidefinida positiva</strong> si <span class="math inline">\(Q(\mathbf{x}) \geq 0\)</span> para todo <span class="math inline">\(\mathbf{x}\)</span>.</li>
+<li><strong>Semidefinida negativa</strong> si <span class="math inline">\(Q(\mathbf{x}) \leq 0\)</span> para todo <span class="math inline">\(\mathbf{x}\)</span>.</li>
+<li><strong>Indefinida</strong> si toma valores positivos y negativos.</li>
+</ul>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo06/def-definida.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="theorem">
+<p><span id="thm:teo-criterio-sylvester" class="theorem"><strong>Teorema 7.7  </strong></span>Una matriz simétrica <span class="math inline">\(A\)</span> es definida positiva si y solo si todos sus menores principales líderes son positivos.</p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo06/teo-criterio-sylvester.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="theorem">
+<p><span id="thm:teo-criterio-valores-propios" class="theorem"><strong>Teorema 7.8  </strong></span>Una forma cuadrática es definida positiva (negativa) si y solo si todos los valores propios de su matriz asociada son positivos (negativos).</p>
+</div>
+<div style="margin-top:10px;">
+<audio controls style="width:100%; height:30px;">
+<source src="podcasts/capitulo06/teo-criterio-valores-propios.mp3" type="audio/mpeg">
+Tu navegador no soporta audio HTML5.
+</audio>
+</div>
+<div class="example">
+<p><span id="exm:ej-forma-cuadratica" class="example"><strong>Ejemplo 7.4  </strong></span>Clasifique la forma cuadrática <span class="math inline">\(Q(x, y) = 2x^2 + 2xy + 2y^2\)</span>.</p>
+<p><strong>Solución:</strong> La matriz asociada es <span class="math inline">\(A = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span>.</p>
+<p>Los valores propios son <span class="math inline">\(3\)</span> y <span class="math inline">\(1\)</span>, ambos positivos. Por tanto, <span class="math inline">\(Q\)</span> es <strong>definida positiva</strong>.</p>
+<p>Alternativamente, los menores principales son <span class="math inline">\(\Delta_1 = 2 &gt; 0\)</span> y <span class="math inline">\(\Delta_2 = \det(A) = 3 &gt; 0\)</span>.</p>
+</div>
+</div>
+<div id="ejercicios-5" class="section level2 hasAnchor" number="7.7">
+<h2><span class="header-section-number">7.7</span> Ejercicios<a href="valores-propios.html#ejercicios-5" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="exercise">
+<p><span id="exr:unlabeled-div-30" class="exercise"><strong>Ejercicio 7.1  </strong></span>Encuentre los valores propios, vectores propios y espacios propios de:</p>
+<ol style="list-style-type: lower-alpha">
+<li><p><span class="math inline">\(\begin{bmatrix} 3 &amp; 0 \\ 0 &amp; 5 \end{bmatrix}\)</span></p></li>
+<li><p><span class="math inline">\(\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 2 \end{bmatrix}\)</span></p></li>
+<li><p><span class="math inline">\(\begin{bmatrix} 2 &amp; 1 &amp; 0 \\ 0 &amp; 2 &amp; 0 \\ 0 &amp; 0 &amp; 3 \end{bmatrix}\)</span></p></li>
+</ol>
+</div>
+<div class="exercise">
+<p><span id="exr:unlabeled-div-31" class="exercise"><strong>Ejercicio 7.2  </strong></span>Para cada matriz del ejercicio anterior, determine si es diagonalizable. En caso afirmativo, encuentre <span class="math inline">\(P\)</span> y <span class="math inline">\(D\)</span> tales que <span class="math inline">\(P^{-1}AP = D\)</span>.</p>
+</div>
+<div class="exercise">
+<p><span id="exr:unlabeled-div-32" class="exercise"><strong>Ejercicio 7.3  </strong></span>Demuestre que si <span class="math inline">\(\lambda\)</span> es valor propio de <span class="math inline">\(A\)</span> con vector propio <span class="math inline">\(\mathbf{v}\)</span>, entonces:</p>
+<ol style="list-style-type: lower-alpha">
+<li><p><span class="math inline">\(\lambda^k\)</span> es valor propio de <span class="math inline">\(A^k\)</span> con el mismo vector propio.</p></li>
+<li><p>Si <span class="math inline">\(A\)</span> es invertible, <span class="math inline">\(\lambda^{-1}\)</span> es valor propio de <span class="math inline">\(A^{-1}\)</span>.</p></li>
+</ol>
+</div>
+<div class="exercise">
+<p><span id="exr:unlabeled-div-33" class="exercise"><strong>Ejercicio 7.4  </strong></span>Diagonalice ortogonalmente las siguientes matrices simétricas:</p>
+<ol style="list-style-type: lower-alpha">
+<li><p><span class="math inline">\(\begin{bmatrix} 3 &amp; 1 \\ 1 &amp; 3 \end{bmatrix}\)</span></p></li>
+<li><p><span class="math inline">\(\begin{bmatrix} 5 &amp; 2 &amp; 2 \\ 2 &amp; 2 &amp; 1 \\ 2 &amp; 1 &amp; 2 \end{bmatrix}\)</span></p></li>
+</ol>
+</div>
+<div class="exercise">
+<p><span id="exr:unlabeled-div-34" class="exercise"><strong>Ejercicio 7.5  </strong></span>Clasifique las siguientes formas cuadráticas:</p>
+<ol style="list-style-type: lower-alpha">
+<li><p><span class="math inline">\(Q(x, y) = x^2 + 4xy + y^2\)</span></p></li>
+<li><p><span class="math inline">\(Q(x, y, z) = 2x^2 + 3y^2 + z^2 + 2xy + 2xz\)</span></p></li>
+</ol>
+</div>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="ortogonalidad.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="aplicaciones.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": false,
+    "twitter": false,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": false
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": null,
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["AlgebraLineal.pdf"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

@@ -1,0 +1,3 @@
+Definición de la descomposición en valores singulares, SVD.
+
+La descomposición en valores singulares es una factorización universal que funciona para cualquier matriz, no solo las cuadradas o simétricas. Toda matriz A de tamaño m por n puede escribirse como U por Sigma por V transpuesta, donde U es una matriz ortogonal de tamaño m por m cuyas columnas son los vectores singulares izquierdos, Sigma es una matriz diagonal de tamaño m por n con los valores singulares ordenados de mayor a menor, y V es una matriz ortogonal de tamaño n por n cuyas columnas son los vectores singulares derechos. Esta descomposición es la herramienta más poderosa del álgebra lineal computacional, usada en compresión de imágenes, reducción de dimensionalidad y sistemas de recomendación.

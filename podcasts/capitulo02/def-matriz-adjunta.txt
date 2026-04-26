@@ -1,0 +1,5 @@
+Definición de la matriz adjunta o adjugada.
+
+La matriz adjunta es una herramienta fundamental para calcular la inversa de una matriz. Primero construimos la matriz de cofactores, que es una matriz donde cada elemento es el cofactor correspondiente del elemento original.
+
+Luego, la matriz adjunta se obtiene tomando la transpuesta de esa matriz de cofactores. Es decir, intercambiamos filas por columnas. Visualmente, el cofactor que estaba en la fila uno columna dos pasa a la fila dos columna uno, y así sucesivamente. Esta matriz adjunta aparece de manera natural en la fórmula para calcular la inversa de una matriz, como veremos a continuación.

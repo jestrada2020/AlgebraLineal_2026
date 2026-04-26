@@ -1,0 +1,1 @@
+Definición: Suma de matrices. Para sumar dos matrices, ambas deben tener exactamente el mismo tamaño. La suma se realiza elemento a elemento. Es decir, el elemento i j de la matriz resultante es la suma de los elementos i j de las matrices originales. Es una operación muy natural y cumple propiedades similares a la suma de números reales.

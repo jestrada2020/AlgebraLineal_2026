@@ -1,0 +1,1 @@
+Teorema: Todas las bases tienen el mismo tamaño. Si un espacio vectorial tiene una base con n vectores, entonces todas sus bases tienen exactamente n vectores. Esto justifica la definición de dimensión: es un número bien definido que caracteriza al espacio. No importa qué base elijas, siempre necesitarás el mismo número de vectores.

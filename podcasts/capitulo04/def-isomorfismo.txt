@@ -1,0 +1,5 @@
+Definición de isomorfismo entre espacios vectoriales.
+
+Un isomorfismo es una transformación lineal biyectiva entre dos espacios vectoriales. Es decir, es lineal, inyectiva y sobreyectiva al mismo tiempo. Cuando existe un isomorfismo entre V y W, decimos que los espacios son isomorfos, y lo denotamos con el símbolo de congruencia.
+
+Dos espacios isomorfos son esencialmente el mismo espacio visto desde diferentes perspectivas. Tienen exactamente la misma estructura algebraica: las mismas dimensiones, las mismas propiedades de suma y multiplicación por escalar. Un isomorfismo nos permite traducir problemas de un espacio a otro donde quizás sea más fácil resolverlos.

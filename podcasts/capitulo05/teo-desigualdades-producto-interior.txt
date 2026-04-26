@@ -1,0 +1,3 @@
+Teorema de desigualdades en espacios con producto interior.
+
+En todo espacio con producto interior se cumplen tres desigualdades fundamentales. Primera, la desigualdad de Cauchy-Schwarz: el valor absoluto del producto interior de dos vectores es siempre menor o igual que el producto de sus normas. Segunda, la desigualdad triangular: la norma de la suma de dos vectores nunca supera la suma de sus normas individuales. Tercera, el teorema de Pitágoras: si dos vectores son ortogonales, es decir, perpendiculares, entonces la norma al cuadrado de su suma es igual a la suma de sus normas al cuadrado. Estas propiedades son la base del análisis geométrico en espacios vectoriales abstractos.

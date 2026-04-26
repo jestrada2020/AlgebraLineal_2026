@@ -1,0 +1,3 @@
+Teorema de independencia lineal de conjuntos ortogonales.
+
+Todo conjunto ortogonal de vectores no nulos es linealmente independiente. Esto es una propiedad muy poderosa. La demostración es elegante: supongamos que una combinación lineal de vectores ortogonales da el vector cero. Si tomamos el producto interior de ambos lados con cualquiera de los vectores, todos los términos se anulan excepto el correspondiente a ese vector, gracias a la ortogonalidad. Como el vector es no nulo, su producto interior consigo mismo es positivo, lo que fuerza al coeficiente a ser cero. Repitiendo para cada vector, todos los coeficientes son cero. Por tanto, el conjunto es linealmente independiente. Esto garantiza que cualquier conjunto ortogonal no nulo puede extenderse a una base.

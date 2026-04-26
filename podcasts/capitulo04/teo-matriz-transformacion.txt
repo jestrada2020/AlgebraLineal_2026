@@ -1,0 +1,5 @@
+Teorema de la matriz de una transformación lineal.
+
+Este teorema nos dice que la matriz asociada a una transformación lineal T actúa de manera muy natural. Si tomas un vector v, encuentras sus coordenadas respecto a la base del dominio, multiplicas por la matriz asociada, el resultado te da las coordenadas de T de v respecto a la base del codominio.
+
+En símbolos, el vector de coordenadas de T de v en la base prima es igual a la matriz de T multiplicada por el vector de coordenadas de v en la base original. Es decir, la transformación lineal abstracta se convierte en una simple multiplicación matricial una vez que fijamos bases. Este puente entre lo abstracto y lo matricial es uno de los logros más importantes del álgebra lineal.

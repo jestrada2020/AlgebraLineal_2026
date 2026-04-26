@@ -1,0 +1,1 @@
+Teorema: Desigualdad de Cauchy-Schwarz. Este teorema fundamental establece que el valor absoluto del producto punto de dos vectores nunca es mayor que el producto de sus normas. Es decir, el producto punto está acotado por las longitudes de los vectores. La igualdad se cumple únicamente cuando los vectores son linealmente dependientes, es decir, uno es múltiplo del otro.

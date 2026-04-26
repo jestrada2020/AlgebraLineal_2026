@@ -1,0 +1,1 @@
+Definición: Matriz inversa. Una matriz cuadrada A tiene inversa si existe otra matriz, llamada A inversa, tal que al multiplicarlas en cualquier orden se obtiene la matriz identidad. No todas las matrices tienen inversa. Las que sí la tienen se llaman invertibles o no singulares, y son fundamentales para resolver sistemas de ecuaciones.

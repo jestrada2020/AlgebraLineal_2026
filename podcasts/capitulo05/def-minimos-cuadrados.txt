@@ -1,0 +1,3 @@
+Definición de solución por mínimos cuadrados.
+
+Cuando un sistema de ecuaciones lineales A por x igual a b no tiene solución exacta porque es inconsistente, buscamos la mejor aproximación. La solución por mínimos cuadrados es el vector x sombrero que minimiza la norma al cuadrado de A por x menos b. Geométricamente, esto equivale a proyectar el vector b sobre el espacio columna de A. El error residual, es decir, A por x sombrero menos b, es entonces ortogonal a ese espacio columna. Este método es esencial en estadística, ingeniería y ciencia de datos, donde los datos experimentales nunca ajustan perfectamente a un modelo lineal.

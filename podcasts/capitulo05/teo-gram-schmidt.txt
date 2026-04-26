@@ -1,0 +1,3 @@
+Teorema del proceso de Gram-Schmidt.
+
+El proceso de Gram-Schmidt es un algoritmo que transforma cualquier base en una base ortogonal, o incluso ortonormal. Se construye recursivamente: el primer vector de la base ortogonal es igual al primero de la base original. Cada vector siguiente se obtiene restando del vector original sus proyecciones sobre todos los vectores ortogonales ya construidos. De esta forma, cada nuevo vector es ortogonal a los anteriores. Finalmente, dividiendo cada vector entre su norma, obtenemos una base ortonormal. Este proceso es fundamental en álgebra lineal numérica, ya que bases ortonormales estabilizan los cálculos y simplifican las fórmulas.

@@ -1,0 +1,1 @@
+Teorema: El espacio generado es subespacio. El conjunto de todas las combinaciones lineales de un conjunto finito de vectores siempre forma un subespacio vectorial. Esto es importante porque nos garantiza que cuando tomamos combinaciones lineales, nunca salimos del espacio vectorial.

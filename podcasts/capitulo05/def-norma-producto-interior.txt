@@ -1,0 +1,3 @@
+Definición de norma inducida por producto interior.
+
+La norma de un vector mide su longitud o tamaño. En un espacio con producto interior, la norma se define como la raíz cuadrada del producto interior del vector consigo mismo. Es decir, la norma de v es la raíz cuadrada de v interior v. Esta fórmula conecta directamente la idea de producto interior con la noción geométrica de distancia. Si piensas en el producto punto usual en dos o tres dimensiones, esta norma coincide exactamente con la longitud euclidiana del vector. Es una herramienta fundamental para medir distancias y ángulos en espacios abstractos.

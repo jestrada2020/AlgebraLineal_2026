@@ -1,0 +1,3 @@
+Teorema de construcción de la descomposición QR.
+
+La descomposición QR se obtiene aplicando el proceso de Gram-Schmidt a las columnas de la matriz A. Si las columnas de A son los vectores a uno hasta a n, y aplicamos Gram-Schmidt para obtener una base ortonormal q uno hasta q n, entonces la matriz Q tiene estas columnas ortonormales. Las entradas de la matriz R se calculan como los productos interiores de cada columna original de A con los vectores ortonormales correspondientes. Las entradas por debajo de la diagonal son cero porque cada columna de A solo necesita los vectores ortonormales previos para su descomposición. Este método conecta directamente la ortogonalización con la factorización matricial.

@@ -1,0 +1,3 @@
+Definición de distancia entre vectores.
+
+La distancia entre dos vectores u y v en un espacio con producto interior se define como la norma de su diferencia. Es decir, la distancia es la norma de u menos v. Geométricamente, esto representa la longitud del segmento que une los extremos de ambos vectores. Esta definición generaliza la distancia euclidiana usual en el plano o en el espacio tridimensional. Es una medida que satisface todas las propiedades intuitivas de una distancia: siempre es positiva, solo es cero cuando los vectores son iguales, y cumple la desigualdad triangular.

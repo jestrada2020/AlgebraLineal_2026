@@ -1,0 +1,3 @@
+Definición de complemento ortogonal.
+
+El complemento ortogonal de un subespacio W, denotado W perp, es el conjunto de todos los vectores que son ortogonales a cada vector de W. Es decir, son los vectores cuyo producto interior con cualquier elemento de W da cero. Geométricamente, si W es un plano que pasa por el origen, su complemento ortogonal es la recta perpendicular a ese plano que también pasa por el origen. El complemento ortogonal siempre es un subespacio vectorial, y juntos W y su complemento ortogonal descomponen todo el espacio en una suma directa.

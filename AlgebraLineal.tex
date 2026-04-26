@@ -1,0 +1,2425 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  spanish,
+  11pt,
+]{book}
+\usepackage{xcolor}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage[]{natbib}
+\bibliographystyle{apalike}
+% Paquetes esenciales para matemáticas
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+
+% Paquetes TikZ completos
+\usepackage{tikz}
+\usetikzlibrary{
+  shapes.geometric,
+  arrows, arrows.meta,
+  positioning,
+  calc,
+  patterns,
+  decorations.pathmorphing,
+  decorations.markings,
+  backgrounds,
+  fit,
+  intersections,
+  through
+}
+
+% Colores personalizados
+\definecolor{primary}{RGB}{0, 82, 147}
+\definecolor{accent}{RGB}{255, 102, 0}
+\definecolor{lightbg}{RGB}{240, 248, 255}
+\definecolor{theoremcolor}{RGB}{232, 245, 233}
+\definecolor{defcolor}{RGB}{255, 243, 224}
+\definecolor{examplecolor}{RGB}{227, 242, 253}
+
+% Entornos para teoremas, definiciones, ejemplos
+\theoremstyle{definition}
+\newtheorem{teorema}{Teorema}[chapter]
+\newtheorem{lema}[teorema]{Lema}
+\newtheorem{corolario}[teorema]{Corolario}
+\newtheorem{proposicion}[teorema]{Proposición}
+\newtheorem{definicion}{Definición}[chapter]
+\newtheorem{ejemplo}{Ejemplo}[chapter]
+\newtheorem{ejercicio}{Ejercicio}[chapter]
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Curso de Álgebra Lineal},
+  pdfauthor={John Jairo Estrada Alvarez},
+  pdflang={es},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Curso de Álgebra Lineal}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Notas para Ciencias Exactas e Ingeniería}
+\author{John Jairo Estrada Alvarez}
+\date{26 de abril de 2026}
+
+\usepackage{amsthm}
+\newtheorem{theorem}{Teorema}[chapter]
+\newtheorem{lemma}{Lema}[chapter]
+\newtheorem{corollary}{Corolario}[chapter]
+\newtheorem{proposition}{Proposición}[chapter]
+\newtheorem{conjecture}{Conjecture}[chapter]
+\theoremstyle{definition}
+\newtheorem{definition}{Definición}[chapter]
+\theoremstyle{definition}
+\newtheorem{example}{Ejemplo}[chapter]
+\theoremstyle{definition}
+\newtheorem{exercise}{Ejercicio}[chapter]
+\theoremstyle{definition}
+\newtheorem{hypothesis}{Hypothesis}[chapter]
+\theoremstyle{remark}
+\newtheorem*{remark}{Nota: }
+\newtheorem*{solution}{Solución}
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\chapter{Prerrequisitos y Notación}\label{prerrequisitos-y-notaciuxf3n}
+
+Este libro presenta los fundamentos del \textbf{Álgebra Lineal}, una de las áreas más importantes de las matemáticas, con aplicaciones en física, ingeniería, economía, ciencias de la computación y muchas otras disciplinas.
+
+\section{Requisitos Previos}\label{requisitos-previos}
+
+Para abordar este curso se recomienda tener conocimientos de:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Álgebra básica} y manipulación de expresiones algebraicas.
+\item
+  \textbf{Geometría analítica} en el plano y en el espacio.
+\item
+  \textbf{Cálculo diferencial e integral} (deseable pero no obligatorio).
+\item
+  \textbf{Nociones de lógica y conjuntos}.
+\end{itemize}
+
+\section{Notación Matemática}\label{notaciuxf3n-matemuxe1tica}
+
+A lo largo del texto se utilizará la siguiente notación estándar:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4091}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5909}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Símbolo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Significado
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\mathbb{R}\) & Conjunto de los números reales \\
+\(\mathbb{C}\) & Conjunto de los números complejos \\
+\(\mathbb{R}^n\) & Espacio vectorial real de dimensión \(n\) \\
+\(M_{m \times n}(\mathbb{R})\) & Conjunto de matrices de tamaño \(m \times n\) con entradas reales \\
+\(I_n\) & Matriz identidad de orden \(n\) \\
+\(\mathbf{0}\) & Vector o matriz cero \\
+\(\dim(V)\) & Dimensión del espacio vectorial \(V\) \\
+\(\det(A)\) & Determinante de la matriz \(A\) \\
+\(A^T\) & Matriz transpuesta de \(A\) \\
+\(A^{-1}\) & Matriz inversa de \(A\) \\
+\end{longtable}
+
+\section{Estructura del Curso}\label{estructura-del-curso}
+
+El contenido se organiza en siete capítulos principales:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Sistemas de Ecuaciones Lineales y Matrices} --- Métodos de solución, operaciones matriciales, matriz inversa.
+\item
+  \textbf{Determinantes} --- Definición, propiedades, regla de Cramer, matriz adjunta.
+\item
+  \textbf{Vectores y Espacios Vectoriales} --- Estructura algebraica, subespacios, bases, dimensión.
+\item
+  \textbf{Transformaciones Lineales} --- Definición, núcleo, imagen, representación matricial.
+\item
+  \textbf{Espacios con Producto Interior y Ortogonalidad} --- Producto punto, normas, proyecciones, Gram-Schmidt.
+\item
+  \textbf{Valores y Vectores Propios} --- Diagonalización, matrices simétricas, formas cuadráticas.
+\item
+  \textbf{Aplicaciones} --- Circuitos, gráficas, mínimos cuadrados, compresión de imágenes.
+\end{enumerate}
+
+\section{Bibliografía Recomendada}\label{bibliografuxeda-recomendada}
+
+Entre los textos de referencia se destacan:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Anton, H.} (2010). \emph{Introducción al Álgebra Lineal}. Limusa.
+\item
+  \textbf{Lay, D. C.} (2012). \emph{Álgebra Lineal y sus Aplicaciones}. Pearson.
+\item
+  \textbf{Strang, G.} (2006). \emph{Álgebra Lineal y sus Aplicaciones}. Thomson.
+\item
+  \textbf{Friedberg, S. H., Insel, A. J., \& Spence, L. E.} (2003). \emph{Álgebra Lineal}. Publicaciones Cultural.
+\item
+  \textbf{Hoffman, K., \& Kunze, R.} (1973). \emph{Álgebra Lineal}. Prentice Hall.
+\end{itemize}
+
+\chapter{Sistemas de Ecuaciones Lineales y Matrices}\label{sistemas}
+
+El estudio de los \textbf{sistemas de ecuaciones lineales} constituye el punto de partida fundamental del Álgebra Lineal. Desde la antigüedad, matemáticos chinos y árabes desarrollaron métodos para resolver conjuntos de ecuaciones lineales. Hoy en día, estos conceptos son esenciales en campos tan diversos como la ingeniería, la economía, la física y la ciencia de datos.
+
+\section{Ecuaciones Lineales}\label{ecuaciones-lineales}
+
+Una \textbf{ecuación lineal} en las variables \(x_1, x_2, \ldots, x_n\) es una ecuación que puede escribirse en la forma:
+
+\[a_1 x_1 + a_2 x_2 + \cdots + a_n x_n = b\]
+
+donde \(a_1, a_2, \ldots, a_n\) son coeficientes reales (o complejos) y \(b\) es un término constante.
+
+\begin{definition}
+\protect\hypertarget{def:def-ec-lineal}{}\label{def:def-ec-lineal}Una \textbf{ecuación lineal} en \(n\) incógnitas sobre el campo \(\mathbb{R}\) es una expresión de la forma:
+\[a_1 x_1 + a_2 x_2 + \cdots + a_n x_n = b\]
+donde \(a_i \in \mathbb{R}\) para todo \(i = 1, \ldots, n\) y \(b \in \mathbb{R}\). Una \textbf{solución} de la ecuación es una \(n\)-tupla \((s_1, s_2, \ldots, s_n) \in \mathbb{R}^n\) tal que:
+\[a_1 s_1 + a_2 s_2 + \cdots + a_n s_n = b\]
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{example}
+\protect\hypertarget{exm:ej-ec-lineal}{}\label{exm:ej-ec-lineal}La ecuación \(2x + 3y - z = 5\) es una ecuación lineal en tres variables. Algunas soluciones son:
+- \((1, 1, 0)\), pues \(2(1) + 3(1) - 0 = 5\)
+- \((0, 0, -5)\), pues \(2(0) + 3(0) - (-5) = 5\)
+- \((2.5, 0, 0)\), pues \(2(2.5) + 3(0) - 0 = 5\)
+
+La ecuación \(x^2 + y = 3\) \textbf{no} es lineal debido al término cuadrático \(x^2\).
+\end{example}
+
+Geométricamente, en \(\mathbb{R}^2\), una ecuación lineal \(ax + by = c\) representa una \textbf{recta}; en \(\mathbb{R}^3\), una ecuación lineal \(ax + by + cz = d\) representa un \textbf{plano}.
+
+\section{Sistemas de Ecuaciones Lineales}\label{sistemas-de-ecuaciones-lineales}
+
+\begin{definition}
+\protect\hypertarget{def:def-sistema-lineal}{}\label{def:def-sistema-lineal}Un \textbf{sistema de ecuaciones lineales} (o sistema lineal) es un conjunto finito de ecuaciones lineales en las mismas variables \(x_1, x_2, \ldots, x_n\):
+\[\begin{cases}
+a_{11}x_1 + a_{12}x_2 + \cdots + a_{1n}x_n = b_1 \\
+a_{21}x_1 + a_{22}x_2 + \cdots + a_{2n}x_n = b_2 \\
+\vdots \\
+a_{m1}x_1 + a_{m2}x_2 + \cdots + a_{mn}x_n = b_m
+\end{cases}\]
+Una \textbf{solución del sistema} es una \(n\)-tupla \((s_1, s_2, \ldots, s_n)\) que satisface simultáneamente todas las ecuaciones del sistema.
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{definition}
+\protect\hypertarget{def:def-conjunto-solucion}{}\label{def:def-conjunto-solucion}El \textbf{conjunto solución} de un sistema lineal es el conjunto de todas las soluciones del sistema. Dos sistemas se dicen \textbf{equivalentes} si tienen el mismo conjunto solución.
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\subsection{Clasificación de Sistemas Lineales}\label{clasificaciuxf3n-de-sistemas-lineales}
+
+Un sistema lineal puede clasificarse según el número de soluciones que posee:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1071}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2321}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6607}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tipo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Descripción
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Interpretación geométrica (\(m=n=2\))
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Compatible determinado} & Tiene exactamente una solución & Dos rectas que se intersectan en un punto \\
+\textbf{Compatible indeterminado} & Tiene infinitas soluciones & Dos rectas coincidentes \\
+\textbf{Incompatible} & No tiene solución & Dos rectas paralelas distintas \\
+\end{longtable}
+
+\begin{example}
+\protect\hypertarget{exm:ej-clasificacion}{}\label{exm:ej-clasificacion}
+
+Considere los siguientes sistemas en \(\mathbb{R}^2\):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \(\begin{cases} x + y = 3 \\ x - y = 1 \end{cases}\) tiene solución única \((2, 1)\). \textbf{Compatible determinado}.
+\item
+  \(\begin{cases} x + y = 3 \\ 2x + 2y = 6 \end{cases}\) tiene infinitas soluciones de la forma \((t, 3-t)\) con \(t \in \mathbb{R}\). \textbf{Compatible indeterminado}.
+\item
+  \(\begin{cases} x + y = 3 \\ x + y = 1 \end{cases}\) no tiene solución. \textbf{Incompatible}.
+\end{enumerate}
+
+\end{example}
+
+\section{Matrices}\label{matrices}
+
+Las matrices proporcionan una representación compacta y poderosa de los sistemas de ecuaciones lineales.
+
+\begin{definition}
+\protect\hypertarget{def:def-matriz}{}\label{def:def-matriz}Una \textbf{matriz} de tamaño \(m \times n\) (o de orden \(m \times n\)) sobre \(\mathbb{R}\) es un arreglo rectangular de \(mn\) números reales dispuestos en \(m\) filas y \(n\) columnas:
+\[A = \begin{bmatrix}
+a_{11} & a_{12} & \cdots & a_{1n} \\
+a_{21} & a_{22} & \cdots & a_{2n} \\
+\vdots & \vdots & \ddots & \vdots \\
+a_{m1} & a_{m2} & \cdots & a_{mn}
+\end{bmatrix}\]
+El elemento \(a_{ij}\) se encuentra en la \(i\)-ésima fila y la \(j\)-ésima columna. Se denota \(A = (a_{ij})_{m \times n}\) o simplemente \(A = (a_{ij})\).
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\subsection{Matriz Aumentada de un Sistema}\label{matriz-aumentada-de-un-sistema}
+
+\begin{definition}
+\protect\hypertarget{def:def-matriz-aumentada}{}\label{def:def-matriz-aumentada}Dado el sistema lineal:
+\[\begin{cases}
+a_{11}x_1 + \cdots + a_{1n}x_n = b_1 \\
+\vdots \\
+a_{m1}x_1 + \cdots + a_{mn}x_n = b_m
+\end{cases}\]
+la \textbf{matriz de coeficientes} es \(A = (a_{ij})_{m \times n}\) y la \textbf{matriz aumentada} (o ampliada) es:
+\[[A|\mathbf{b}] = \begin{array}{cccc|c}
+a_{11} & a_{12} & \cdots & a_{1n} & b_1 \\
+a_{21} & a_{22} & \cdots & a_{2n} & b_2 \\
+\vdots & \vdots & \ddots & \vdots & \vdots \\
+a_{m1} & a_{m2} & \cdots & a_{mn} & b_m
+\end{array}\]
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\section{Operaciones Elementales de Fila}\label{operaciones-elementales-de-fila}
+
+\begin{definition}
+\protect\hypertarget{def:def-op-elementales}{}\label{def:def-op-elementales}
+
+Las \textbf{operaciones elementales de fila} sobre una matriz son:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Intercambio} (\(F_i \leftrightarrow F_j\)): Intercambiar dos filas.
+\item
+  \textbf{Escalamiento} (\(kF_i \rightarrow F_i\)): Multiplicar una fila por un escalar \(k \neq 0\).
+\item
+  \textbf{Sustitución} (\(F_i + kF_j \rightarrow F_i\)): Sumar a una fila un múltiplo de otra fila.
+\end{enumerate}
+
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-equiv-filas}{}\label{thm:teo-equiv-filas}Si una matriz aumentada se transforma mediante operaciones elementales de fila, el sistema resultante es equivalente al original (tiene el mismo conjunto solución).
+\end{theorem}
+
+Tu navegador no soporta audio HTML5.
+
+\section{Forma Escalonada y Escalonada Reducida}\label{forma-escalonada-y-escalonada-reducida}
+
+\begin{definition}
+\protect\hypertarget{def:def-pivote}{}\label{def:def-pivote}En una matriz, el \textbf{pivote} de una fila es el primer elemento no nulo de esa fila, contando de izquierda a derecha.
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{definition}
+\protect\hypertarget{def:def-escalonada}{}\label{def:def-escalonada}
+
+Una matriz está en \textbf{forma escalonada} (o forma escalonada por filas) si satisface:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Las filas nulas (si las hay) están en la parte inferior de la matriz.
+\item
+  El pivote de cada fila no nula está a la derecha del pivote de la fila anterior.
+\item
+  Todos los elementos debajo de cada pivote son cero.
+\end{enumerate}
+
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{definition}
+\protect\hypertarget{def:def-escalonada-reducida}{}\label{def:def-escalonada-reducida}
+
+Una matriz está en \textbf{forma escalonada reducida} si está en forma escalonada y además:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  Cada pivote es igual a \(1\) (pivote unitario).
+\item
+  Cada pivote es el único elemento no nulo en su columna.
+\end{enumerate}
+
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{example}
+\protect\hypertarget{exm:ej-escalonada}{}\label{exm:ej-escalonada}Las siguientes matrices están en forma escalonada:
+\[\begin{bmatrix} 2 & 3 & 1 & 5 \\ 0 & 1 & 4 & 2 \\ 0 & 0 & 3 & 7 \end{bmatrix}, \quad
+\begin{bmatrix} 1 & 0 & 2 & 0 \\ 0 & 1 & -1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}\]
+
+La segunda matriz está en forma escalonada reducida.
+\end{example}
+
+\section{Eliminación de Gauss y Gauss-Jordan}\label{eliminaciuxf3n-de-gauss-y-gauss-jordan}
+
+\begin{definition}
+\protect\hypertarget{def:def-gauss}{}\label{def:def-gauss}El \textbf{método de eliminación de Gauss} consiste en aplicar operaciones elementales de fila para transformar la matriz aumentada de un sistema a una forma escalonada equivalente, obteniendo así un sistema equivalente más sencillo de resolver mediante \textbf{sustitución hacia atrás}.
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{definition}
+\protect\hypertarget{def:def-gauss-jordan}{}\label{def:def-gauss-jordan}El \textbf{método de Gauss-Jordan} consiste en continuar el proceso de eliminación de Gauss hasta obtener la \textbf{forma escalonada reducida}, de modo que la solución del sistema pueda leerse directamente sin necesidad de sustitución hacia atrás.
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{example}
+\protect\hypertarget{exm:ej-gauss-jordan}{}\label{exm:ej-gauss-jordan}Resuelva el sistema:
+\[\begin{cases}
+x + 2y - z = 3 \\
+2x + 5y + z = 7 \\
+x + y - 3z = 1
+\end{cases}\]
+
+\textbf{Solución:} La matriz aumentada es:
+\[\begin{array}{ccc|c}
+1 & 2 & -1 & 3 \\
+2 & 5 & 1 & 7 \\
+1 & 1 & -3 & 1
+\end{array}\]
+
+Aplicando \(F_2 - 2F_1 \rightarrow F_2\) y \(F_3 - F_1 \rightarrow F_3\):
+\[\begin{array}{ccc|c}
+1 & 2 & -1 & 3 \\
+0 & 1 & 3 & 1 \\
+0 & -1 & -2 & -2
+\end{array}\]
+
+Aplicando \(F_3 + F_2 \rightarrow F_3\):
+\[\begin{array}{ccc|c}
+1 & 2 & -1 & 3 \\
+0 & 1 & 3 & 1 \\
+0 & 0 & 1 & -1
+\end{array}\]
+
+De aquí, por sustitución hacia atrás: \(z = -1\), \(y = 1 - 3(-1) = 4\), \(x = 3 - 2(4) + (-1) = -6\).
+
+La solución única es \((-6, 4, -1)\).
+\end{example}
+
+::: \{.theorem \#teo-rouche-frobenius (Teorema de Rouché-Frobenius)\}
+Sea \(A \in M_{m \times n}(\mathbb{R})\) la matriz de coeficientes de un sistema lineal y sea \([A|\mathbf{b}]\) su matriz aumentada. Entonces:
+
+\begin{itemize}
+\tightlist
+\item
+  El sistema es \textbf{compatible} si y solo si \(\text{rango}(A) = \text{rango}([A|\mathbf{b}])\).
+\item
+  Si es compatible y \(\text{rango}(A) = n\) (número de incógnitas), el sistema es \textbf{determinado}.
+\item
+  Si es compatible y \(\text{rango}(A) < n\), el sistema es \textbf{indeterminado} con \(n - \text{rango}(A)\) grados de libertad.
+  :::
+\end{itemize}
+
+Tu navegador no soporta audio HTML5.
+
+\section{Operaciones con Matrices}\label{operaciones-con-matrices}
+
+\begin{definition}
+\protect\hypertarget{def:def-suma-matrices}{}\label{def:def-suma-matrices}Sean \(A = (a_{ij})\) y \(B = (b_{ij})\) matrices de tamaño \(m \times n\). La \textbf{suma} \(A + B\) es la matriz de tamaño \(m \times n\) cuyos elementos son:
+\[(A + B)_{ij} = a_{ij} + b_{ij}\]
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{definition}
+\protect\hypertarget{def:def-producto-escalar}{}\label{def:def-producto-escalar}Sea \(A = (a_{ij})\) una matriz de tamaño \(m \times n\) y sea \(k \in \mathbb{R}\). El \textbf{producto por escalar} \(kA\) es la matriz:
+\[(kA)_{ij} = k \cdot a_{ij}\]
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{definition}
+\protect\hypertarget{def:def-producto-matrices}{}\label{def:def-producto-matrices}Sean \(A = (a_{ij})_{m \times n}\) y \(B = (b_{ij})_{n \times p}\). El \textbf{producto matricial} \(AB\) es la matriz de tamaño \(m \times p\) cuyos elementos son:
+\[(AB)_{ij} = \sum_{k=1}^{n} a_{ik} b_{kj} = a_{i1}b_{1j} + a_{i2}b_{2j} + \cdots + a_{in}b_{nj}\]
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-prop-producto}{}\label{thm:teo-prop-producto}
+
+El producto de matrices satisface las siguientes propiedades (cuando están definidas):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Asociativa:} \((AB)C = A(BC)\)
+\item
+  \textbf{Distributiva:} \(A(B + C) = AB + AC\) y \((A + B)C = AC + BC\)
+\item
+  \textbf{No es conmutativo} en general: \(AB \neq BA\)
+\end{enumerate}
+
+\end{theorem}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{example}
+\protect\hypertarget{exm:ej-producto}{}\label{exm:ej-producto}Sean \(A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}\) y \(B = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}\).
+
+Entonces:
+\[AB = \begin{bmatrix} 1(0)+2(1) & 1(1)+2(0) \\ 3(0)+4(1) & 3(1)+4(0) \end{bmatrix} = \begin{bmatrix} 2 & 1 \\ 4 & 3 \end{bmatrix}\]
+
+\[BA = \begin{bmatrix} 0(1)+1(3) & 0(2)+1(4) \\ 1(1)+0(3) & 1(2)+0(4) \end{bmatrix} = \begin{bmatrix} 3 & 4 \\ 1 & 2 \end{bmatrix}\]
+
+Claramente \(AB \neq BA\).
+\end{example}
+
+\section{Matriz Transpuesta}\label{matriz-transpuesta}
+
+\begin{definition}
+\protect\hypertarget{def:def-transpuesta}{}\label{def:def-transpuesta}Sea \(A = (a_{ij})_{m \times n}\). La \textbf{matriz transpuesta} de \(A\), denotada \(A^T\), es la matriz de tamaño \(n \times m\) cuyos elementos son:
+\[(A^T)_{ij} = a_{ji}\]
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-prop-transpuesta}{}\label{thm:teo-prop-transpuesta}
+
+Sean \(A\) y \(B\) matrices de tamaños apropiados. Entonces:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \((A^T)^T = A\)
+\item
+  \((A + B)^T = A^T + B^T\)
+\item
+  \((kA)^T = kA^T\)
+\item
+  \((AB)^T = B^T A^T\)
+\end{enumerate}
+
+\end{theorem}
+
+Tu navegador no soporta audio HTML5.
+
+\section{Matriz Inversa}\label{matriz-inversa}
+
+\begin{definition}
+\protect\hypertarget{def:def-matriz-inversa}{}\label{def:def-matriz-inversa}Sea \(A \in M_{n \times n}(\mathbb{R})\) una matriz cuadrada. Una matriz \(B \in M_{n \times n}(\mathbb{R})\) es la \textbf{inversa} de \(A\) si:
+\[AB = BA = I_n\]
+Si existe tal matriz \(B\), se denota \(A^{-1}\) y se dice que \(A\) es \textbf{invertible} (o no singular). Si no existe, \(A\) es \textbf{singular}.
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-unicidad-inversa}{}\label{thm:teo-unicidad-inversa}Si una matriz \(A\) tiene inversa, entonces ésta es única.
+\end{theorem}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-inv-producto}{}\label{thm:teo-inv-producto}
+
+Sean \(A\) y \(B\) matrices invertibles del mismo tamaño. Entonces:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \((A^{-1})^{-1} = A\)
+\item
+  \((AB)^{-1} = B^{-1}A^{-1}\)
+\item
+  \((A^T)^{-1} = (A^{-1})^T\)
+\end{enumerate}
+
+\end{theorem}
+
+Tu navegador no soporta audio HTML5.
+
+\subsection{Cálculo de la Inversa por Eliminación Gaussiana}\label{cuxe1lculo-de-la-inversa-por-eliminaciuxf3n-gaussiana}
+
+Para calcular \(A^{-1}\), se forma la matriz aumentada \([A | I_n]\) y se aplica el método de Gauss-Jordan. Si \(A\) se reduce a \(I_n\), entonces la parte derecha se convierte en \(A^{-1}\):
+\[[A | I_n] \xrightarrow{\text{Gauss-Jordan}} [I_n | A^{-1}]\]
+
+Si en el proceso alguna fila de \(A\) se convierte en cero, entonces \(A\) no es invertible.
+
+\begin{example}
+\protect\hypertarget{exm:ej-inversa}{}\label{exm:ej-inversa}Calcule la inversa de \(A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}\).
+
+\textbf{Solución:} Formamos \([A | I_2]\):
+\[\begin{array}{cc|cc}
+1 & 2 & 1 & 0 \\
+3 & 4 & 0 & 1
+\end{array}\]
+
+\(F_2 - 3F_1 \rightarrow F_2\):
+\[\begin{array}{cc|cc}
+1 & 2 & 1 & 0 \\
+0 & -2 & -3 & 1
+\end{array}\]
+
+\(-\frac{1}{2}F_2 \rightarrow F_2\):
+\[\begin{array}{cc|cc}
+1 & 2 & 1 & 0 \\
+0 & 1 & 3/2 & -1/2
+\end{array}\]
+
+\(F_1 - 2F_2 \rightarrow F_1\):
+\[\begin{array}{cc|cc}
+1 & 0 & -2 & 1 \\
+0 & 1 & 3/2 & -1/2
+\end{array}\]
+
+Por tanto:
+\[A^{-1} = \begin{bmatrix} -2 & 1 \\ 3/2 & -1/2 \end{bmatrix}\]
+\end{example}
+
+\section{Ejercicios}\label{ejercicios}
+
+\begin{exercise}
+
+Clasifique cada uno de los siguientes sistemas como compatible determinado, compatible indeterminado o incompatible:
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\item
+  \(\begin{cases} 2x - y = 4 \\ x + 3y = 9 \end{cases}\)
+\item
+  \(\begin{cases} x + 2y = 5 \\ 3x + 6y = 10 \end{cases}\)
+\item
+  \(\begin{cases} x - y = 1 \\ 2x - 2y = 2 \\ 3x - 3y = 5 \end{cases}\)
+\end{enumerate}
+
+\end{exercise}
+
+\begin{exercise}
+Resuelva por eliminación de Gauss y por Gauss-Jordan el sistema:
+\[\begin{cases}
+x + y + z = 6 \\
+2x - y + z = 3 \\
+x + 2y - z = 2
+\end{cases}\]
+\end{exercise}
+
+\begin{exercise}
+Sean \(A = \begin{bmatrix} 1 & 0 & 2 \\ -1 & 3 & 1 \end{bmatrix}\) y \(B = \begin{bmatrix} 2 & 1 \\ 0 & 3 \\ 1 & -1 \end{bmatrix}\). Calcule \(AB\) y \(BA\) (si están definidos).
+\end{exercise}
+
+\begin{exercise}
+
+Determine cuáles de las siguientes matrices son invertibles y, en caso afirmativo, calcule su inversa:
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\item
+  \(\begin{bmatrix} 2 & 1 \\ 4 & 3 \end{bmatrix}\)
+\item
+  \(\begin{bmatrix} 1 & 2 & 3 \\ 0 & 1 & 4 \\ 5 & 6 & 0 \end{bmatrix}\)
+\item
+  \(\begin{bmatrix} 1 & 2 \\ 3 & 6 \end{bmatrix}\)
+\end{enumerate}
+
+\end{exercise}
+
+\chapter{Determinantes}\label{determinantes}
+
+El \textbf{determinante} es una función que asigna a cada matriz cuadrada un número escalar, el cual contiene información fundamental sobre la matriz. En particular, el determinante determina si una matriz es invertible y aparece en numerosas fórmulas teóricas y aplicaciones prácticas.
+
+\section{Definición de Determinante}\label{definiciuxf3n-de-determinante}
+
+Existen diversas formas equivalentes de definir el determinante. Presentaremos la definición recursiva por cofactores, que es la más utilizada en cursos introductorios.
+
+\begin{definition}
+\protect\hypertarget{def:def-determinante-2x3}{}\label{def:def-determinante-2x3}Para una matriz \(2 \times 2\):
+\[\det\begin{bmatrix} a & b \\ c & d \end{bmatrix} = ad - bc\]
+
+Para una matriz \(3 \times 3\) (regla de Sarrus):
+\[\det\begin{bmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{bmatrix} = a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32} - a_{13}a_{22}a_{31} - a_{11}a_{23}a_{32} - a_{12}a_{21}a_{33}\]
+\end{definition}
+
+\begin{definition}
+\protect\hypertarget{def:def-menor-cofactor}{}\label{def:def-menor-cofactor}Sea \(A = (a_{ij})\) una matriz cuadrada de orden \(n\). El \textbf{menor} \(M_{ij}\) del elemento \(a_{ij}\) es el determinante de la matriz que resulta al eliminar la fila \(i\) y la columna \(j\) de \(A\). El \textbf{cofactor} \(C_{ij}\) se define como:
+\[C_{ij} = (-1)^{i+j} M_{ij}\]
+\end{definition}
+
+\begin{definition}
+\protect\hypertarget{def:def-determinante-nxn}{}\label{def:def-determinante-nxn}Sea \(A\) una matriz cuadrada de orden \(n\). El \textbf{determinante} de \(A\), denotado \(\det(A)\) o \(|A|\), se define recursivamente mediante la \textbf{expansión por cofactores} a lo largo de la primera fila:
+\[\det(A) = \sum_{j=1}^{n} a_{1j} C_{1j} = a_{11}C_{11} + a_{12}C_{12} + \cdots + a_{1n}C_{1n}\]
+\end{definition}
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-expansion-cofactores}{}\label{thm:teo-expansion-cofactores}El determinante puede calcularse mediante expansión por cofactores a lo largo de \textbf{cualquier fila} o \textbf{cualquier columna}:
+\[\det(A) = \sum_{j=1}^{n} a_{ij} C_{ij} \quad \text{(expansión por la fila } i\text{)}\]
+\[\det(A) = \sum_{i=1}^{n} a_{ij} C_{ij} \quad \text{(expansión por la columna } j\text{)}\]
+\end{theorem}
+
+\begin{example}
+\protect\hypertarget{exm:ej-determinante-4x4}{}\label{exm:ej-determinante-4x4}Calcule el determinante de:
+\[A = \begin{bmatrix} 2 & 1 & 0 & 3 \\ -1 & 0 & 2 & 1 \\ 3 & 0 & 0 & 2 \\ 1 & 0 & 1 & 1 \end{bmatrix}\]
+
+\textbf{Solución:} Expandimos por la segunda columna (que tiene tres ceros):
+\[\det(A) = 1 \cdot C_{12} + 0 + 0 + 0 = 1 \cdot (-1)^{1+2} M_{12}\]
+
+\[M_{12} = \det\begin{bmatrix} -1 & 2 & 1 \\ 3 & 0 & 2 \\ 1 & 1 & 1 \end{bmatrix}\]
+
+Expandiendo \(M_{12}\) por la segunda fila:
+\[M_{12} = 3 \cdot (-1)^{2+1}\det\begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix} + 0 + 2 \cdot (-1)^{2+3}\det\begin{bmatrix} -1 & 2 \\ 1 & 1 \end{bmatrix}\]
+\[= -3(2-1) - 2(-1-2) = -3 + 6 = 3\]
+
+Por tanto:
+\[\det(A) = -M_{12} = -3\]
+\end{example}
+
+\section{Propiedades Fundamentales del Determinante}\label{propiedades-fundamentales-del-determinante}
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-propiedades-determinante}{}\label{thm:teo-propiedades-determinante}
+
+Sea \(A\) una matriz cuadrada de orden \(n\). Entonces:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Matriz triangular:} Si \(A\) es triangular superior o inferior, \(\det(A)\) es el producto de los elementos de la diagonal principal.
+\item
+  \textbf{Intercambio de filas:} Si se intercambian dos filas de \(A\), el determinante cambia de signo.
+\item
+  \textbf{Fila múltiplo:} Si una fila de \(A\) se multiplica por un escalar \(k\), el determinante se multiplica por \(k\).
+\item
+  \textbf{Fila suma:} Si a una fila se le suma un múltiplo de otra fila, el determinante no cambia.
+\item
+  \textbf{Fila de ceros:} Si \(A\) tiene una fila (o columna) de ceros, entonces \(\det(A) = 0\).
+\item
+  \textbf{Filas iguales o proporcionales:} Si \(A\) tiene dos filas iguales o proporcionales, entonces \(\det(A) = 0\).
+\item
+  \textbf{Producto de matrices:} \(\det(AB) = \det(A)\det(B)\).
+\item
+  \textbf{Transpuesta:} \(\det(A^T) = \det(A)\).
+\item
+  \textbf{Inversa:} Si \(A\) es invertible, \(\det(A^{-1}) = \frac{1}{\det(A)}\).
+\item
+  \textbf{Escalar:} \(\det(kA) = k^n \det(A)\).
+\end{enumerate}
+
+\end{theorem}
+
+\begin{proof}
+La propiedad 1 se prueba directamente por inducción, notando que para una matriz triangular superior, la expansión por la primera columna solo tiene un término no nulo.
+
+Las propiedades 2, 3 y 4 se siguen de que las operaciones elementales de fila corresponden a multiplicar por matrices elementales cuyos determinantes son \(-1\), \(k\) y \(1\) respectivamente.
+
+Para la propiedad 7, si \(A\) o \(B\) es singular, entonces \(AB\) es singular y ambos lados son cero. Si ambas son invertibles, cada una puede escribirse como producto de matrices elementales, y el resultado se sigue de las propiedades 2 y 3.
+\end{proof}
+
+\begin{example}
+\protect\hypertarget{exm:ej-propiedades}{}\label{exm:ej-propiedades}
+
+Sea \(A\) una matriz de orden \(3\) con \(\det(A) = 5\). Calcule:
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\item
+  \(\det(2A) = 2^3 \cdot 5 = 40\)
+\item
+  \(\det(A^2) = \det(A)^2 = 25\)
+\item
+  \(\det(A^{-1}) = \frac{1}{5}\)
+\item
+  \(\det(A^T) = 5\)
+\end{enumerate}
+
+\end{example}
+
+\section{Determinante y Matriz Inversa}\label{determinante-y-matriz-inversa}
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-inversa-determinante}{}\label{thm:teo-inversa-determinante}Una matriz cuadrada \(A\) es invertible si y solo si \(\det(A) \neq 0\).
+\end{theorem}
+
+\begin{definition}
+\protect\hypertarget{def:def-matriz-adjunta}{}\label{def:def-matriz-adjunta}Sea \(A\) una matriz cuadrada de orden \(n\). La \textbf{matriz de cofactores} es la matriz \(C = (C_{ij})\) donde \(C_{ij}\) es el cofactor del elemento \(a_{ij}\). La \textbf{matriz adjunta} (o adjugada) de \(A\), denotada \(\text{adj}(A)\), es la transpuesta de la matriz de cofactores:
+\[\text{adj}(A) = C^T\]
+\end{definition}
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-formula-inversa}{}\label{thm:teo-formula-inversa}Si \(A\) es una matriz invertible, entonces:
+\[A^{-1} = \frac{1}{\det(A)} \text{adj}(A)\]
+\end{theorem}
+
+\begin{example}
+\protect\hypertarget{exm:ej-adjunta}{}\label{exm:ej-adjunta}Para \(A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}\) con \(\det(A) = ad - bc \neq 0\):
+
+Los cofactores son:
+\[C_{11} = d, \quad C_{12} = -c, \quad C_{21} = -b, \quad C_{22} = a\]
+
+La matriz de cofactores es \(C = \begin{bmatrix} d & -c \\ -b & a \end{bmatrix}\), por lo que:
+\[\text{adj}(A) = C^T = \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}\]
+
+Y por tanto:
+\[A^{-1} = \frac{1}{ad-bc}\begin{bmatrix} d & -b \\ -c & a \end{bmatrix}\]
+\end{example}
+
+\section{Regla de Cramer}\label{regla-de-cramer}
+
+::: \{.theorem \#teo-cramer (Regla de Cramer)\}
+Sea \(A\mathbf{x} = \mathbf{b}\) un sistema de \(n\) ecuaciones con \(n\) incógnitas. Si \(\det(A) \neq 0\), entonces el sistema tiene solución única dada por:
+\[x_i = \frac{\det(A_i)}{\det(A)}, \quad i = 1, 2, \ldots, n\]
+donde \(A_i\) es la matriz que se obtiene al reemplazar la columna \(i\) de \(A\) por el vector \(\mathbf{b}\).
+:::
+
+\begin{example}
+\protect\hypertarget{exm:ej-cramer}{}\label{exm:ej-cramer}Resuelva por la regla de Cramer:
+\[\begin{cases}
+2x + y = 7 \\
+x - 3y = -2
+\end{cases}\]
+
+\textbf{Solución:} Tenemos \(A = \begin{bmatrix} 2 & 1 \\ 1 & -3 \end{bmatrix}\) y \(\mathbf{b} = \begin{bmatrix} 7 \\ -2 \end{bmatrix}\).
+
+\[\det(A) = 2(-3) - 1(1) = -7\]
+
+\[A_1 = \begin{bmatrix} 7 & 1 \\ -2 & -3 \end{bmatrix}, \quad \det(A_1) = -21 + 2 = -19\]
+
+\[A_2 = \begin{bmatrix} 2 & 7 \\ 1 & -2 \end{bmatrix}, \quad \det(A_2) = -4 - 7 = -11\]
+
+Por tanto:
+\[x = \frac{-19}{-7} = \frac{19}{7}, \quad y = \frac{-11}{-7} = \frac{11}{7}\]
+\end{example}
+
+\begin{remark}
+Aunque la regla de Cramer es elegante teóricamente, para sistemas grandes (\(n > 3\)) es computacionalmente ineficiente comparada con la eliminación gaussiana, ya que requiere calcular \(n+1\) determinantes.
+\end{remark}
+
+\section{Cálculo de Determinantes por Eliminación Gaussiana}\label{cuxe1lculo-de-determinantes-por-eliminaciuxf3n-gaussiana}
+
+Dadas las propiedades del determinante, una forma eficiente de calcular \(\det(A)\) es:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Reducir \(A\) a una forma escalonada triangular superior \(U\) mediante operaciones elementales de fila.
+\item
+  Llevar la cuenta de cuántos intercambios de filas se realizaron (\(k\)).
+\item
+  El determinante es:
+  \[\det(A) = (-1)^k \cdot u_{11} \cdot u_{22} \cdots u_{nn}\]
+  donde \(u_{ii}\) son los pivotes de \(U\).
+\end{enumerate}
+
+\begin{example}
+\protect\hypertarget{exm:ej-det-gauss}{}\label{exm:ej-det-gauss}Calcule \(\det(A)\) para \(A = \begin{bmatrix} 0 & 1 & 2 \\ 1 & 1 & 1 \\ 2 & 3 & 4 \end{bmatrix}\).
+
+\textbf{Solución:} Intercambiamos \(F_1 \leftrightarrow F_2\) (cambia signo):
+\[\begin{bmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \\ 2 & 3 & 4 \end{bmatrix}\]
+
+\(F_3 - 2F_1 \rightarrow F_3\):
+\[\begin{bmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \\ 0 & 1 & 2 \end{bmatrix}\]
+
+\(F_3 - F_2 \rightarrow F_3\):
+\[\begin{bmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \\ 0 & 0 & 0 \end{bmatrix}\]
+
+Como la matriz triangular tiene un cero en la diagonal, \(\det(A) = (-1)^1 \cdot 1 \cdot 1 \cdot 0 = 0\).
+\end{example}
+
+\section{Ejercicios}\label{ejercicios-1}
+
+\begin{exercise}
+
+Calcule los siguientes determinantes usando expansión por cofactores y verifique por propiedades:
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\item
+  \(\det\begin{bmatrix} 3 & 5 \\ 2 & 4 \end{bmatrix}\)
+\item
+  \(\det\begin{bmatrix} 1 & 2 & 3 \\ 0 & 1 & 4 \\ 5 & 6 & 0 \end{bmatrix}\)
+\item
+  \(\det\begin{bmatrix} 2 & 0 & 1 & 3 \\ 0 & 1 & 0 & 2 \\ 1 & 0 & 2 & 0 \\ 0 & 3 & 1 & 1 \end{bmatrix}\)
+\end{enumerate}
+
+\end{exercise}
+
+\begin{exercise}
+
+Sea \(A\) una matriz de orden \(4\) tal que \(\det(A) = -2\). Calcule:
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\item
+  \(\det(3A)\)
+\item
+  \(\det(A^3)\)
+\item
+  \(\det(A^T A)\)
+\item
+  \(\det((2A)^{-1})\)
+\end{enumerate}
+
+\end{exercise}
+
+\begin{exercise}
+Determine para qué valores de \(k\) la matriz \(A = \begin{bmatrix} k & 2 & 1 \\ 1 & k & 1 \\ 1 & 1 & k \end{bmatrix}\) es singular.
+\end{exercise}
+
+\begin{exercise}
+Resuelva usando la regla de Cramer:
+\[\begin{cases}
+x + 2y - z = 1 \\
+2x + y + z = 3 \\
+x - y + 2z = 2
+\end{cases}\]
+\end{exercise}
+
+\begin{exercise}
+Demuestre que si \(A\) es una matriz ortogonal (es decir, \(A^T A = I\)), entonces \(\det(A) = \pm 1\).
+\end{exercise}
+
+\chapter{Vectores y Espacios Vectoriales}\label{espacios}
+
+Los \textbf{espacios vectoriales} constituyen el concepto central y unificador del Álgebra Lineal. La abstracción que representan permite estudiar simultáneamente vectores geométricos, matrices, polinomios, funciones y muchas otras estructuras matemáticas bajo un mismo marco teórico.
+
+\section{\texorpdfstring{Vectores en \(\mathbb{R}^n\)}{Vectores en \textbackslash mathbb\{R\}\^{}n}}\label{vectores-en-mathbbrn}
+
+\begin{definition}
+\protect\hypertarget{def:def-vector-Rn}{}\label{def:def-vector-Rn}Un \textbf{vector} en \(\mathbb{R}^n\) es una \(n\)-tupla ordenada de números reales:
+\[\mathbf{v} = (v_1, v_2, \ldots, v_n)\]
+Los números \(v_i\) se llaman \textbf{componentes} o \textbf{coordenadas} del vector. El conjunto de todos los vectores de \(n\) componentes se denota \(\mathbb{R}^n\).
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+En \(\mathbb{R}^2\) y \(\mathbb{R}^3\), los vectores pueden visualizarse como segmentos dirigidos desde el origen hasta el punto \((v_1, v_2)\) o \((v_1, v_2, v_3)\).
+
+\subsection{Operaciones con Vectores}\label{operaciones-con-vectores}
+
+\begin{definition}
+\protect\hypertarget{def:def-operaciones-vectores}{}\label{def:def-operaciones-vectores}
+
+Sean \(\mathbf{u} = (u_1, \ldots, u_n)\) y \(\mathbf{v} = (v_1, \ldots, v_n)\) vectores en \(\mathbb{R}^n\), y sea \(c \in \mathbb{R}\).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Suma vectorial:} \(\mathbf{u} + \mathbf{v} = (u_1 + v_1, u_2 + v_2, \ldots, u_n + v_n)\)
+\item
+  \textbf{Producto por escalar:} \(c\mathbf{u} = (cu_1, cu_2, \ldots, cu_n)\)
+\item
+  \textbf{Vector cero:} \(\mathbf{0} = (0, 0, \ldots, 0)\)
+\item
+  \textbf{Vector opuesto:} \(-\mathbf{u} = (-u_1, -u_2, \ldots, -u_n)\)
+\end{itemize}
+
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-prop-vectores}{}\label{thm:teo-prop-vectores}
+
+Las operaciones con vectores en \(\mathbb{R}^n\) satisfacen las siguientes propiedades para todo \(\mathbf{u}, \mathbf{v}, \mathbf{w} \in \mathbb{R}^n\) y \(c, d \in \mathbb{R}\):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\mathbf{u} + \mathbf{v} = \mathbf{v} + \mathbf{u}\) (conmutatividad)
+\item
+  \((\mathbf{u} + \mathbf{v}) + \mathbf{w} = \mathbf{u} + (\mathbf{v} + \mathbf{w})\) (asociatividad)
+\item
+  \(\mathbf{u} + \mathbf{0} = \mathbf{u}\) (elemento neutro)
+\item
+  \(\mathbf{u} + (-\mathbf{u}) = \mathbf{0}\) (inverso aditivo)
+\item
+  \(c(\mathbf{u} + \mathbf{v}) = c\mathbf{u} + c\mathbf{v}\) (distributividad)
+\item
+  \((c + d)\mathbf{u} = c\mathbf{u} + d\mathbf{u}\) (distributividad)
+\item
+  \(c(d\mathbf{u}) = (cd)\mathbf{u}\) (asociatividad escalar)
+\item
+  \(1\mathbf{u} = \mathbf{u}\) (unidad escalar)
+\end{enumerate}
+
+\end{theorem}
+
+Tu navegador no soporta audio HTML5.
+
+\subsection{Producto Punto y Norma}\label{producto-punto-y-norma}
+
+\begin{definition}
+\protect\hypertarget{def:def-producto-punto}{}\label{def:def-producto-punto}El \textbf{producto punto} (o producto escalar, o producto interior canónico) de \(\mathbf{u}, \mathbf{v} \in \mathbb{R}^n\) es:
+\[\mathbf{u} \cdot \mathbf{v} = u_1 v_1 + u_2 v_2 + \cdots + u_n v_n = \sum_{i=1}^{n} u_i v_i\]
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{definition}
+\protect\hypertarget{def:def-norma}{}\label{def:def-norma}La \textbf{norma} (o longitud, o magnitud) de un vector \(\mathbf{v} \in \mathbb{R}^n\) es:
+\[\|\mathbf{v}\| = \sqrt{\mathbf{v} \cdot \mathbf{v}} = \sqrt{v_1^2 + v_2^2 + \cdots + v_n^2}\]
+Un vector con \(\|\mathbf{v}\| = 1\) se llama \textbf{vector unitario}.
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+::: \{.theorem \#teo-desigualdad-cauchy-schwarz (Desigualdad de Cauchy-Schwarz)\}
+Para todo \(\mathbf{u}, \mathbf{v} \in \mathbb{R}^n\):
+\[|\mathbf{u} \cdot \mathbf{v}| \leq \|\mathbf{u}\| \|\mathbf{v}\|\]
+La igualdad se cumple si y solo si \(\mathbf{u}\) y \(\mathbf{v}\) son linealmente dependientes.
+:::
+
+Tu navegador no soporta audio HTML5.
+
+::: \{.theorem \#teo-desigualdad-triangulo (Desigualdad Triangular)\}
+Para todo \(\mathbf{u}, \mathbf{v} \in \mathbb{R}^n\):
+\[\|\mathbf{u} + \mathbf{v}\| \leq \|\mathbf{u}\| + \|\mathbf{v}\|\]
+:::
+
+Tu navegador no soporta audio HTML5.
+
+\begin{definition}
+\protect\hypertarget{def:def-angulo}{}\label{def:def-angulo}El \textbf{ángulo} \(\theta\) entre dos vectores no nulos \(\mathbf{u}, \mathbf{v} \in \mathbb{R}^n\) se define por:
+\[\cos \theta = \frac{\mathbf{u} \cdot \mathbf{v}}{\|\mathbf{u}\| \|\mathbf{v}\|}, \quad 0 \leq \theta \leq \pi\]
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{definition}
+\protect\hypertarget{def:def-ortogonalidad}{}\label{def:def-ortogonalidad}Dos vectores \(\mathbf{u}, \mathbf{v} \in \mathbb{R}^n\) son \textbf{ortogonales} (perpendiculares) si \(\mathbf{u} \cdot \mathbf{v} = 0\). Se denota \(\mathbf{u} \perp \mathbf{v}\).
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\section{Definición de Espacio Vectorial}\label{definiciuxf3n-de-espacio-vectorial}
+
+\begin{definition}
+\protect\hypertarget{def:def-espacio-vectorial}{}\label{def:def-espacio-vectorial}Un \textbf{espacio vectorial} sobre un campo \(\mathbb{F}\) (típicamente \(\mathbb{F} = \mathbb{R}\) o \(\mathbb{F} = \mathbb{C}\)) es un conjunto no vacío \(V\) junto con dos operaciones:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Suma:} \(V \times V \rightarrow V\), denotada \((\mathbf{u}, \mathbf{v}) \mapsto \mathbf{u} + \mathbf{v}\)
+\item
+  \textbf{Producto por escalar:} \(\mathbb{F} \times V \rightarrow V\), denotada \((c, \mathbf{v}) \mapsto c\mathbf{v}\)
+\end{itemize}
+
+que satisfacen los siguientes axiomas para todo \(\mathbf{u}, \mathbf{v}, \mathbf{w} \in V\) y \(c, d \in \mathbb{F}\):
+
+\textbf{A1.} \(\mathbf{u} + \mathbf{v} = \mathbf{v} + \mathbf{u}\) (conmutatividad)
+
+\textbf{A2.} \((\mathbf{u} + \mathbf{v}) + \mathbf{w} = \mathbf{u} + (\mathbf{v} + \mathbf{w})\) (asociatividad)
+
+\textbf{A3.} Existe \(\mathbf{0} \in V\) tal que \(\mathbf{v} + \mathbf{0} = \mathbf{v}\) para todo \(\mathbf{v} \in V\) (elemento neutro)
+
+\textbf{A4.} Para cada \(\mathbf{v} \in V\) existe \(-\mathbf{v} \in V\) tal que \(\mathbf{v} + (-\mathbf{v}) = \mathbf{0}\) (inverso aditivo)
+
+\textbf{M1.} \(c(\mathbf{u} + \mathbf{v}) = c\mathbf{u} + c\mathbf{v}\)
+
+\textbf{M2.} \((c + d)\mathbf{v} = c\mathbf{v} + d\mathbf{v}\)
+
+\textbf{M3.} \(c(d\mathbf{v}) = (cd)\mathbf{v}\)
+
+\textbf{M4.} \(1\mathbf{v} = \mathbf{v}\)
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{example}
+\protect\hypertarget{exm:ej-espacios}{}\label{exm:ej-espacios}
+
+Los siguientes son ejemplos importantes de espacios vectoriales:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{\(\mathbb{R}^n\)}: El conjunto de todas las \(n\)-tuplas de números reales.
+\item
+  \textbf{\(M_{m \times n}(\mathbb{R})\)}: El conjunto de todas las matrices de tamaño \(m \times n\).
+\item
+  \textbf{\(P_n(\mathbb{R})\)}: El conjunto de todos los polinomios con coeficientes reales de grado a lo sumo \(n\).
+\item
+  \textbf{\(P(\mathbb{R})\)}: El conjunto de todos los polinomios con coeficientes reales.
+\item
+  \textbf{\(C[a, b]\)}: El conjunto de todas las funciones continuas \(f: [a, b] \rightarrow \mathbb{R}\).
+\item
+  \textbf{\(\{ \mathbf{0} \}\)}: El espacio vectorial trivial.
+\end{enumerate}
+
+\end{example}
+
+\section{Subespacios Vectoriales}\label{subespacios-vectoriales}
+
+\begin{definition}
+\protect\hypertarget{def:def-subespacio}{}\label{def:def-subespacio}Sea \(V\) un espacio vectorial sobre \(\mathbb{F}\). Un subconjunto \(W \subseteq V\) es un \textbf{subespacio vectorial} de \(V\) si \(W\) es cerrado bajo la suma y el producto por escalar; es decir:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Cerradura aditiva:} Si \(\mathbf{u}, \mathbf{v} \in W\), entonces \(\mathbf{u} + \mathbf{v} \in W\).
+\item
+  \textbf{Cerradura escalar:} Si \(\mathbf{v} \in W\) y \(c \in \mathbb{F}\), entonces \(c\mathbf{v} \in W\).
+\end{enumerate}
+
+Equivalentemente, \(W\) es un subespacio si y solo si \(W \neq \emptyset\) y \(c\mathbf{u} + \mathbf{v} \in W\) para todo \(\mathbf{u}, \mathbf{v} \in W\) y \(c \in \mathbb{F}\).
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-subespacio-trivial}{}\label{thm:teo-subespacio-trivial}En cualquier espacio vectorial \(V\), tanto \(\{ \mathbf{0} \}\) como \(V\) son subespacios de \(V\) (los subespacios triviales).
+\end{theorem}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{example}
+\protect\hypertarget{exm:ej-subespacios}{}\label{exm:ej-subespacios}\leavevmode
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  El conjunto de matrices simétricas \(S = \{ A \in M_{n \times n}(\mathbb{R}) : A = A^T \}\) es un subespacio de \(M_{n \times n}(\mathbb{R})\).
+\item
+  El conjunto de polinomios que se anulan en \(x = 1\), es decir, \(W = \{ p \in P_n(\mathbb{R}) : p(1) = 0 \}\), es un subespacio de \(P_n(\mathbb{R})\).
+\item
+  En \(\mathbb{R}^3\), todo plano que pasa por el origen y toda recta que pasa por el origen son subespacios.
+\end{enumerate}
+
+\end{example}
+
+\section{Combinaciones Lineales y Espacio Generado}\label{combinaciones-lineales-y-espacio-generado}
+
+\begin{definition}
+\protect\hypertarget{def:def-combinacion-lineal}{}\label{def:def-combinacion-lineal}Sea \(V\) un espacio vectorial sobre \(\mathbb{F}\) y sean \(\mathbf{v}_1, \mathbf{v}_2, \ldots, \mathbf{v}_k \in V\). Una \textbf{combinación lineal} de estos vectores es cualquier expresión de la forma:
+\[c_1 \mathbf{v}_1 + c_2 \mathbf{v}_2 + \cdots + c_k \mathbf{v}_k\]
+donde \(c_1, c_2, \ldots, c_k \in \mathbb{F}\).
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{definition}
+\protect\hypertarget{def:def-espacio-generado}{}\label{def:def-espacio-generado}El \textbf{espacio generado} (o span) por los vectores \(\mathbf{v}_1, \ldots, \mathbf{v}_k \in V\) es el conjunto de todas sus combinaciones lineales:
+\[\text{gen}\{\mathbf{v}_1, \ldots, \mathbf{v}_k\} = \{ c_1 \mathbf{v}_1 + \cdots + c_k \mathbf{v}_k : c_i \in \mathbb{F} \}\]
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-generado-subespacio}{}\label{thm:teo-generado-subespacio}El espacio generado por cualquier conjunto finito de vectores en \(V\) es un subespacio de \(V\).
+\end{theorem}
+
+Tu navegador no soporta audio HTML5.
+
+\section{Independencia Lineal}\label{independencia-lineal}
+
+\begin{definition}
+\protect\hypertarget{def:def-dependencia-lineal}{}\label{def:def-dependencia-lineal}Un conjunto de vectores \(\{ \mathbf{v}_1, \ldots, \mathbf{v}_k \}\) en un espacio vectorial \(V\) es \textbf{linealmente dependiente} si existen escalares \(c_1, \ldots, c_k\), no todos cero, tales que:
+\[c_1 \mathbf{v}_1 + c_2 \mathbf{v}_2 + \cdots + c_k \mathbf{v}_k = \mathbf{0}\]
+
+Si la única solución a esta ecuación es \(c_1 = c_2 = \cdots = c_k = 0\), el conjunto es \textbf{linealmente independiente}.
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-dependencia-criterios}{}\label{thm:teo-dependencia-criterios}
+
+Sea \(S = \{ \mathbf{v}_1, \ldots, \mathbf{v}_k \}\) un conjunto de vectores en \(V\):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Si \(S\) contiene el vector cero, entonces \(S\) es linealmente dependiente.
+\item
+  Si \(S\) contiene dos vectores iguales, entonces \(S\) es linealmente dependiente.
+\item
+  Si \(k > n\) en \(\mathbb{R}^n\), entonces \(S\) es necesariamente linealmente dependiente.
+\end{enumerate}
+
+\end{theorem}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{example}
+\protect\hypertarget{exm:ej-independencia}{}\label{exm:ej-independencia}Determine si los vectores \(\mathbf{v}_1 = (1, 2, 3)\), \(\mathbf{v}_2 = (0, 1, 2)\) y \(\mathbf{v}_3 = (2, 5, 8)\) son linealmente independientes en \(\mathbb{R}^3\).
+
+\textbf{Solución:} Plantemos \(c_1 \mathbf{v}_1 + c_2 \mathbf{v}_2 + c_3 \mathbf{v}_3 = \mathbf{0}\):
+\[\begin{cases}
+c_1 + 2c_3 = 0 \\
+2c_1 + c_2 + 5c_3 = 0 \\
+3c_1 + 2c_2 + 8c_3 = 0
+\end{cases}\]
+
+De la primera ecuación: \(c_1 = -2c_3\). Sustituyendo en la segunda:
+\[2(-2c_3) + c_2 + 5c_3 = 0 \Rightarrow c_2 = -c_3\]
+
+Verificando en la tercera:
+\[3(-2c_3) + 2(-c_3) + 8c_3 = -6c_3 - 2c_3 + 8c_3 = 0\]
+
+Tomando \(c_3 = 1\), obtenemos \(c_1 = -2\), \(c_2 = -1\). Como existen coeficientes no nulos, los vectores son \textbf{linealmente dependientes}.
+\end{example}
+
+\section{Base y Dimensión}\label{base-y-dimensiuxf3n}
+
+\begin{definition}
+\protect\hypertarget{def:def-base}{}\label{def:def-base}
+
+Un conjunto de vectores \(B = \{ \mathbf{v}_1, \ldots, \mathbf{v}_n \}\) en un espacio vectorial \(V\) es una \textbf{base} de \(V\) si:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(B\) es linealmente independiente.
+\item
+  \(B\) genera \(V\) (es decir, \(\text{gen}(B) = V\)).
+\end{enumerate}
+
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-base-unica}{}\label{thm:teo-base-unica}Si \(B = \{ \mathbf{v}_1, \ldots, \mathbf{v}_n \}\) es una base de \(V\), entonces cada vector \(\mathbf{v} \in V\) puede escribirse de manera única como combinación lineal de los vectores de \(B\):
+\[\mathbf{v} = c_1 \mathbf{v}_1 + c_2 \mathbf{v}_2 + \cdots + c_n \mathbf{v}_n\]
+Los escalares \(c_1, \ldots, c_n\) se llaman \textbf{coordenadas} de \(\mathbf{v}\) respecto a la base \(B\).
+\end{theorem}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{definition}
+\protect\hypertarget{def:def-dimension}{}\label{def:def-dimension}Si un espacio vectorial \(V\) tiene una base con \(n\) vectores, se dice que \(V\) tiene \textbf{dimensión} \(n\), y se escribe \(\dim(V) = n\). Si \(V\) no tiene base finita, se dice que tiene \textbf{dimensión infinita}.
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-dimension-bases}{}\label{thm:teo-dimension-bases}Todas las bases de un espacio vectorial de dimensión finita tienen el mismo número de elementos.
+\end{theorem}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{example}
+\protect\hypertarget{exm:ej-bases}{}\label{exm:ej-bases}\leavevmode
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\dim(\mathbb{R}^n) = n\). La base canónica es \(\{ \mathbf{e}_1, \ldots, \mathbf{e}_n \}\) donde \(\mathbf{e}_i\) tiene un \(1\) en la posición \(i\) y ceros en las demás.
+\item
+  \(\dim(M_{m \times n}(\mathbb{R})) = mn\).
+\item
+  \(\dim(P_n(\mathbb{R})) = n + 1\). La base canónica es \(\{ 1, x, x^2, \ldots, x^n \}\).
+\end{enumerate}
+
+\end{example}
+
+\section{Cambio de Base}\label{cambio-de-base}
+
+\begin{definition}
+\protect\hypertarget{def:def-matriz-cambio-base}{}\label{def:def-matriz-cambio-base}Sean \(B = \{ \mathbf{v}_1, \ldots, \mathbf{v}_n \}\) y \(B' = \{ \mathbf{v}'_1, \ldots, \mathbf{v}'_n \}\) dos bases de un espacio vectorial \(V\). La \textbf{matriz de cambio de base} de \(B\) a \(B'\), denotada \(P_{B' \leftarrow B}\), es la matriz cuya \(j\)-ésima columna contiene las coordenadas de \(\mathbf{v}_j\) respecto a la base \(B'\).
+\end{definition}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-cambio-coordenadas}{}\label{thm:teo-cambio-coordenadas}Si \([\mathbf{v}]_B\) denota el vector de coordenadas de \(\mathbf{v}\) respecto a la base \(B\), entonces:
+\[[\mathbf{v}]_{B'} = P_{B' \leftarrow B} [\mathbf{v}]_B\]
+Además, \(P_{B' \leftarrow B}\) es invertible y:
+\[(P_{B' \leftarrow B})^{-1} = P_{B \leftarrow B'}\]
+\end{theorem}
+
+Tu navegador no soporta audio HTML5.
+
+\begin{example}
+\protect\hypertarget{exm:ej-cambio-base}{}\label{exm:ej-cambio-base}En \(\mathbb{R}^2\), sean \(B = \{ (1, 0), (0, 1) \}\) (base canónica) y \(B' = \{ (1, 1), (1, -1) \}\). La matriz de cambio de base de \(B'\) a \(B\) es:
+\[P_{B \leftarrow B'} = \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}\]
+
+Para cambiar de \(B\) a \(B'\), calculamos la inversa:
+\[P_{B' \leftarrow B} = \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}^{-1} = \frac{1}{-2}\begin{bmatrix} -1 & -1 \\ -1 & 1 \end{bmatrix} = \begin{bmatrix} 1/2 & 1/2 \\ 1/2 & -1/2 \end{bmatrix}\]
+
+Así, las coordenadas de \(\mathbf{v} = (3, 1)\) respecto a \(B'\) son:
+\[[\mathbf{v}]_{B'} = \begin{bmatrix} 1/2 & 1/2 \\ 1/2 & -1/2 \end{bmatrix} \begin{bmatrix} 3 \\ 1 \end{bmatrix} = \begin{bmatrix} 2 \\ 1 \end{bmatrix}\]
+Es decir, \((3, 1) = 2(1, 1) + 1(1, -1)\).
+\end{example}
+
+\section{Ejercicios}\label{ejercicios-2}
+
+\begin{exercise}
+
+Determine si los siguientes conjuntos son subespacios del espacio vectorial indicado:
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\item
+  \(W = \{ (x, y) \in \mathbb{R}^2 : x + y = 1 \}\) en \(\mathbb{R}^2\).
+\item
+  \(W = \{ A \in M_{2 \times 2}(\mathbb{R}) : \text{tr}(A) = 0 \}\) en \(M_{2 \times 2}(\mathbb{R})\).
+\item
+  \(W = \{ f \in C[0, 1] : f(0) = 0 \}\) en \(C[0, 1]\).
+\end{enumerate}
+
+\end{exercise}
+
+\begin{exercise}
+
+Determine si los siguientes conjuntos de vectores son linealmente independientes:
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\item
+  \(\{ (1, 2, 3), (0, 1, 2), (2, 5, 8) \}\) en \(\mathbb{R}^3\).
+\item
+  \(\{ 1 + x, x + x^2, 1 + x^2 \}\) en \(P_2(\mathbb{R})\).
+\item
+  \(\{ \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}, \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}, \begin{bmatrix} 0 & 0 \\ 0 & 1 \end{bmatrix} \}\) en \(M_{2 \times 2}(\mathbb{R})\).
+\end{enumerate}
+
+\end{exercise}
+
+\begin{exercise}
+Encuentre una base y la dimensión del siguiente subespacio de \(\mathbb{R}^4\):
+\[W = \{ (x, y, z, w) \in \mathbb{R}^4 : x + y + z + w = 0, \; x - y = 0 \}\]
+\end{exercise}
+
+\begin{exercise}
+
+En \(\mathbb{R}^3\), sean \(B = \{ (1, 0, 0), (0, 1, 0), (0, 0, 1) \}\) y \(B' = \{ (1, 1, 0), (0, 1, 1), (1, 0, 1) \}\).
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\item
+  Demuestre que \(B'\) es una base de \(\mathbb{R}^3\).
+\item
+  Encuentre la matriz de cambio de base \(P_{B' \leftarrow B}\).
+\item
+  Si \([\mathbf{v}]_{B'} = (1, 2, -1)^T\), encuentre \(\mathbf{v}\).
+\end{enumerate}
+
+\end{exercise}
+
+\begin{exercise}
+Demuestre que si \(\{ \mathbf{v}_1, \ldots, \mathbf{v}_n \}\) es una base de \(V\) y \(\mathbf{w} \in V\) se escribe como \(\mathbf{w} = c_1 \mathbf{v}_1 + \cdots + c_n \mathbf{v}_n\), entonces los coeficientes \(c_1, \ldots, c_n\) son únicos.
+\end{exercise}
+
+\chapter{Transformaciones Lineales}\label{transformaciones}
+
+Las \textbf{transformaciones lineales} son las funciones entre espacios vectoriales que preservan la estructura algebraica (suma y producto por escalar). Constituyen el objeto de estudio fundamental del Álgebra Lineal y aparecen naturalmente en geometría, ecuaciones diferenciales, análisis funcional y muchas otras áreas.
+
+\section{Definición y Ejemplos}\label{definiciuxf3n-y-ejemplos}
+
+\begin{definition}
+\protect\hypertarget{def:def-transformacion-lineal}{}\label{def:def-transformacion-lineal}Sean \(V\) y \(W\) espacios vectoriales sobre el mismo campo \(\mathbb{F}\). Una función \(T: V \rightarrow W\) es una \textbf{transformación lineal} (o aplicación lineal, o homomorfismo) si para todo \(\mathbf{u}, \mathbf{v} \in V\) y todo \(c \in \mathbb{F}\):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Aditividad:} \(T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v})\)
+\item
+  \textbf{Homogeneidad:} \(T(c\mathbf{v}) = cT(\mathbf{v})\)
+\end{enumerate}
+
+Equivalentemente, \(T\) es lineal si:
+\[T(c\mathbf{u} + \mathbf{v}) = cT(\mathbf{u}) + T(\mathbf{v})\]
+\end{definition}
+
+\begin{example}
+\protect\hypertarget{exm:ej-transformaciones-basicas}{}\label{exm:ej-transformaciones-basicas}
+
+Las siguientes son transformaciones lineales importantes:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Transformación cero:} \(T: V \rightarrow W\) definida por \(T(\mathbf{v}) = \mathbf{0}\) para todo \(\mathbf{v} \in V\).
+\item
+  \textbf{Transformación identidad:} \(I_V: V \rightarrow V\) definida por \(I_V(\mathbf{v}) = \mathbf{v}\).
+\item
+  \textbf{Multiplicación por matriz:} Si \(A \in M_{m \times n}(\mathbb{R})\), entonces \(T: \mathbb{R}^n \rightarrow \mathbb{R}^m\) definida por \(T(\mathbf{x}) = A\mathbf{x}\) es lineal.
+\item
+  \textbf{Derivación:} \(D: P_n(\mathbb{R}) \rightarrow P_{n-1}(\mathbb{R})\) definida por \(D(p) = p'\).
+\item
+  \textbf{Integración:} \(T: C[a, b] \rightarrow \mathbb{R}\) definida por \(T(f) = \int_a^b f(x)\, dx\).
+\end{enumerate}
+
+\end{example}
+
+\begin{example}
+\protect\hypertarget{exm:ej-verificacion}{}\label{exm:ej-verificacion}Verifique que \(T: \mathbb{R}^2 \rightarrow \mathbb{R}^3\) definida por \(T(x, y) = (x + y, x - y, 2x)\) es una transformación lineal.
+
+\textbf{Solución:} Sean \(\mathbf{u} = (x_1, y_1)\), \(\mathbf{v} = (x_2, y_2)\) y \(c \in \mathbb{R}\).
+
+\[T(c\mathbf{u} + \mathbf{v}) = T(cx_1 + x_2, cy_1 + y_2)\]
+\[= (cx_1 + x_2 + cy_1 + y_2, cx_1 + x_2 - cy_1 - y_2, 2(cx_1 + x_2))\]
+\[= c(x_1 + y_1, x_1 - y_1, 2x_1) + (x_2 + y_2, x_2 - y_2, 2x_2)\]
+\[= cT(\mathbf{u}) + T(\mathbf{v})\]
+
+Por tanto, \(T\) es lineal.
+\end{example}
+
+\section{Propiedades de las Transformaciones Lineales}\label{propiedades-de-las-transformaciones-lineales}
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-prop-lineales}{}\label{thm:teo-prop-lineales}
+
+Sea \(T: V \rightarrow W\) una transformación lineal. Entonces:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(T(\mathbf{0}_V) = \mathbf{0}_W\)
+\item
+  \(T(-\mathbf{v}) = -T(\mathbf{v})\) para todo \(\mathbf{v} \in V\)
+\item
+  \(T(c_1 \mathbf{v}_1 + c_2 \mathbf{v}_2 + \cdots + c_n \mathbf{v}_n) = c_1 T(\mathbf{v}_1) + c_2 T(\mathbf{v}_2) + \cdots + c_n T(\mathbf{v}_n)\)
+\end{enumerate}
+
+\end{theorem}
+
+\begin{proof}
+Para (1): \(T(\mathbf{0}) = T(0 \cdot \mathbf{0}) = 0 \cdot T(\mathbf{0}) = \mathbf{0}\).
+
+Para (2): \(T(-\mathbf{v}) = T((-1)\mathbf{v}) = (-1)T(\mathbf{v}) = -T(\mathbf{v})\).
+
+Para (3): Se prueba por inducción usando la aditividad y homogeneidad.
+\end{proof}
+
+\section{Núcleo e Imagen}\label{nuxfacleo-e-imagen}
+
+\begin{definition}
+\protect\hypertarget{def:def-nucleo}{}\label{def:def-nucleo}El \textbf{núcleo} (o kernel) de una transformación lineal \(T: V \rightarrow W\) es el conjunto:
+\[\ker(T) = \{ \mathbf{v} \in V : T(\mathbf{v}) = \mathbf{0}_W \}\]
+\end{definition}
+
+\begin{definition}
+\protect\hypertarget{def:def-imagen}{}\label{def:def-imagen}La \textbf{imagen} (o rango) de una transformación lineal \(T: V \rightarrow W\) es el conjunto:
+\[\text{Im}(T) = \{ T(\mathbf{v}) : \mathbf{v} \in V \}\]
+\end{definition}
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-nucleo-imagen-subespacios}{}\label{thm:teo-nucleo-imagen-subespacios}
+
+Sea \(T: V \rightarrow W\) una transformación lineal. Entonces:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\ker(T)\) es un subespacio de \(V\).
+\item
+  \(\text{Im}(T)\) es un subespacio de \(W\).
+\end{enumerate}
+
+\end{theorem}
+
+\begin{proof}
+Para (1): Sean \(\mathbf{u}, \mathbf{v} \in \ker(T)\) y \(c \in \mathbb{F}\). Entonces:
+\[T(c\mathbf{u} + \mathbf{v}) = cT(\mathbf{u}) + T(\mathbf{v}) = c\mathbf{0} + \mathbf{0} = \mathbf{0}\]
+Por tanto, \(c\mathbf{u} + \mathbf{v} \in \ker(T)\).
+
+Para (2): Sean \(\mathbf{w}_1, \mathbf{w}_2 \in \text{Im}(T)\). Existen \(\mathbf{v}_1, \mathbf{v}_2 \in V\) tales que \(T(\mathbf{v}_1) = \mathbf{w}_1\) y \(T(\mathbf{v}_2) = \mathbf{w}_2\). Entonces:
+\[c\mathbf{w}_1 + \mathbf{w}_2 = cT(\mathbf{v}_1) + T(\mathbf{v}_2) = T(c\mathbf{v}_1 + \mathbf{v}_2) \in \text{Im}(T)\]
+\end{proof}
+
+\begin{example}
+\protect\hypertarget{exm:ej-nucleo-imagen}{}\label{exm:ej-nucleo-imagen}Sea \(T: \mathbb{R}^3 \rightarrow \mathbb{R}^2\) definida por \(T(x, y, z) = (x + y, y + z)\).
+
+\textbf{Núcleo:} \(T(x, y, z) = (0, 0)\) implica:
+\[\begin{cases} x + y = 0 \\ y + z = 0 \end{cases}\]
+De donde \(x = -y\) y \(z = -y\). Así:
+\[\ker(T) = \{ (-t, t, -t) : t \in \mathbb{R} \} = \text{gen}\{(-1, 1, -1)\}\]
+
+\textbf{Imagen:} Dado \((a, b) \in \mathbb{R}^2\), buscamos \((x, y, z)\) tal que \(x + y = a\) y \(y + z = b\). Tomando \(y = 0\), \(x = a\), \(z = b\), tenemos \(T(a, 0, b) = (a, b)\). Por tanto, \(\text{Im}(T) = \mathbb{R}^2\).
+\end{example}
+
+\section{Teorema de la Dimensión}\label{teorema-de-la-dimensiuxf3n}
+
+::: \{.theorem \#teo-dimension (Teorema de la Dimensión)\}
+Sea \(T: V \rightarrow W\) una transformación lineal, donde \(V\) es de dimensión finita. Entonces:
+\[\dim(V) = \dim(\ker(T)) + \dim(\text{Im}(T))\]
+El valor \(\dim(\text{Im}(T))\) se llama \textbf{rango} de \(T\), y \(\dim(\ker(T))\) se llama \textbf{nulidad} de \(T\).
+:::
+
+\begin{example}
+\protect\hypertarget{exm:ej-teo-dimension}{}\label{exm:ej-teo-dimension}Para el ejemplo anterior, \(\dim(\mathbb{R}^3) = 3\), \(\dim(\ker(T)) = 1\) y \(\dim(\text{Im}(T)) = 2\). Se verifica que \(3 = 1 + 2\).
+\end{example}
+
+\section{Transformaciones Inyectivas, Sobreyectivas y Biyectivas}\label{transformaciones-inyectivas-sobreyectivas-y-biyectivas}
+
+\begin{definition}
+\protect\hypertarget{def:def-tipos-transformaciones}{}\label{def:def-tipos-transformaciones}
+
+Sea \(T: V \rightarrow W\) una transformación lineal:
+
+\begin{itemize}
+\tightlist
+\item
+  \(T\) es \textbf{inyectiva} (o uno a uno) si \(T(\mathbf{u}) = T(\mathbf{v})\) implica \(\mathbf{u} = \mathbf{v}\).
+\item
+  \(T\) es \textbf{sobreyectiva} (o sobre) si \(\text{Im}(T) = W\).
+\item
+  \(T\) es \textbf{biyectiva} si es inyectiva y sobreyectiva.
+\end{itemize}
+
+\end{definition}
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-inyectividad}{}\label{thm:teo-inyectividad}
+
+Sea \(T: V \rightarrow W\) una transformación lineal. Entonces:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(T\) es inyectiva si y solo si \(\ker(T) = \{ \mathbf{0} \}\).
+\item
+  Si \(\dim(V) = \dim(W)\), entonces \(T\) es inyectiva si y solo si es sobreyectiva.
+\end{enumerate}
+
+\end{theorem}
+
+\begin{definition}
+\protect\hypertarget{def:def-isomorfismo}{}\label{def:def-isomorfismo}Una transformación lineal biyectiva \(T: V \rightarrow W\) se llama \textbf{isomorfismo}. Si existe un isomorfismo entre \(V\) y \(W\), se dice que los espacios son \textbf{isomorfos}, denotado \(V \cong W\).
+\end{definition}
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-isomorfismo-dimension}{}\label{thm:teo-isomorfismo-dimension}Dos espacios vectoriales de dimensión finita sobre el mismo campo son isomorfos si y solo si tienen la misma dimensión.
+\end{theorem}
+
+\section{Matriz Asociada a una Transformación Lineal}\label{matriz-asociada-a-una-transformaciuxf3n-lineal}
+
+\begin{definition}
+\protect\hypertarget{def:def-matriz-asociada}{}\label{def:def-matriz-asociada}Sean \(V\) y \(W\) espacios vectoriales de dimensión finita con bases \(B = \{ \mathbf{v}_1, \ldots, \mathbf{v}_n \}\) y \(B' = \{ \mathbf{w}_1, \ldots, \mathbf{w}_m \}\), respectivamente. Sea \(T: V \rightarrow W\) una transformación lineal. La \textbf{matriz asociada a \(T\)} respecto a las bases \(B\) y \(B'\) es la matriz \(A = [T]_{B'}^{B}\) cuya \(j\)-ésima columna contiene las coordenadas de \(T(\mathbf{v}_j)\) respecto a la base \(B'\).
+\end{definition}
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-matriz-transformacion}{}\label{thm:teo-matriz-transformacion}Con la notación anterior, para todo \(\mathbf{v} \in V\):
+\[[T(\mathbf{v})]_{B'} = [T]_{B'}^{B} [\mathbf{v}]_B\]
+\end{theorem}
+
+\begin{example}
+\protect\hypertarget{exm:ej-matriz-asociada}{}\label{exm:ej-matriz-asociada}Sea \(T: \mathbb{R}^2 \rightarrow \mathbb{R}^3\) definida por \(T(x, y) = (x + y, x - y, 2x)\). Sea \(B\) la base canónica de \(\mathbb{R}^2\) y \(B'\) la base canónica de \(\mathbb{R}^3\).
+
+Calculamos:
+- \(T(1, 0) = (1, 1, 2)\)
+- \(T(0, 1) = (1, -1, 0)\)
+
+Por tanto:
+\[[T]_{B'}^{B} = \begin{bmatrix} 1 & 1 \\ 1 & -1 \\ 2 & 0 \end{bmatrix}\]
+\end{example}
+
+\section{Cambio de Base para Transformaciones}\label{cambio-de-base-para-transformaciones}
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-cambio-base-transformacion}{}\label{thm:teo-cambio-base-transformacion}Sean \(B_1, B_2\) bases de \(V\) y \(B'_1, B'_2\) bases de \(W\). Sea \(T: V \rightarrow W\) lineal. Entonces:
+\[[T]_{B'_2}^{B_2} = P_{B'_2 \leftarrow B'_1} [T]_{B'_1}^{B_1} P_{B_1 \leftarrow B_2}\]
+donde \(P_{B_1 \leftarrow B_2}\) es la matriz de cambio de base.
+\end{theorem}
+
+\begin{definition}
+\protect\hypertarget{def:def-matrices-semejantes}{}\label{def:def-matrices-semejantes}Dos matrices cuadradas \(A\) y \(B\) son \textbf{semejantes} si existe una matriz invertible \(P\) tal que:
+\[B = P^{-1} A P\]
+\end{definition}
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-semejanza}{}\label{thm:teo-semejanza}Dos matrices representan la misma transformación lineal \(T: V \rightarrow V\) en diferentes bases si y solo si son semejantes.
+\end{theorem}
+
+\section{Ejercicios}\label{ejercicios-3}
+
+\begin{exercise}
+
+Determine cuáles de las siguientes funciones son transformaciones lineales:
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\item
+  \(T: \mathbb{R}^2 \rightarrow \mathbb{R}^2\), \(T(x, y) = (x + 1, y)\).
+\item
+  \(T: \mathbb{R}^2 \rightarrow \mathbb{R}^3\), \(T(x, y) = (x - y, 0, 2x + y)\).
+\item
+  \(T: M_{2 \times 2}(\mathbb{R}) \rightarrow \mathbb{R}\), \(T(A) = \det(A)\).
+\item
+  \(T: P_2(\mathbb{R}) \rightarrow P_2(\mathbb{R})\), \(T(p)(x) = x \cdot p'(x)\).
+\end{enumerate}
+
+\end{exercise}
+
+\begin{exercise}
+
+Para cada transformación lineal, encuentre una base y la dimensión del núcleo y de la imagen:
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\item
+  \(T: \mathbb{R}^3 \rightarrow \mathbb{R}^2\), \(T(x, y, z) = (x + y, y + z)\).
+\item
+  \(T: P_2(\mathbb{R}) \rightarrow P_2(\mathbb{R})\), \(T(p) = p'' - 2p'\).
+\item
+  \(T: M_{2 \times 2}(\mathbb{R}) \rightarrow M_{2 \times 2}(\mathbb{R})\), \(T(A) = A + A^T\).
+\end{enumerate}
+
+\end{exercise}
+
+\begin{exercise}
+
+Sea \(T: \mathbb{R}^3 \rightarrow \mathbb{R}^3\) definida por \(T(x, y, z) = (x + y, y + z, x + z)\).
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\item
+  Encuentre la matriz asociada a \(T\) respecto a la base canónica.
+\item
+  Determine si \(T\) es inyectiva, sobreyectiva o biyectiva.
+\item
+  Encuentre \(T^{-1}\) si existe.
+\end{enumerate}
+
+\end{exercise}
+
+\begin{exercise}
+
+Sean \(B = \{ (1, 0), (0, 1) \}\) y \(B' = \{ (1, 1), (1, -1) \}\) bases de \(\mathbb{R}^2\). Sea \(T: \mathbb{R}^2 \rightarrow \mathbb{R}^2\) definida por \(T(x, y) = (2x + y, x - 3y)\).
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\item
+  Encuentre \([T]_B^B\).
+\item
+  Encuentre \([T]_{B'}^{B'}\).
+\item
+  Verifique que \([T]_{B'}^{B'} = P_{B' \leftarrow B} [T]_B^B P_{B \leftarrow B'}\).
+\end{enumerate}
+
+\end{exercise}
+
+\begin{exercise}
+Demuestre que si \(T: V \rightarrow W\) es una transformación lineal inyectiva y \(\{ \mathbf{v}_1, \ldots, \mathbf{v}_n \}\) es un conjunto linealmente independiente en \(V\), entonces \(\{ T(\mathbf{v}_1), \ldots, T(\mathbf{v}_n) \}\) es linealmente independiente en \(W\).
+\end{exercise}
+
+\chapter{Espacios con Producto Interior y Ortogonalidad}\label{ortogonalidad}
+
+La noción de \textbf{ortogonalidad} generaliza el concepto geométrico de perpendicularidad a espacios vectoriales abstractos. Los espacios dotados de un producto interior permiten definir longitudes, ángulos, proyecciones y descomposiciones ortogonales, herramientas esenciales en análisis numérico, física cuántica, procesamiento de señales y aprendizaje automático.
+
+\section{Producto Interior}\label{producto-interior}
+
+\begin{definition}
+\protect\hypertarget{def:def-producto-interior}{}\label{def:def-producto-interior}Sea \(V\) un espacio vectorial sobre \(\mathbb{R}\). Un \textbf{producto interior} (o producto escalar, o producto punto) en \(V\) es una función \(\langle \cdot, \cdot \rangle: V \times V \rightarrow \mathbb{R}\) que satisface para todo \(\mathbf{u}, \mathbf{v}, \mathbf{w} \in V\) y \(c \in \mathbb{R}\):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Simetría:} \(\langle \mathbf{u}, \mathbf{v} \rangle = \langle \mathbf{v}, \mathbf{u} \rangle\)
+\item
+  \textbf{Linealidad:} \(\langle c\mathbf{u} + \mathbf{v}, \mathbf{w} \rangle = c\langle \mathbf{u}, \mathbf{w} \rangle + \langle \mathbf{v}, \mathbf{w} \rangle\)
+\item
+  \textbf{Positividad:} \(\langle \mathbf{v}, \mathbf{v} \rangle \geq 0\)
+\item
+  \textbf{Definida positiva:} \(\langle \mathbf{v}, \mathbf{v} \rangle = 0\) si y solo si \(\mathbf{v} = \mathbf{0}\)
+\end{enumerate}
+
+Un espacio vectorial con un producto interior se llama \textbf{espacio con producto interior} (o espacio pre-Hilbert).
+\end{definition}
+
+\begin{example}
+\protect\hypertarget{exm:ej-productos-interiores}{}\label{exm:ej-productos-interiores}
+
+Ejemplos importantes de productos interiores:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{En \(\mathbb{R}^n\) (canónico):}
+  \[\langle \mathbf{u}, \mathbf{v} \rangle = \mathbf{u} \cdot \mathbf{v} = \sum_{i=1}^{n} u_i v_i\]
+\item
+  \textbf{En \(\mathbb{R}^n\) (ponderado):} Dados pesos \(w_1, \ldots, w_n > 0\):
+  \[\langle \mathbf{u}, \mathbf{v} \rangle = \sum_{i=1}^{n} w_i u_i v_i\]
+\item
+  \textbf{En \(C[a, b]\):}
+  \[\langle f, g \rangle = \int_a^b f(x)g(x)\, dx\]
+\item
+  \textbf{En \(M_{m \times n}(\mathbb{R})\):}
+  \[\langle A, B \rangle = \text{tr}(A^T B) = \sum_{i=1}^{m}\sum_{j=1}^{n} a_{ij} b_{ij}\]
+\end{enumerate}
+
+\end{example}
+
+\section{Norma y Distancia}\label{norma-y-distancia}
+
+\begin{definition}
+\protect\hypertarget{def:def-norma-producto-interior}{}\label{def:def-norma-producto-interior}Sea \(V\) un espacio con producto interior. La \textbf{norma} (o longitud) inducida por el producto interior es:
+\[\|\mathbf{v}\| = \sqrt{\langle \mathbf{v}, \mathbf{v} \rangle}\]
+\end{definition}
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-desigualdades-producto-interior}{}\label{thm:teo-desigualdades-producto-interior}
+
+En todo espacio con producto interior:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Desigualdad de Cauchy-Schwarz:} \(|\langle \mathbf{u}, \mathbf{v} \rangle| \leq \|\mathbf{u}\| \|\mathbf{v}\|\)
+\item
+  \textbf{Desigualdad triangular:} \(\|\mathbf{u} + \mathbf{v}\| \leq \|\mathbf{u}\| + \|\mathbf{v}\|\)
+\item
+  \textbf{Teorema de Pitágoras:} Si \(\mathbf{u} \perp \mathbf{v}\), entonces \(\|\mathbf{u} + \mathbf{v}\|^2 = \|\mathbf{u}\|^2 + \|\mathbf{v}\|^2\)
+\end{enumerate}
+
+\end{theorem}
+
+\begin{definition}
+\protect\hypertarget{def:def-distancia}{}\label{def:def-distancia}La \textbf{distancia} entre dos vectores \(\mathbf{u}, \mathbf{v} \in V\) es:
+\[d(\mathbf{u}, \mathbf{v}) = \|\mathbf{u} - \mathbf{v}\|\]
+\end{definition}
+
+\section{Ortogonalidad y Conjuntos Ortogonales}\label{ortogonalidad-y-conjuntos-ortogonales}
+
+\begin{definition}
+\protect\hypertarget{def:def-ortogonal-ortonormal}{}\label{def:def-ortogonal-ortonormal}
+
+En un espacio con producto interior \(V\):
+
+\begin{itemize}
+\tightlist
+\item
+  Dos vectores \(\mathbf{u}, \mathbf{v} \in V\) son \textbf{ortogonales} si \(\langle \mathbf{u}, \mathbf{v} \rangle = 0\), denotado \(\mathbf{u} \perp \mathbf{v}\).
+\item
+  Un conjunto \(\{ \mathbf{v}_1, \ldots, \mathbf{v}_k \}\) es \textbf{ortogonal} si \(\langle \mathbf{v}_i, \mathbf{v}_j \rangle = 0\) para todo \(i \neq j\).
+\item
+  Un conjunto es \textbf{ortonormal} si es ortogonal y \(\|\mathbf{v}_i\| = 1\) para todo \(i\).
+\end{itemize}
+
+\end{definition}
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-independencia-ortogonal}{}\label{thm:teo-independencia-ortogonal}Todo conjunto ortogonal de vectores no nulos es linealmente independiente.
+\end{theorem}
+
+\begin{proof}
+Sean \(\mathbf{v}_1, \ldots, \mathbf{v}_k\) ortogonales y no nulos, y supongamos \(c_1 \mathbf{v}_1 + \cdots + c_k \mathbf{v}_k = \mathbf{0}\). Tomando producto interior con \(\mathbf{v}_i\):
+\[\langle c_1 \mathbf{v}_1 + \cdots + c_k \mathbf{v}_k, \mathbf{v}_i \rangle = c_i \langle \mathbf{v}_i, \mathbf{v}_i \rangle = 0\]
+Como \(\mathbf{v}_i \neq \mathbf{0}\), se tiene \(\langle \mathbf{v}_i, \mathbf{v}_i \rangle > 0\), por lo que \(c_i = 0\).
+\end{proof}
+
+\section{Proyecciones Ortogonales}\label{proyecciones-ortogonales}
+
+\begin{definition}
+\protect\hypertarget{def:def-proyeccion}{}\label{def:def-proyeccion}Sea \(W\) un subespacio de un espacio con producto interior \(V\). La \textbf{proyección ortogonal} de \(\mathbf{v} \in V\) sobre \(W\) es el único vector \(\text{proj}_W(\mathbf{v}) \in W\) tal que:
+\[\mathbf{v} - \text{proj}_W(\mathbf{v}) \perp W\]
+es decir, \(\langle \mathbf{v} - \text{proj}_W(\mathbf{v}), \mathbf{w} \rangle = 0\) para todo \(\mathbf{w} \in W\).
+\end{definition}
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-formula-proyeccion}{}\label{thm:teo-formula-proyeccion}Si \(\{ \mathbf{u}_1, \ldots, \mathbf{u}_k \}\) es una base ortogonal de \(W\), entonces:
+\[\text{proj}_W(\mathbf{v}) = \sum_{i=1}^{k} \frac{\langle \mathbf{v}, \mathbf{u}_i \rangle}{\langle \mathbf{u}_i, \mathbf{u}_i \rangle} \mathbf{u}_i\]
+Si la base es ortonormal, esto se simplifica a:
+\[\text{proj}_W(\mathbf{v}) = \sum_{i=1}^{k} \langle \mathbf{v}, \mathbf{u}_i \rangle \mathbf{u}_i\]
+\end{theorem}
+
+\begin{example}
+\protect\hypertarget{exm:ej-proyeccion}{}\label{exm:ej-proyeccion}Sea \(W = \text{gen}\{(1, 1, 0), (1, -1, 0)\}\) en \(\mathbb{R}^3\) con el producto punto canónico. Calcule la proyección de \(\mathbf{v} = (1, 2, 3)\) sobre \(W\).
+
+\textbf{Solución:} Notemos que \(\mathbf{u}_1 = (1, 1, 0)\) y \(\mathbf{u}_2 = (1, -1, 0)\) son ortogonales:
+\[\mathbf{u}_1 \cdot \mathbf{u}_2 = 1 - 1 + 0 = 0\]
+
+Calculamos:
+\[\frac{\mathbf{v} \cdot \mathbf{u}_1}{\mathbf{u}_1 \cdot \mathbf{u}_1} = \frac{3}{2}, \quad \frac{\mathbf{v} \cdot \mathbf{u}_2}{\mathbf{u}_2 \cdot \mathbf{u}_2} = \frac{-1}{2}\]
+
+Por tanto:
+\[\text{proj}_W(\mathbf{v}) = \frac{3}{2}(1, 1, 0) - \frac{1}{2}(1, -1, 0) = (1, 2, 0)\]
+\end{example}
+
+\section{Complemento Ortogonal}\label{complemento-ortogonal}
+
+\begin{definition}
+\protect\hypertarget{def:def-complemento-ortogonal}{}\label{def:def-complemento-ortogonal}Sea \(W\) un subespacio de un espacio con producto interior \(V\). El \textbf{complemento ortogonal} de \(W\) es:
+\[W^{\perp} = \{ \mathbf{v} \in V : \langle \mathbf{v}, \mathbf{w} \rangle = 0 \text{ para todo } \mathbf{w} \in W \}\]
+\end{definition}
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-complemento-ortogonal}{}\label{thm:teo-complemento-ortogonal}
+
+Sea \(W\) un subespacio de dimensión finita de \(V\). Entonces:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(W^{\perp}\) es un subespacio de \(V\).
+\item
+  \(V = W \oplus W^{\perp}\) (suma directa).
+\item
+  \(\dim(W) + \dim(W^{\perp}) = \dim(V)\).
+\item
+  \((W^{\perp})^{\perp} = W\).
+\end{enumerate}
+
+\end{theorem}
+
+\section{Proceso de Gram-Schmidt}\label{proceso-de-gram-schmidt}
+
+El proceso de Gram-Schmidt es un algoritmo que permite construir una base ortogonal (o ortonormal) a partir de cualquier base dada.
+
+::: \{.theorem \#teo-gram-schmidt (Proceso de Ortogonalización de Gram-Schmidt)\}
+Sea \(\{ \mathbf{v}_1, \ldots, \mathbf{v}_n \}\) una base de un espacio con producto interior \(V\). Definimos recursivamente:
+\[\mathbf{u}_1 = \mathbf{v}_1\]
+\[\mathbf{u}_k = \mathbf{v}_k - \sum_{j=1}^{k-1} \frac{\langle \mathbf{v}_k, \mathbf{u}_j \rangle}{\langle \mathbf{u}_j, \mathbf{u}_j \rangle} \mathbf{u}_j, \quad k = 2, \ldots, n\]
+
+Entonces \(\{ \mathbf{u}_1, \ldots, \mathbf{u}_n \}\) es una base ortogonal de \(V\). Normalizando \(\mathbf{e}_i = \frac{\mathbf{u}_i}{\|\mathbf{u}_i\|}\), obtenemos una base ortonormal.
+:::
+
+\begin{example}
+\protect\hypertarget{exm:ej-gram-schmidt}{}\label{exm:ej-gram-schmidt}Aplique Gram-Schmidt a la base \(\{ \mathbf{v}_1 = (1, 1, 0), \mathbf{v}_2 = (1, 0, 1), \mathbf{v}_3 = (0, 1, 1) \}\) de \(\mathbb{R}^3\).
+
+\textbf{Solución:}
+
+Paso 1: \(\mathbf{u}_1 = \mathbf{v}_1 = (1, 1, 0)\)
+
+Paso 2:
+\[\mathbf{u}_2 = \mathbf{v}_2 - \frac{\mathbf{v}_2 \cdot \mathbf{u}_1}{\mathbf{u}_1 \cdot \mathbf{u}_1} \mathbf{u}_1 = (1, 0, 1) - \frac{1}{2}(1, 1, 0) = \frac{1}{2}, -\frac{1}{2}, 1\]
+
+Paso 3:
+\[\mathbf{u}_3 = \mathbf{v}_3 - \frac{\mathbf{v}_3 \cdot \mathbf{u}_1}{\mathbf{u}_1 \cdot \mathbf{u}_1} \mathbf{u}_1 - \frac{\mathbf{v}_3 \cdot \mathbf{u}_2}{\mathbf{u}_2 \cdot \mathbf{u}_2} \mathbf{u}_2\]
+\[= (0, 1, 1) - \frac{1}{2}(1, 1, 0) - \frac{1/2}{3/2}\frac{1}{2}, -\frac{1}{2}, 1\]
+\[= (0, 1, 1) - \frac{1}{2}, \frac{1}{2}, 0 - \frac{1}{3}\frac{1}{2}, -\frac{1}{2}, 1\]
+\[= -\frac{2}{3}, \frac{2}{3}, \frac{2}{3}\]
+
+La base ortogonal es \(\{ (1, 1, 0), (1/2, -1/2, 1), (-2/3, 2/3, 2/3) \}\).
+\end{example}
+
+\section{Descomposición QR}\label{descomposiciuxf3n-qr}
+
+\begin{definition}
+\protect\hypertarget{def:def-descomposicion-qr}{}\label{def:def-descomposicion-qr}Una matriz \(A \in M_{m \times n}(\mathbb{R})\) con columnas linealmente independientes puede factorizarse como:
+\[A = QR\]
+donde \(Q \in M_{m \times n}(\mathbb{R})\) tiene columnas ortonormales y \(R \in M_{n \times n}(\mathbb{R})\) es triangular superior con entradas diagonales positivas.
+\end{definition}
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-construccion-qr}{}\label{thm:teo-construccion-qr}La descomposición \(QR\) se obtiene aplicando Gram-Schmidt a las columnas de \(A\). Si \(A = [\mathbf{a}_1 | \cdots | \mathbf{a}_n]\) y \(\{\mathbf{q}_1, \ldots, \mathbf{q}_n\}\) es la base ortonormal resultante, entonces:
+\[r_{ij} = \langle \mathbf{a}_j, \mathbf{q}_i \rangle \quad \text{para } i \leq j, \quad r_{ij} = 0 \quad \text{para } i > j\]
+\end{theorem}
+
+\section{Mínimos Cuadrados}\label{muxednimos-cuadrados}
+
+\begin{definition}
+\protect\hypertarget{def:def-minimos-cuadrados}{}\label{def:def-minimos-cuadrados}Dado un sistema inconsistente \(A\mathbf{x} = \mathbf{b}\) con \(A \in M_{m \times n}(\mathbb{R})\) y \(m > n\), la \textbf{solución por mínimos cuadrados} es el vector \(\hat{\mathbf{x}}\) que minimiza:
+\[\|A\mathbf{x} - \mathbf{b}\|^2\]
+\end{definition}
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-ecuaciones-normales}{}\label{thm:teo-ecuaciones-normales}El vector \(\hat{\mathbf{x}}\) es solución por mínimos cuadrados si y solo si satisface las \textbf{ecuaciones normales}:
+\[A^T A \hat{\mathbf{x}} = A^T \mathbf{b}\]
+Si las columnas de \(A\) son linealmente independientes, la solución es única y está dada por:
+\[\hat{\mathbf{x}} = (A^T A)^{-1} A^T \mathbf{b}\]
+\end{theorem}
+
+\begin{example}
+\protect\hypertarget{exm:ej-minimos-cuadrados}{}\label{exm:ej-minimos-cuadrados}Encuentre la recta \(y = mx + b\) que mejor ajusta los puntos \((1, 2)\), \((2, 3)\), \((3, 5)\) por mínimos cuadrados.
+
+\textbf{Solución:} Plantemos:
+\[\begin{bmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{bmatrix} \begin{bmatrix} b \\ m \end{bmatrix} = \begin{bmatrix} 2 \\ 3 \\ 5 \end{bmatrix}\]
+
+Las ecuaciones normales \(A^T A \hat{\mathbf{x}} = A^T \mathbf{b}\) son:
+\[\begin{bmatrix} 3 & 6 \\ 6 & 14 \end{bmatrix} \begin{bmatrix} b \\ m \end{bmatrix} = \begin{bmatrix} 10 \\ 23 \end{bmatrix}\]
+
+Resolviendo: \(b = -1/3\), \(m = 3/2\). La recta es \(y = \frac{3}{2}x - \frac{1}{3}\).
+\end{example}
+
+\section{Ejercicios}\label{ejercicios-4}
+
+\begin{exercise}
+En \(P_2(\mathbb{R})\) con el producto interior \(\langle p, q \rangle = \int_{-1}^{1} p(x)q(x)\, dx\), verifique que \(1\) y \(x\) son ortogonales, y calcule \(\|1\|\) y \(\|x\|\).
+\end{exercise}
+
+\begin{exercise}
+Aplique el proceso de Gram-Schmidt para ortogonalizar la base \(\{ (1, 0, 1), (0, 1, 1), (1, 1, 0) \}\) de \(\mathbb{R}^3\).
+\end{exercise}
+
+\begin{exercise}
+
+Sea \(W\) el subespacio de \(\mathbb{R}^4\) generado por \((1, 1, 0, 0)\) y \((0, 1, 1, 0)\).
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\item
+  Encuentre una base ortonormal de \(W\).
+\item
+  Encuentre la proyección ortogonal de \(\mathbf{v} = (1, 2, 3, 4)\) sobre \(W\).
+\item
+  Encuentre \(\mathbf{v} - \text{proj}_W(\mathbf{v})\) y verifique que es ortogonal a \(W\).
+\end{enumerate}
+
+\end{exercise}
+
+\begin{exercise}
+Encuentre la descomposición \(QR\) de la matriz:
+\[A = \begin{bmatrix} 1 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 1 \end{bmatrix}\]
+\end{exercise}
+
+\begin{exercise}
+Ajuste por mínimos cuadrados una parábola \(y = ax^2 + bx + c\) a los puntos \((-1, 2)\), \((0, 0)\), \((1, 1)\), \((2, 3)\).
+\end{exercise}
+
+\chapter{Valores y Vectores Propios}\label{valores-propios}
+
+El estudio de \textbf{valores propios} (eigenvalores) y \textbf{vectores propios} (eigenvectores) permite comprender la estructura profunda de las transformaciones lineales y matrices. La diagonalización, una de las herramientas más poderosas del Álgebra Lineal, transforma problemas complejos en formas simples y ha revolucionado campos como la mecánica cuántica, el análisis de redes, la compresión de datos y el aprendizaje automático.
+
+\section{Definición y Cálculo}\label{definiciuxf3n-y-cuxe1lculo}
+
+\begin{definition}
+\protect\hypertarget{def:def-valor-propio}{}\label{def:def-valor-propio}Sea \(A \in M_{n \times n}(\mathbb{R})\) una matriz cuadrada. Un escalar \(\lambda \in \mathbb{R}\) es un \textbf{valor propio} (o autovalor, o eigenvalor) de \(A\) si existe un vector no nulo \(\mathbf{v} \in \mathbb{R}^n\) tal que:
+\[A\mathbf{v} = \lambda \mathbf{v}\]
+El vector \(\mathbf{v}\) se llama \textbf{vector propio} (o autovector, o eigenvector) asociado a \(\lambda\).
+\end{definition}
+
+\begin{definition}
+\protect\hypertarget{def:def-espectro}{}\label{def:def-espectro}El \textbf{espectro} de una matriz \(A\) es el conjunto de todos sus valores propios, denotado \(\sigma(A)\).
+\end{definition}
+
+\begin{definition}
+\protect\hypertarget{def:def-espacio-propio}{}\label{def:def-espacio-propio}Para cada valor propio \(\lambda\) de \(A\), el \textbf{espacio propio} (o espacio invariante) asociado es:
+\[E_{\lambda} = \{ \mathbf{v} \in \mathbb{R}^n : A\mathbf{v} = \lambda \mathbf{v} \} = \ker(A - \lambda I)\]
+\end{definition}
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-caracteristico}{}\label{thm:teo-caracteristico}Un escalar \(\lambda\) es valor propio de \(A\) si y solo si:
+\[\det(A - \lambda I) = 0\]
+\end{theorem}
+
+\begin{definition}
+\protect\hypertarget{def:def-polinomio-caracteristico}{}\label{def:def-polinomio-caracteristico}El \textbf{polinomio característico} de \(A\) es:
+\[p_A(\lambda) = \det(A - \lambda I)\]
+La ecuación \(\det(A - \lambda I) = 0\) se llama \textbf{ecuación característica}.
+\end{definition}
+
+\begin{example}
+\protect\hypertarget{exm:ej-calculo-valores-propios}{}\label{exm:ej-calculo-valores-propios}Encuentre los valores y vectores propios de \(A = \begin{bmatrix} 4 & 2 \\ 1 & 3 \end{bmatrix}\).
+
+\textbf{Solución:} El polinomio característico es:
+\[p_A(\lambda) = \det\begin{bmatrix} 4-\lambda & 2 \\ 1 & 3-\lambda \end{bmatrix} = (4-\lambda)(3-\lambda) - 2 = \lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2)\]
+
+Los valores propios son \(\lambda_1 = 5\) y \(\lambda_2 = 2\).
+
+Para \(\lambda_1 = 5\):
+\[(A - 5I)\mathbf{v} = \begin{bmatrix} -1 & 2 \\ 1 & -2 \end{bmatrix}\begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}\]
+De donde \(-x + 2y = 0\), es decir, \(x = 2y\). Los vectores propios son de la forma \(t(2, 1)\) con \(t \neq 0\).
+
+Para \(\lambda_2 = 2\):
+\[(A - 2I)\mathbf{v} = \begin{bmatrix} 2 & 2 \\ 1 & 1 \end{bmatrix}\begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}\]
+De donde \(x + y = 0\), es decir, \(y = -x\). Los vectores propios son de la forma \(t(1, -1)\) con \(t \neq 0\).
+\end{example}
+
+\section{Propiedades de los Valores Propios}\label{propiedades-de-los-valores-propios}
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-propiedades-valores-propios}{}\label{thm:teo-propiedades-valores-propios}
+
+Sea \(A \in M_{n \times n}(\mathbb{R})\) con valores propios \(\lambda_1, \ldots, \lambda_n\) (contando multiplicidades). Entonces:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Traza:} \(\text{tr}(A) = \lambda_1 + \lambda_2 + \cdots + \lambda_n\)
+\item
+  \textbf{Determinante:} \(\det(A) = \lambda_1 \lambda_2 \cdots \lambda_n\)
+\item
+  Si \(A\) es triangular, sus valores propios son las entradas de la diagonal principal.
+\item
+  Si \(\lambda\) es valor propio de \(A\), entonces \(\lambda^k\) es valor propio de \(A^k\).
+\item
+  Si \(A\) es invertible y \(\lambda\) es valor propio de \(A\), entonces \(\lambda^{-1}\) es valor propio de \(A^{-1}\).
+\end{enumerate}
+
+\end{theorem}
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-valores-propios-transformacion}{}\label{thm:teo-valores-propios-transformacion}Valores propios iguales para matrices semejantes: si \(B = P^{-1}AP\), entonces \(A\) y \(B\) tienen el mismo polinomio característico y, por tanto, los mismos valores propios.
+\end{theorem}
+
+\section{Multiplicidad Algebraica y Geométrica}\label{multiplicidad-algebraica-y-geomuxe9trica}
+
+\begin{definition}
+\protect\hypertarget{def:def-multiplicidades}{}\label{def:def-multiplicidades}
+
+Sea \(\lambda\) un valor propio de \(A\):
+
+\begin{itemize}
+\tightlist
+\item
+  La \textbf{multiplicidad algebraica} (MA) de \(\lambda\) es su multiplicidad como raíz del polinomio característico.
+\item
+  La \textbf{multiplicidad geométrica} (MG) de \(\lambda\) es la dimensión del espacio propio \(E_{\lambda}\).
+\end{itemize}
+
+\end{definition}
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-multiplicidades}{}\label{thm:teo-multiplicidades}Para cualquier valor propio \(\lambda\):
+\[1 \leq \text{MG}(\lambda) \leq \text{MA}(\lambda)\]
+\end{theorem}
+
+\section{Diagonalización de Matrices}\label{diagonalizaciuxf3n-de-matrices}
+
+\begin{definition}
+\protect\hypertarget{def:def-diagonalizable}{}\label{def:def-diagonalizable}Una matriz \(A \in M_{n \times n}(\mathbb{R})\) es \textbf{diagonalizable} si existe una matriz invertible \(P\) tal que:
+\[P^{-1}AP = D\]
+donde \(D\) es una matriz diagonal. Equivalentemente, \(A\) es diagonalizable si y solo si existe una base de \(\mathbb{R}^n\) formada por vectores propios de \(A\).
+\end{definition}
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-criterio-diagonalizacion}{}\label{thm:teo-criterio-diagonalizacion}Una matriz \(A \in M_{n \times n}(\mathbb{R})\) es diagonalizable si y solo si la suma de las multiplicidades geométricas de sus valores propios es igual a \(n\).
+
+En particular, si \(A\) tiene \(n\) valores propios distintos, entonces \(A\) es diagonalizable.
+\end{theorem}
+
+\begin{example}
+\protect\hypertarget{exm:ej-diagonalizacion}{}\label{exm:ej-diagonalizacion}Diagonalice la matriz \(A = \begin{bmatrix} 4 & 2 \\ 1 & 3 \end{bmatrix}\).
+
+\textbf{Solución:} Del ejemplo anterior, los valores propios son \(\lambda_1 = 5\) y \(\lambda_2 = 2\), con vectores propios \(\mathbf{v}_1 = (2, 1)\) y \(\mathbf{v}_2 = (1, -1)\).
+
+Formamos:
+\[P = \begin{bmatrix} 2 & 1 \\ 1 & -1 \end{bmatrix}, \quad D = \begin{bmatrix} 5 & 0 \\ 0 & 2 \end{bmatrix}\]
+
+Verificamos: \(P^{-1} = \frac{1}{-3}\begin{bmatrix} -1 & -1 \\ -1 & 2 \end{bmatrix} = \begin{bmatrix} 1/3 & 1/3 \\ 1/3 & -2/3 \end{bmatrix}\).
+
+Entonces \(A = PDP^{-1}\).
+\end{example}
+
+\section{Matrices Simétricas y Diagonalización Ortogonal}\label{matrices-simuxe9tricas-y-diagonalizaciuxf3n-ortogonal}
+
+\begin{definition}
+\protect\hypertarget{def:def-matriz-simetrica-ortogonal}{}\label{def:def-matriz-simetrica-ortogonal}Una matriz \(A\) es \textbf{simétrica} si \(A = A^T\). Una matriz \(P\) es \textbf{ortogonal} si \(P^T P = I\), es decir, \(P^{-1} = P^T\).
+\end{definition}
+
+::: \{.theorem \#teo-espectral (Teorema Espectral para Matrices Simétricas)\}
+Sea \(A \in M_{n \times n}(\mathbb{R})\) una matriz simétrica. Entonces:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Todos los valores propios de \(A\) son reales.
+\item
+  Los espacios propios correspondientes a valores propios distintos son ortogonales.
+\item
+  \(A\) es diagonalizable ortogonalmente: existe una matriz ortogonal \(P\) tal que:
+  \[P^T A P = D\]
+  donde \(D\) es diagonal con los valores propios de \(A\) en la diagonal.
+  :::
+\end{enumerate}
+
+\begin{example}
+\protect\hypertarget{exm:ej-simetrica-diagonalizacion}{}\label{exm:ej-simetrica-diagonalizacion}Diagonalice ortogonalmente \(A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}\).
+
+\textbf{Solución:} Polinomio característico:
+\[p(\lambda) = (2-\lambda)^2 - 1 = \lambda^2 - 4\lambda + 3 = (\lambda - 3)(\lambda - 1)\]
+
+Valores propios: \(\lambda_1 = 3\), \(\lambda_2 = 1\).
+
+Para \(\lambda_1 = 3\): \((A - 3I)\mathbf{v} = \mathbf{0}\) da \(\mathbf{v}_1 = (1, 1)\).
+Para \(\lambda_2 = 1\): \((A - I)\mathbf{v} = \mathbf{0}\) da \(\mathbf{v}_2 = (1, -1)\).
+
+Normalizando:
+\[\mathbf{q}_1 = \frac{1}{\sqrt{2}}(1, 1), \quad \mathbf{q}_2 = \frac{1}{\sqrt{2}}(1, -1)\]
+
+La matriz ortogonal es:
+\[P = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}\]
+
+Y \(P^T A P = \text{diag}(3, 1)\).
+\end{example}
+
+\section{Formas Cuadráticas}\label{formas-cuadruxe1ticas}
+
+\begin{definition}
+\protect\hypertarget{def:def-forma-cuadratica}{}\label{def:def-forma-cuadratica}Una \textbf{forma cuadrática} en \(\mathbb{R}^n\) es una función \(Q: \mathbb{R}^n \rightarrow \mathbb{R}\) de la forma:
+\[Q(\mathbf{x}) = \mathbf{x}^T A \mathbf{x} = \sum_{i=1}^{n}\sum_{j=1}^{n} a_{ij} x_i x_j\]
+donde \(A\) es una matriz simétrica.
+\end{definition}
+
+\begin{definition}
+\protect\hypertarget{def:def-definida}{}\label{def:def-definida}
+
+Una forma cuadrática \(Q\) (y su matriz asociada \(A\)) es:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Definida positiva} si \(Q(\mathbf{x}) > 0\) para todo \(\mathbf{x} \neq \mathbf{0}\).
+\item
+  \textbf{Definida negativa} si \(Q(\mathbf{x}) < 0\) para todo \(\mathbf{x} \neq \mathbf{0}\).
+\item
+  \textbf{Semidefinida positiva} si \(Q(\mathbf{x}) \geq 0\) para todo \(\mathbf{x}\).
+\item
+  \textbf{Semidefinida negativa} si \(Q(\mathbf{x}) \leq 0\) para todo \(\mathbf{x}\).
+\item
+  \textbf{Indefinida} si toma valores positivos y negativos.
+\end{itemize}
+
+\end{definition}
+
+::: \{.theorem \#teo-criterio-sylvester (Criterio de Sylvester)\}
+Una matriz simétrica \(A\) es definida positiva si y solo si todos sus menores principales líderes son positivos.
+:::
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-criterio-valores-propios}{}\label{thm:teo-criterio-valores-propios}Una forma cuadrática es definida positiva (negativa) si y solo si todos los valores propios de su matriz asociada son positivos (negativos).
+\end{theorem}
+
+\begin{example}
+\protect\hypertarget{exm:ej-forma-cuadratica}{}\label{exm:ej-forma-cuadratica}Clasifique la forma cuadrática \(Q(x, y) = 2x^2 + 2xy + 2y^2\).
+
+\textbf{Solución:} La matriz asociada es \(A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}\).
+
+Los valores propios son \(3\) y \(1\), ambos positivos. Por tanto, \(Q\) es \textbf{definida positiva}.
+
+Alternativamente, los menores principales son \(\Delta_1 = 2 > 0\) y \(\Delta_2 = \det(A) = 3 > 0\).
+\end{example}
+
+\section{Ejercicios}\label{ejercicios-5}
+
+\begin{exercise}
+
+Encuentre los valores propios, vectores propios y espacios propios de:
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\item
+  \(\begin{bmatrix} 3 & 0 \\ 0 & 5 \end{bmatrix}\)
+\item
+  \(\begin{bmatrix} 1 & 2 \\ 3 & 2 \end{bmatrix}\)
+\item
+  \(\begin{bmatrix} 2 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 3 \end{bmatrix}\)
+\end{enumerate}
+
+\end{exercise}
+
+\begin{exercise}
+Para cada matriz del ejercicio anterior, determine si es diagonalizable. En caso afirmativo, encuentre \(P\) y \(D\) tales que \(P^{-1}AP = D\).
+\end{exercise}
+
+\begin{exercise}
+
+Demuestre que si \(\lambda\) es valor propio de \(A\) con vector propio \(\mathbf{v}\), entonces:
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\item
+  \(\lambda^k\) es valor propio de \(A^k\) con el mismo vector propio.
+\item
+  Si \(A\) es invertible, \(\lambda^{-1}\) es valor propio de \(A^{-1}\).
+\end{enumerate}
+
+\end{exercise}
+
+\begin{exercise}
+
+Diagonalice ortogonalmente las siguientes matrices simétricas:
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\item
+  \(\begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}\)
+\item
+  \(\begin{bmatrix} 5 & 2 & 2 \\ 2 & 2 & 1 \\ 2 & 1 & 2 \end{bmatrix}\)
+\end{enumerate}
+
+\end{exercise}
+
+\begin{exercise}
+
+Clasifique las siguientes formas cuadráticas:
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\item
+  \(Q(x, y) = x^2 + 4xy + y^2\)
+\item
+  \(Q(x, y, z) = 2x^2 + 3y^2 + z^2 + 2xy + 2xz\)
+\end{enumerate}
+
+\end{exercise}
+
+\chapter{Aplicaciones de la Álgebra Lineal}\label{aplicaciones}
+
+El Álgebra Lineal no es solo una teoría abstracta y elegante, sino una herramienta indispensable en la ciencia y la ingeniería modernas. Sus aplicaciones abarcan desde el análisis de circuitos eléctricos hasta los algoritmos de inteligencia artificial. En este capítulo exploraremos algunas de las aplicaciones más importantes y representativas.
+
+\section{Circuitos Eléctricos y Leyes de Kirchhoff}\label{circuitos-eluxe9ctricos-y-leyes-de-kirchhoff}
+
+Los circuitos eléctricos con resistencias pueden modelarse mediante sistemas de ecuaciones lineales derivados de las \textbf{leyes de Kirchhoff}.
+
+\begin{definition}
+\protect\hypertarget{def:def-leyes-kirchhoff}{}\label{def:def-leyes-kirchhoff}\textbf{Ley de Corrientes de Kirchhoff (LCK):} En cualquier nodo de un circuito, la suma algebraica de las corrientes que entran es igual a la suma de las corrientes que salen.
+
+\textbf{Ley de Voltajes de Kirchhoff (LVK):} En cualquier malla cerrada de un circuito, la suma algebraica de las caídas de voltaje es igual a la suma algebraica de las fuerzas electromotrices.
+\end{definition}
+
+\begin{example}
+\protect\hypertarget{exm:ej-circuito}{}\label{exm:ej-circuito}Considere un circuito con dos mallas. Aplicando la LVK:
+
+\[\begin{cases}
+(R_1 + R_3)i_1 - R_3 i_2 = V_1 \\
+-R_3 i_1 + (R_2 + R_3)i_2 = -V_2
+\end{cases}\]
+
+Este sistema lineal puede resolverse para hallar las corrientes \(i_1\) e \(i_2\). Si \(R_1 = R_2 = R_3 = 1\,\Omega\) y \(V_1 = V_2 = 1\,\text{V}\):
+
+\[\begin{cases}
+2i_1 - i_2 = 1 \\
+-i_1 + 2i_2 = -1
+\end{cases}\]
+
+Resolviendo: \(i_1 = 1/3\,\text{A}\), \(i_2 = -1/3\,\text{A}\). El signo negativo indica que \(i_2\) circula en sentido opuesto al supuesto.
+\end{example}
+
+\section{Cadenas de Markov}\label{cadenas-de-markov}
+
+Una \textbf{cadena de Markov} modela sistemas que evolucionan probabilísticamente donde el estado futuro depende solo del estado presente.
+
+\begin{definition}
+\protect\hypertarget{def:def-cadena-markov}{}\label{def:def-cadena-markov}Una \textbf{matriz estocástica} (o de probabilidad) es una matriz cuadrada \(P\) con entradas no negativas tales que la suma de cada columna es 1:
+\[p_{ij} \geq 0, \quad \sum_{i=1}^{n} p_{ij} = 1\]
+Una \textbf{cadena de Markov} es una secuencia de vectores de estado \(\mathbf{x}_0, \mathbf{x}_1, \mathbf{x}_2, \ldots\) tales que:
+\[\mathbf{x}_{k+1} = P \mathbf{x}_k\]
+\end{definition}
+
+\begin{definition}
+\protect\hypertarget{def:def-estado-estacionario}{}\label{def:def-estado-estacionario}Un \textbf{vector de estado estacionario} (o de equilibrio) es un vector de probabilidad \(\mathbf{q}\) tal que:
+\[P\mathbf{q} = \mathbf{q}\]
+es decir, \(\mathbf{q}\) es un vector propio asociado al valor propio \(\lambda = 1\).
+\end{definition}
+
+\begin{example}
+\protect\hypertarget{exm:ej-markov}{}\label{exm:ej-markov}En una ciudad, cada año el 90\% de los residentes se quedan y el 10\% se mudan al suburbio; mientras que el 95\% de los suburbanos se quedan y el 5\% se mudan a la ciudad. La matriz de transición es:
+\[P = \begin{bmatrix} 0.90 & 0.05 \\ 0.10 & 0.95 \end{bmatrix}\]
+
+Para encontrar el estado estacionario \(\mathbf{q} = (q_1, q_2)^T\), resolvemos \(P\mathbf{q} = \mathbf{q}\) con \(q_1 + q_2 = 1\):
+\[\begin{cases}
+0.90q_1 + 0.05q_2 = q_1 \\
+q_1 + q_2 = 1
+\end{cases}\]
+
+De donde \(-0.10q_1 + 0.05q_2 = 0\), es decir, \(2q_1 = q_2\). Con \(q_1 + q_2 = 1\):
+\[q_1 = \frac{1}{3}, \quad q_2 = \frac{2}{3}\]
+
+A largo plazo, un tercio de la población vivirá en la ciudad y dos tercios en el suburbio.
+\end{example}
+
+\section{Descomposición en Valores Singulares (SVD)}\label{descomposiciuxf3n-en-valores-singulares-svd}
+
+La \textbf{descomposición en valores singulares} es una de las herramientas más poderosas del Álgebra Lineal computacional.
+
+\begin{definition}
+\protect\hypertarget{def:def-svd}{}\label{def:def-svd}Toda matriz \(A \in M_{m \times n}(\mathbb{R})\) puede factorizarse como:
+\[A = U \Sigma V^T\]
+donde:
+- \(U \in M_{m \times m}(\mathbb{R})\) es una matriz ortogonal cuyas columnas son los \textbf{vectores singulares izquierdos}.
+- \(\Sigma \in M_{m \times n}(\mathbb{R})\) es una matriz diagonal (o pseudodiagonal) con los \textbf{valores singulares} \(\sigma_1 \geq \sigma_2 \geq \cdots \geq \sigma_r > 0\) en la diagonal.
+- \(V \in M_{n \times n}(\mathbb{R})\) es una matriz ortogonal cuyas columnas son los \textbf{vectores singulares derechos}.
+\end{definition}
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-relacion-svd-valores-propios}{}\label{thm:teo-relacion-svd-valores-propios}Los valores singulares de \(A\) son las raíces cuadradas de los valores propios no negativos de \(A^T A\) (o de \(AA^T\)). Las columnas de \(V\) son los vectores propios de \(A^T A\), y las columnas de \(U\) son los vectores propios de \(AA^T\).
+\end{theorem}
+
+\begin{example}
+\protect\hypertarget{exm:ej-svd}{}\label{exm:ej-svd}Encuentre la SVD de \(A = \begin{bmatrix} 3 & 0 \\ 0 & -2 \end{bmatrix}\).
+
+\textbf{Solución:} Calculamos \(A^T A = \begin{bmatrix} 9 & 0 \\ 0 & 4 \end{bmatrix}\).
+
+Valores propios: \(\lambda_1 = 9\), \(\lambda_2 = 4\). Valores singulares: \(\sigma_1 = 3\), \(\sigma_2 = 2\).
+
+Vectores propios de \(A^T A\): \(\mathbf{v}_1 = (1, 0)\), \(\mathbf{v}_2 = (0, 1)\). Así \(V = I_2\).
+
+Para \(U\), calculamos \(\mathbf{u}_i = \frac{1}{\sigma_i} A \mathbf{v}_i\):
+\[\mathbf{u}_1 = \frac{1}{3}\begin{bmatrix} 3 \\ 0 \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \end{bmatrix}, \quad \mathbf{u}_2 = \frac{1}{2}\begin{bmatrix} 0 \\ -2 \end{bmatrix} = \begin{bmatrix} 0 \\ -1 \end{bmatrix}\]
+
+Por tanto:
+\[U = \begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}, \quad \Sigma = \begin{bmatrix} 3 & 0 \\ 0 & 2 \end{bmatrix}, \quad V = I_2\]
+\end{example}
+
+\section{Compresión de Imágenes con SVD}\label{compresiuxf3n-de-imuxe1genes-con-svd}
+
+Una imagen en escala de grises puede representarse como una matriz \(A\) donde cada entrada es la intensidad de un píxel. La SVD permite escribir:
+\[A = \sum_{i=1}^{r} \sigma_i \mathbf{u}_i \mathbf{v}_i^T\]
+
+Cada término \(\sigma_i \mathbf{u}_i \mathbf{v}_i^T\) es una matriz de rango 1. Si conservamos solo los \(k < r\) términos más significativos (con mayores valores singulares), obtenemos una \textbf{aproximación de rango \(k\)}:
+\[A_k = \sum_{i=1}^{k} \sigma_i \mathbf{u}_i \mathbf{v}_i^T\]
+
+El error de aproximación medido en norma Frobenius es:
+\[\|A - A_k\|_F^2 = \sum_{i=k+1}^{r} \sigma_i^2\]
+
+Esta técnica es la base de muchos algoritmos de compresión y reducción de dimensionalidad.
+
+\section{Teoría de Gráficas y Matrices de Adyacencia}\label{teoruxeda-de-gruxe1ficas-y-matrices-de-adyacencia}
+
+\begin{definition}
+\protect\hypertarget{def:def-matriz-adyacencia}{}\label{def:def-matriz-adyacencia}Una \textbf{gráfica} (no dirigida) \(G = (V, E)\) consiste en un conjunto de vértices \(V\) y aristas \(E\). Su \textbf{matriz de adyacencia} \(A\) es la matriz cuadrada donde:
+\[a_{ij} = \begin{cases} 1 & \text{si } \{i, j\} \in E \\ 0 & \text{en otro caso} \end{cases}\]
+\end{definition}
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-graficas-valores-propios}{}\label{thm:teo-graficas-valores-propios}Las potencias de la matriz de adyacencia codifican información sobre caminos en la gráfica: \((A^k)_{ij}\) es el número de caminos de longitud \(k\) del vértice \(i\) al vértice \(j\).
+\end{theorem}
+
+\begin{example}
+\protect\hypertarget{exm:ej-grafica}{}\label{exm:ej-grafica}Considere la gráfica con matriz de adyacencia:
+\[A = \begin{bmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{bmatrix}\]
+
+Los valores propios de \(A\) son \(2\), \(-1\), \(-1\). El valor propio dominante \(\lambda = 2\) está asociado al vector propio \((1, 1, 1)\), lo que indica que todos los vértices tienen la misma ``centralidad'' en esta gráfica completamente simétrica.
+\end{example}
+
+\section{Sistemas Dinámicos Lineales}\label{sistemas-dinuxe1micos-lineales}
+
+\begin{definition}
+\protect\hypertarget{def:def-sistema-dinamico}{}\label{def:def-sistema-dinamico}Un \textbf{sistema dinámico lineal discreto} tiene la forma:
+\[\mathbf{x}_{k+1} = A \mathbf{x}_k\]
+donde \(A \in M_{n \times n}(\mathbb{R})\) y \(\mathbf{x}_0\) es el estado inicial.
+\end{definition}
+
+\begin{theorem}
+\protect\hypertarget{thm:teo-solucion-sistema-dinamico}{}\label{thm:teo-solucion-sistema-dinamico}Si \(A\) es diagonalizable con \(A = PDP^{-1}\), entonces:
+\[\mathbf{x}_k = A^k \mathbf{x}_0 = P D^k P^{-1} \mathbf{x}_0\]
+\end{theorem}
+
+\begin{example}
+\protect\hypertarget{exm:ej-sistema-dinamico}{}\label{exm:ej-sistema-dinamico}Modele la evolución de una población de conejos y zorros:
+\[\begin{bmatrix} c_{k+1} \\ z_{k+1} \end{bmatrix} = \begin{bmatrix} 1.2 & -0.3 \\ 0.2 & 0.8 \end{bmatrix} \begin{bmatrix} c_k \\ z_k \end{bmatrix}\]
+
+Si diagonalizamos \(A\), podemos predecir el comportamiento a largo plazo analizando los valores propios. Si todos tienen magnitud menor que 1, la población se extingue; si alguno es mayor que 1, crece exponencialmente.
+\end{example}
+
+\section{Ejercicios}\label{ejercicios-6}
+
+\begin{exercise}
+Un circuito tiene tres mallas con resistencias \(R_1 = 2\,\Omega\), \(R_2 = 4\,\Omega\), \(R_3 = 3\,\Omega\), \(R_4 = 1\,\Omega\) y fuentes \(V_1 = 10\,\text{V}\), \(V_2 = 5\,\text{V}\). Plantee el sistema lineal para las corrientes de malla y resuélvalo.
+\end{exercise}
+
+\begin{exercise}
+Una empresa tiene dos planes de servicio: Básico y Premium. Cada mes, el 80\% de clientes Básico se quedan y el 20\% cambian a Premium; el 90\% de clientes Premium se quedan y el 10\% bajan a Básico. Si inicialmente hay 1000 clientes Básico y 500 Premium, calcule la distribución a largo plazo.
+\end{exercise}
+
+\begin{exercise}
+Encuentre la SVD de \(A = \begin{bmatrix} 1 & 1 \\ 0 & 1 \\ 1 & 0 \end{bmatrix}\).
+\end{exercise}
+
+\begin{exercise}
+Demuestre que si \(A\) es una matriz estocástica regular (alguna potencia tiene todas sus entradas positivas), entonces existe un único vector de estado estacionario.
+\end{exercise}
+
+\begin{exercise}
+Dado el sistema dinámico \(\mathbf{x}_{k+1} = A \mathbf{x}_k\) con \(A = \begin{bmatrix} 0.5 & 0.2 \\ 0.5 & 0.8 \end{bmatrix}\) y \(\mathbf{x}_0 = (100, 200)^T\), calcule \(\mathbf{x}_5\) y determine el comportamiento cuando \(k \to \infty\).
+\end{exercise}
+
+\bibliography{book.bib,packages.bib}
+
+\end{document}

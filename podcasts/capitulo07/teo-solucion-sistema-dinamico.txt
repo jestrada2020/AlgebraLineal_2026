@@ -1,0 +1,3 @@
+Teorema de solución de sistemas dinámicos lineales.
+
+Si la matriz A es diagonalizable, es decir, puede escribirse como P por D por P inversa, donde D es diagonal, entonces la solución del sistema dinámico tiene una forma explícita y elegante. El estado en el tiempo k es A elevada a la k por x sub cero, lo cual se simplifica a P por D elevada a la k por P inversa por x sub cero. Como D es diagonal, D elevada a la k simplemente eleva cada valor propio a la k. Esta fórmula permite predecir el comportamiento futuro sin calcular iterativamente cada paso. Además, analizando los valores propios podemos determinar si el sistema converge, oscila o diverge cuando k tiende a infinito.

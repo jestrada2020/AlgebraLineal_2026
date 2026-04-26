@@ -1,0 +1,1 @@
+Definición: Espacio generado. El espacio generado por un conjunto de vectores es el conjunto de todas las combinaciones lineales posibles de esos vectores. Es el subespacio más pequeño que contiene a todos ellos. Si piensas en los vectores como direcciones, el espacio generado es todo el territorio que puedes alcanzar moviéndote en esas direcciones.
